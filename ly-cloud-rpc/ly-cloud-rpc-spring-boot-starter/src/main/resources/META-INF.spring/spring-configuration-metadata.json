@@ -1,0 +1,93 @@
+{
+  "groups": [
+    {
+      "name": "ly-rpc-client",
+      "type": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties",
+      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties"
+    },
+    {
+      "name": "ly-rpc-server",
+      "type": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcServerProperties",
+      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcServerProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "ly-rpc-client.classes",
+      "type": "java.lang.String",
+      "description": "客户端扫描地址，逗号分割",
+      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties",
+      "defaultValue": ""
+    },
+    {
+      "name": "ly-rpc-client.open",
+      "type": "java.lang.Boolean",
+      "description": "是否开启，默认关闭",
+      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "ly-rpc-client.password",
+      "type": "java.lang.String",
+      "description": "认证密码",
+      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties",
+      "defaultValue": ""
+    },
+    {
+      "name": "ly-rpc-client.servers",
+      "type": "java.lang.String",
+      "description": "服务端地址，逗号分割",
+      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties"
+    },
+    {
+      "name": "ly-rpc-client.type",
+      "type": "java.lang.String",
+      "description": "通讯类型：简单（点对点）",
+      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties",
+      "defaultValue": "simple"
+    },
+    {
+      "name": "ly-rpc-client.user",
+      "type": "java.lang.String",
+      "description": "认证用户",
+      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties",
+      "defaultValue": ""
+    },
+    {
+      "name": "ly-rpc-server.classes",
+      "type": "java.lang.String",
+      "description": "服务扫描地址，逗号分割",
+      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcServerProperties",
+      "defaultValue": ""
+    },
+    {
+      "name": "ly-rpc-server.open",
+      "type": "java.lang.Boolean",
+      "description": "是否开启，默认关闭",
+      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcServerProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "ly-rpc-server.password",
+      "type": "java.lang.String",
+      "description": "认证密码",
+      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcServerProperties",
+      "defaultValue": ""
+    },
+    {
+      "name": "ly-rpc-server.type",
+      "type": "java.lang.String",
+      "description": "通讯类型：简单（点对点）",
+      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcServerProperties",
+      "defaultValue": "simple"
+    },
+    {
+      "name": "ly-rpc-server.user",
+      "type": "java.lang.String",
+      "description": "认证用户",
+      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcServerProperties",
+      "defaultValue": ""
+    }
+  ],
+  "hints": []
+}

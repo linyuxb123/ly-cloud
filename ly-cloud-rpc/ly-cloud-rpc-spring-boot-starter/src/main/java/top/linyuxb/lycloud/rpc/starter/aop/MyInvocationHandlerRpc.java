@@ -1,0 +1,149 @@
+package top.linyuxb.lycloud.rpc.starter.aop;
+
+import cn.hutool.core.util.StrUtil;
+import cn.hutool.http.HttpRequest;
+import cn.hutool.json.JSONUtil;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
+import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
+import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcMethod;
+import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcServer;
+import top.linyuxb.lycloud.rpc.starter.common.LyRpcBeanUtil;
+import top.linyuxb.lycloud.rpc.starter.common.LyRpcData;
+import top.linyuxb.lycloud.rpc.starter.common.LyRpcRibbonUtil;
+import top.linyuxb.lycloud.rpc.starter.constant.LyRpcRibbonType;
+import top.linyuxb.lycloud.rpc.starter.dto.LyRpcRibbonDto;
+import top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties;
+
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Method;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+
+/**
+ * Created by Intellij IDEA.
+ *
+ * @Author: linyuxb
+ * @Date: 2024/5/31 15:44
+ * @Desc:
+ */
+@Slf4j
+public class MyInvocationHandlerRpc implements InvocationHandler {
+    private Class<?> classz;
+    private LyRpcServer lyRpcServer;
+    private LyRpcClientProperties lyRpcClientProperties;
+
+    public MyInvocationHandlerRpc(Class<?> classz, LyRpcServer lyRpcServer, LyRpcClientProperties lyRpcClientProperties) {
+        this.classz = classz;
+        this.lyRpcServer = lyRpcServer;
+        this.lyRpcClientProperties = lyRpcClientProperties;
+    }
+
+    /**
+     * proxy 代理对象 method拦截方法 args方法上的参数值
+     *
+     * @param proxy
+     * @param method
+     * @param args
+     * @return
+     * @throws Throwable
+     */
+    @Override
+    public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
+        log.info("MyInvocationHandlerRpc invoke");
+        LyRpcMethod lyRpcMethod = method.getDeclaredAnnotation(LyRpcMethod.class);
+        if (Objects.nonNull(lyRpcMethod)) {
+            return this.doInvoke(lyRpcMethod, method, args);
+        }
+        return null;
+    }
+
+    /**
+     * 执行插入
+     *
+     * @param lyRpcMethod
+     * @param method
+     * @param args
+     * @return
+     */
+    private Object doInvoke(LyRpcMethod lyRpcMethod, Method method, Object[] args) {
+        // 请求超时，优先级最低
+        int timeOut = lyRpcServer.timeOut();
+        if (timeOut > 0) {
+            // 请求超时，优先级中
+            timeOut = lyRpcMethod.timeOut();
+        }
+        // 1、获取ip地址 默认：127.0.0.1
+        String ipAddress = "127.0.0.1";
+        ServletRequestAttributes servletRequestAttributes =
+                (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+        if (Objects.nonNull(servletRequestAttributes)) {
+            HttpServletRequest request = servletRequestAttributes.getRequest();
+            ipAddress = request.getRemoteAddr();
+        }
+        // 2、获取服务配置
+        int retry = LyRpcRibbonUtil.initServer(lyRpcClientProperties.getServers());
+        // 3、获取负载均衡器
+        StackTraceElement[] stackTraceElements = Thread.currentThread().getStackTrace();
+        String className = stackTraceElements[4].getClassName();
+        String[] split = className.split("\\.");
+        String simpleName = split[split.length - 1];
+        String methodName = stackTraceElements[4].getMethodName();
+        String key1 = simpleName + "_" + methodName;
+        LyRpcRibbonDto ribbon = LyRpcData.getRibbon(key1);
+        LyRpcRibbonType lyRpcRibbonType = LyRpcRibbonType.ROUND_ROBIN;
+        if (Objects.nonNull(ribbon)) {
+            lyRpcRibbonType = ribbon.getRibbonType();
+            // 请求超时最大优先级
+            if (ribbon.getTimeOut() > 0) {
+                timeOut = ribbon.getTimeOut();
+            }
+            if (ribbon.getRetry() > 0) {
+                retry = ribbon.getRetry();
+            }
+        }
+        // 支持指定重试次数
+        for (int i = 0; i < retry; i++) {
+            // 使用轮训负载均衡器
+            String path = lyRpcRibbonType.getServer(ipAddress);
+            String url = path + "/lyRpc/getInfo";
+            // 设置请求参数
+            JSONObject param = new JSONObject();
+            param.put("name", LyRpcBeanUtil.getClassName(lyRpcServer.name(), classz));
+            param.put("method", method.getName());
+            param.put("args", args);
+            // 设置请求头
+            Map<String, String> headers = new HashMap<>();
+            headers.put("user", lyRpcClientProperties.getUser());
+            headers.put("password", lyRpcClientProperties.getPassword());
+            String name = LyRpcBeanUtil.getClassName(lyRpcServer.name(), classz);
+            String key2 = simpleName + "_" + name;
+            headers.put("version", LyRpcData.getVersion(key2));
+
+            String body = StrUtil.EMPTY;
+            try {
+                body = HttpRequest.post(url)
+                        .body(JSON.toJSONString(param))
+                        .addHeaders(headers)
+                        .timeout(timeOut)
+                        .execute()
+                        .body();
+            } catch (Exception e) {
+                log.error("ly-rpc 调度失败", e);
+            }
+            if (StrUtil.isNotBlank(body)) {
+                log.debug("{}:{}", method.getName(), body);
+                if (JSONUtil.isTypeJSON(body)) {
+                    return JSON.parseObject(body, method.getReturnType());
+                }
+                return body;
+            }
+        }
+        return null;
+    }
+
+}
