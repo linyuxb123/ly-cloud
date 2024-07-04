@@ -1,6 +1,0 @@
-spring-jdbc druid 参考：
-https://www.cnblogs.com/autfish/p/5557567.html
-https://blog.csdn.net/ao_li_ao_/article/details/120445398
-
-springData-jpa 参考：
-https://blog.csdn.net/ming19951224/article/details/106308544
