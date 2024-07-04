@@ -4,7 +4,7 @@ import com.alibaba.fastjson2.JSONObject;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import top.linyuxb.lycloud.rpc.samples.config.service.IServerService;
-import top.linyuxb.rpc.starter.annotation.LyRpcVersion;
+import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcVersion;
 
 /**
  * Created by Intellij IDEA.

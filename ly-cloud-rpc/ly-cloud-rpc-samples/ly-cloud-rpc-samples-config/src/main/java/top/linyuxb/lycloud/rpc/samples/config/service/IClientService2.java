@@ -1,8 +1,8 @@
 package top.linyuxb.lycloud.rpc.samples.config.service;
 
 import com.alibaba.fastjson2.JSONObject;
-import top.linyuxb.rpc.starter.annotation.LyRpcMethod;
-import top.linyuxb.rpc.starter.annotation.LyRpcServer;
+import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcMethod;
+import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcServer;
 
 /**
  * Created by Intellij IDEA.

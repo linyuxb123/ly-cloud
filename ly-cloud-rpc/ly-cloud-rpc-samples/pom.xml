@@ -26,7 +26,7 @@
         <org.apache.commons.commons-lang3.version>3.9</org.apache.commons.commons-lang3.version>
         <org.apache.commons.commons-collections4.version>4.4</org.apache.commons.commons-collections4.version>
         <cn.hutool.hutool-all.version>5.8.25</cn.hutool.hutool-all.version>
-        <top.linyuxb.rpc.ly-rpc-spring-boot-starter.version>1.0-SNAPSHOT</top.linyuxb.rpc.ly-rpc-spring-boot-starter.version>
+        <top.linyuxb.ly-cloud-rpc-spring-boot-starter.version>1.0-SNAPSHOT</top.linyuxb.ly-cloud-rpc-spring-boot-starter.version>
     </properties>
 
     <dependencyManagement>
@@ -54,9 +54,9 @@
             </dependency>
 
             <dependency>
-                <groupId>top.linyuxb.rpc</groupId>
-                <artifactId>ly-rpc-spring-boot-starter</artifactId>
-                <version>${top.linyuxb.rpc.ly-rpc-spring-boot-starter.version}</version>
+                <groupId>top.linyuxb</groupId>
+                <artifactId>ly-cloud-rpc-spring-boot-starter</artifactId>
+                <version>${top.linyuxb.ly-cloud-rpc-spring-boot-starter.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

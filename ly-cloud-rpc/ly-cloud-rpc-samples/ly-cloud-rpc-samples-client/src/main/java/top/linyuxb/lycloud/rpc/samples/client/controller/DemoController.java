@@ -6,10 +6,9 @@ import org.springframework.web.bind.annotation.RestController;
 import top.linyuxb.lycloud.rpc.samples.config.service.IClientService;
 import top.linyuxb.lycloud.rpc.samples.config.service.IClientService2;
 import top.linyuxb.lycloud.rpc.samples.config.service.IServerService;
-import top.linyuxb.rpc.starter.annotation.LyRpcReference;
-import top.linyuxb.rpc.starter.annotation.LyRpcRibbon;
-import top.linyuxb.rpc.starter.constant.LyRpcRibbonType;
-
+import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcReference;
+import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcRibbon;
+import top.linyuxb.lycloud.rpc.starter.constant.LyRpcRibbonType;
 
 /**
  * @author linyuxb

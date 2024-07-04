@@ -42,8 +42,8 @@
         </dependency>
 
         <dependency>
-            <groupId>top.linyuxb.rpc</groupId>
-            <artifactId>ly-rpc-spring-boot-starter</artifactId>
+            <groupId>top.linyuxb</groupId>
+            <artifactId>ly-cloud-rpc-spring-boot-starter</artifactId>
         </dependency>
     </dependencies>
 
