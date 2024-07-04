@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>top.linyuxb</groupId>
+        <groupId>top.linyuxb.cloud</groupId>
         <artifactId>ly-cloud-rpc</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
@@ -54,7 +54,7 @@
             </dependency>
 
             <dependency>
-                <groupId>top.linyuxb</groupId>
+                <groupId>top.linyuxb.cloud</groupId>
                 <artifactId>ly-cloud-rpc-spring-boot-starter</artifactId>
                 <version>${top.linyuxb.ly-cloud-rpc-spring-boot-starter.version}</version>
             </dependency>
