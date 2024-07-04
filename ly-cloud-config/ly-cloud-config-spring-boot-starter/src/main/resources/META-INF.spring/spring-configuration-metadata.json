@@ -2,74 +2,87 @@
   "groups": [
     {
       "name": "ly-config",
-      "type": "top.linyuxb.config.starter.properties.LyConfigProperties",
-      "sourceType": "top.linyuxb.config.starter.properties.LyConfigProperties"
+      "type": "top.linyuxb.lycloud.config.starter.properties.LyConfigProperties",
+      "sourceType": "top.linyuxb.lycloud.config.starter.properties.LyConfigProperties"
     }
   ],
   "properties": [
     {
       "name": "ly-config.active",
       "type": "java.lang.Integer",
-      "description": "服务活跃时间，分钟，自动续命",
-      "sourceType": "top.linyuxb.config.starter.properties.LyConfigProperties",
+      "description": "注册中心，服务活跃时间，分钟，自动续命",
+      "sourceType": "top.linyuxb.lycloud.config.starter.properties.LyConfigProperties",
       "defaultValue": 10
     },
     {
       "name": "ly-config.app",
       "type": "java.lang.String",
       "description": "服务key",
-      "sourceType": "top.linyuxb.config.starter.properties.LyConfigProperties"
+      "sourceType": "top.linyuxb.lycloud.config.starter.properties.LyConfigProperties"
     },
     {
       "name": "ly-config.driver",
       "type": "java.lang.String",
       "description": "ly-config mysql数据库驱动",
-      "sourceType": "top.linyuxb.config.starter.properties.LyConfigProperties",
+      "sourceType": "top.linyuxb.lycloud.config.starter.properties.LyConfigProperties",
       "defaultValue": "com.mysql.cj.jdbc.Driver"
     },
     {
       "name": "ly-config.env",
       "type": "java.lang.String",
       "description": "当前环境",
-      "sourceType": "top.linyuxb.config.starter.properties.LyConfigProperties"
+      "sourceType": "top.linyuxb.lycloud.config.starter.properties.LyConfigProperties"
     },
     {
       "name": "ly-config.interval",
       "type": "java.lang.Integer",
-      "description": "配置中心拉模型，更新间隔，秒",
-      "sourceType": "top.linyuxb.config.starter.properties.LyConfigProperties",
+      "description": "配置中心拉模型(拉取配置和注册的服务)，更新间隔，秒",
+      "sourceType": "top.linyuxb.lycloud.config.starter.properties.LyConfigProperties",
       "defaultValue": 10
     },
     {
       "name": "ly-config.open",
       "type": "java.lang.Boolean",
       "description": "是否开启，默认关闭",
-      "sourceType": "top.linyuxb.config.starter.properties.LyConfigProperties",
+      "sourceType": "top.linyuxb.lycloud.config.starter.properties.LyConfigProperties",
       "defaultValue": false
     },
     {
       "name": "ly-config.password",
       "type": "java.lang.String",
       "description": "ly-config mysql数据库密码",
-      "sourceType": "top.linyuxb.config.starter.properties.LyConfigProperties"
+      "sourceType": "top.linyuxb.lycloud.config.starter.properties.LyConfigProperties"
+    },
+    {
+      "name": "ly-config.register-type",
+      "type": "java.lang.Integer",
+      "description": "注册中心，注册类型：1、内外ip注册；2、公网ip注册",
+      "sourceType": "top.linyuxb.lycloud.config.starter.properties.LyConfigProperties",
+      "defaultValue": 1
+    },
+    {
+      "name": "ly-config.server-interval",
+      "type": "java.lang.Integer",
+      "description": "注册中心，注册信息更新间隔，秒",
+      "sourceType": "top.linyuxb.lycloud.config.starter.properties.LyConfigProperties"
     },
     {
       "name": "ly-config.url",
       "type": "java.lang.String",
       "description": "ly-config mysql数据库地址",
-      "sourceType": "top.linyuxb.config.starter.properties.LyConfigProperties"
+      "sourceType": "top.linyuxb.lycloud.config.starter.properties.LyConfigProperties"
     },
     {
       "name": "ly-config.username",
       "type": "java.lang.String",
       "description": "ly-config mysql数据库用户",
-      "sourceType": "top.linyuxb.config.starter.properties.LyConfigProperties"
+      "sourceType": "top.linyuxb.lycloud.config.starter.properties.LyConfigProperties"
     },
     {
       "name": "ly-config.weight",
       "type": "java.lang.Integer",
-      "description": "服务权重",
-      "sourceType": "top.linyuxb.config.starter.properties.LyConfigProperties",
+      "description": "注册中心，服务权重",
+      "sourceType": "top.linyuxb.lycloud.config.starter.properties.LyConfigProperties",
       "defaultValue": 10
     }
   ],

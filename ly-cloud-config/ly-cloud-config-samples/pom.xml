@@ -19,6 +19,18 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <top.linyuxb.ly-cloud-config-spring-boot-starter.version>1.0-SNAPSHOT</top.linyuxb.ly-cloud-config-spring-boot-starter.version>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>top.linyuxb</groupId>
+                <artifactId>ly-cloud-config-spring-boot-starter</artifactId>
+                <version>${top.linyuxb.ly-cloud-config-spring-boot-starter.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
 </project>
