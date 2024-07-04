@@ -1,0 +1,14 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ly-rpc-demo-client
+
+ly-rpc-client:
+  open: true
+  classes: top.linyuxb.lycloud.rpc.samples.config.service
+#  servers: http://127.0.0.1:8082,http://127.0.0.1:8083,http://127.0.0.1:8084
+  servers: http://127.0.0.1:8082,10;http://127.0.0.1:8083,10
+  user: admin
+  password: 123456

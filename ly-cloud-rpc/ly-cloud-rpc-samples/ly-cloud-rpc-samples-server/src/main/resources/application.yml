@@ -1,0 +1,12 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: ly-rpc-demo-server
+
+ly-rpc-server:
+  open: true
+  classes: top.linyuxb.lycloud.rpc.samples.config.service
+  user: admin
+  password: 123456
