@@ -1,0 +1,2 @@
+org.springframework.boot.env.EnvironmentPostProcessor=\
+  top.linyuxb.lycloud.config.starter.common.LyCustomPropertiesEnvironmentPostProcessor

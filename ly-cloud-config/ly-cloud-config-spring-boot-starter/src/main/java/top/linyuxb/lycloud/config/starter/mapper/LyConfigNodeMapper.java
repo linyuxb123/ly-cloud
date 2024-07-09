@@ -24,7 +24,7 @@ public class LyConfigNodeMapper implements RowMapper<LyConfigNodePo> {
                 .value(rs.getString("value"))
                 .title(rs.getString("title"))
                 .type(rs.getInt("type"))
-                .serverIp(rs.getString("server_ip"))
+                .serverInfos(rs.getString("server_infos"))
                 .status(rs.getInt("status"))
                 .ctime(rs.getTimestamp("ctime"))
                 .utime(rs.getTimestamp("utime"))

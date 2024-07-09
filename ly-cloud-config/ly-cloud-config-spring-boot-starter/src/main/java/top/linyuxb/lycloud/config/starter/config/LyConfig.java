@@ -24,7 +24,7 @@ import top.linyuxb.lycloud.config.starter.properties.LyConfigProperties;
 @Configuration
 @EnableConfigurationProperties(LyConfigProperties.class)
 @EnableSpringUtil
-@Import(top.linyuxb.lycloud.config.starter.event.MyStartupListener.class)
+@Import({top.linyuxb.lycloud.config.starter.event.MyStartupListener.class})
 @ConditionalOnProperty(
         prefix = "ly-config",
         name = "open",
@@ -39,4 +39,5 @@ public class LyConfig {
         LyConfigJdbcService.initDataSource(lyRpcClientProperties);
         return new LyConfigBeanPostProcessor(lyRpcClientProperties);
     }
+
 }

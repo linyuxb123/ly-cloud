@@ -62,7 +62,7 @@ public class LyConfigBeanPostProcessor implements BeanPostProcessor {
                             .defaultValue(null)
                             .build();
                     LyConfigService.saveServer(key, lyConfigServerDto);
-                    LyConfigService.setValue(lyConfigServerDto);
+                    LyConfigService.setValue(lyRpcClientProperties.getRegisterType(),lyConfigServerDto);
                 }
             }
             // 2、处理属性参数
@@ -92,7 +92,7 @@ public class LyConfigBeanPostProcessor implements BeanPostProcessor {
                                 .defaultValue(defaultVal)
                                 .build();
                         LyConfigService.saveServer(key, lyConfigServerDto);
-                        LyConfigService.setValue(lyConfigServerDto);
+                        LyConfigService.setValue(lyRpcClientProperties.getRegisterType(),lyConfigServerDto);
                     }
                 }
             }

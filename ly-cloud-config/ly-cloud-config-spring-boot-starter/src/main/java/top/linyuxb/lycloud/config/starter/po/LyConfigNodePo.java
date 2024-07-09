@@ -25,10 +25,10 @@ public class LyConfigNodePo {
     private String value;
     private String title;
     /**
-     * 状态：0-无效，1-指定ip生效，2-全量生效
+     * 状态：0-无效，1-全量生效，2-指定ip生效，3-指定集群生效
      */
     private Integer type;
-    private String serverIp;
+    private String serverInfos;
     private Integer status;
     private Timestamp ctime;
     private Timestamp utime;

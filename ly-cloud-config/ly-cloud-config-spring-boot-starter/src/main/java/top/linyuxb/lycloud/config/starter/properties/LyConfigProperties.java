@@ -55,7 +55,7 @@ public class LyConfigProperties {
     /**
      * ly-config mysql数据库驱动
      */
-    private String driver = "com.mysql.cj.jdbc.Driver";
+    private String driver = "";
     /**
      * ly-config mysql数据库地址
      */

@@ -2,6 +2,7 @@ package top.linyuxb.lycloud.config.samples.client.controller;
 
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,7 +20,7 @@ import java.util.List;
  * @date 2022/1/13 4:20 下午
  * @desc
  */
-@Lazy
+
 @RestController
 @RequestMapping(value = "/test")
 @Slf4j
@@ -28,6 +29,10 @@ public class DemoController {
     private Integer key01;
     @LyConfigurationValue(value = "${default.key02}")
     private String key02;
+    @Value(value = "${default.key02}")
+    private String valueKey02;
+    @Value("${custom.property:}")
+    private String myCustom;
     @Resource
     private UserConfig userConfig;
 
@@ -42,6 +47,16 @@ public class DemoController {
     @GetMapping("/getKey02")
     public String getKey02() {
         return key02;
+    }
+
+    @GetMapping("/getValueKey02")
+    public String getValueKey02() {
+        return valueKey02;
+    }
+
+    @GetMapping("/getKey03")
+    public String getKey03() {
+        return myCustom;
     }
 
     @GetMapping("/getUserConfig")

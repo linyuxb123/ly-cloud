@@ -1,5 +1,6 @@
 package top.linyuxb.lycloud.config.starter.common;
 
+import cn.hutool.core.util.StrUtil;
 import com.alibaba.druid.pool.DruidDataSourceFactory;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -26,17 +27,46 @@ public class LyConfigJdbcService {
      * 不用创建连接对象因为数据库连接池对象就可以创建连接对象
      */
     private static DataSource ds;
+    private static Boolean isInit = false;
+    private static final String DEFAULT_DRIVER_CLASS = "com.mysql.cj.jdbc.Driver";
 
     /**
      * 初始化dataSource
+     *
+     * @param driverClassName
+     * @param url
+     * @param username
+     * @param password
+     */
+    public static void initDataSource(String driverClassName, String url, String username, String password) {
+        if (isInit) {
+            return;
+        }
+        Properties pro = new Properties();
+        pro.put("driverClassName", StrUtil.blankToDefault(driverClassName, DEFAULT_DRIVER_CLASS));
+        pro.put("url", url);
+        pro.put("username", username);
+        pro.put("password", password);
+        initDataSource(pro);
+        isInit = true;
+    }
+
+    /**
+     * 初始化dataSource
+     *
+     * @param properties
      */
     public static void initDataSource(LyConfigProperties properties) {
+        if (isInit) {
+            return;
+        }
         Properties pro = new Properties();
-        pro.put("driverClassName", properties.getDriver());
+        pro.put("driverClassName", StrUtil.blankToDefault(properties.getDriver(), DEFAULT_DRIVER_CLASS));
         pro.put("url", properties.getUrl());
         pro.put("username", properties.getUsername());
         pro.put("password", properties.getPassword());
         initDataSource(pro);
+        isInit = true;
     }
 
     /**

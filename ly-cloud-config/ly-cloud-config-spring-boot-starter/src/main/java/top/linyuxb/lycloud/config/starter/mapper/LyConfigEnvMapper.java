@@ -20,7 +20,6 @@ public class LyConfigEnvMapper implements RowMapper<LyConfigEnvPo> {
                 .id(rs.getLong("id"))
                 .env(rs.getString("env"))
                 .title(rs.getString("title"))
-                .order(rs.getInt("order"))
                 .status(rs.getInt("status"))
                 .ctime(rs.getTimestamp("ctime"))
                 .utime(rs.getTimestamp("utime"))
