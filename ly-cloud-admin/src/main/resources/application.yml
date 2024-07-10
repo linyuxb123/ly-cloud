@@ -1,25 +1,28 @@
 server:
   port: 8080
-  context-path: /ly-cloud-admin
-
+  context-path: /xxl-conf-admin
 spring:
-  application:
-    name: ly-config-demo-client
-  datasource:
-    url: jdbc:mysql://localhost:3306/ly_cloud?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&failOverReadOnly=false
-    username: root
-    password: hfb568326
-  jpa:
-    hibernate:
-      ddl-auto: update
-      naming:
-        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
-    show-sql: true
   mvc:
     static-path-pattern: /static/**
+  resources:
+    static-locations: classpath:/static/
   freemarker:
     templateLoaderPath: classpath:/templates/
     suffix: .ftl
     charset: UTF-8
     request-context-attribute: request
-    settings.number_format: 0.##########
+    settings:
+      number_format: 0.
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/ly_cloud?Unicode=true&characterEncoding=UTF-8
+    username: root
+    password: hfb568326
+    driver-class-name: com.mysql.cj.jdbc.Driver
+mybatis:
+  mapper-locations: classpath:/mybatis-mapper/*Mapper.xml
+xxl:
+  conf:
+    confdata:
+      filepath: /Users/fbhou/hfb/git/xxl-conf/confdata
+    access:
+      token: ''
