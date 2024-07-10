@@ -37,8 +37,6 @@ public class XxlConfNodeServiceImpl implements IXxlConfNodeService, Initializing
 	private XxlConfNodeDao xxlConfNodeDao;
 	@Resource
 	private XxlConfProjectDao xxlConfProjectDao;
-	/*@Resource
-	private XxlConfZKManager xxlConfZKManager;*/
 	@Resource
 	private XxlConfNodeLogDao xxlConfNodeLogDao;
 	@Resource
