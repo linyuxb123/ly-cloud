@@ -61,8 +61,8 @@
 <#macro commonHeader>
 	<header class="main-header">
 		<a href="${request.contextPath}/" class="logo">
-			<span class="logo-mini"><b>XXL</b></span>
-			<span class="logo-lg"><b>配置管理中心</b></span>
+			<span class="logo-mini"><b>LY</b></span>
+			<span class="logo-lg"><b>微服务管理中心</b></span>
 		</a>
 		<nav class="navbar navbar-static-top" role="navigation">
 			<a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button"><span class="sr-only">切换导航</span></a>
@@ -91,7 +91,7 @@
 					<#-- login user -->
                     <li class="dropdown">
                         <a href="javascript:" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
-							欢迎 ${Request["XXL_CONF_LOGIN_IDENTITY"].username}
+							欢迎 ${Request["LY_CLOUD_LOGIN_IDENTITY"].username}
 							<span class="caret"></span>
 						</a>
                         <ul class="dropdown-menu" role="menu">
@@ -143,7 +143,7 @@
 			<ul class="sidebar-menu">
 				<li class="header">导航</li>
 				<li class="nav-click <#if pageName == "conf">active</#if>" ><a href="${request.contextPath}/conf"><i class="fa fa-circle-o text-aqua"></i><span>配置管理</span></a></li>
-				<#if Request["XXL_CONF_LOGIN_IDENTITY"].permission == 1>
+				<#if Request["LY_CLOUD_LOGIN_IDENTITY"].permission == 1>
                     <li class="nav-click <#if pageName == "user">active</#if>" ><a href="${request.contextPath}/user"><i class="fa fa-circle-o text-green"></i><span>用户管理</span></a></li>
 					<li class="nav-click <#if pageName == "project">active</#if>" ><a href="${request.contextPath}/project"><i class="fa fa-circle-o text-yellow"></i><span>项目管理</span></a></li>
 					<li class="nav-click <#if pageName == "env">active</#if>" ><a href="${request.contextPath}/env"><i class="fa fa-circle-o text-blue"></i><span>环境管理</span></a></li>
@@ -156,14 +156,14 @@
 </#macro>
 
 <#macro commonFooter >
-	<footer class="main-footer">
-		Powered by <b>XXL-CONF</b> 1.6.2-SNAPSHOT
-		<div class="pull-right hidden-xs">
-			<strong>Copyright &copy; 2015-${.now?string('yyyy')} &nbsp;
-                <a href="https://www.xuxueli.com/" target="_blank" >xuxueli</a>
-                &nbsp;
-                <a href="https://github.com/xuxueli/xxl-conf" target="_blank" >github</a>
-			</strong><!-- All rights reserved. -->
-		</div>
-	</footer>
+<#--	<footer class="main-footer">-->
+<#--		Powered by <b>XXL-CONF</b> 1.6.2-SNAPSHOT-->
+<#--		<div class="pull-right hidden-xs">-->
+<#--			<strong>Copyright &copy; 2015-${.now?string('yyyy')} &nbsp;-->
+<#--                <a href="https://www.xuxueli.com/" target="_blank" >xuxueli</a>-->
+<#--                &nbsp;-->
+<#--                <a href="https://github.com/xuxueli/xxl-conf" target="_blank" >github</a>-->
+<#--			</strong><!-- All rights reserved. &ndash;&gt;-->
+<#--		</div>-->
+<#--	</footer>-->
 </#macro>

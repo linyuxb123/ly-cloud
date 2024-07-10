@@ -21,7 +21,7 @@ import java.math.BigInteger;
 @Configuration
 public class LoginService {
 
-    public static final String LOGIN_IDENTITY = "XXL_CONF_LOGIN_IDENTITY";
+    public static final String LOGIN_IDENTITY = "LY_CLOUD_LOGIN_IDENTITY";
 
     @Resource
     private XxlConfUserDao xxlConfUserDao;

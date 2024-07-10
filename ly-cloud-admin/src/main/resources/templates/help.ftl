@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  	<title>配置管理中心</title>
+  	<title>微服务管理中心</title>
   	<#import "./common/common.macro.ftl" as netCommon>
 	<@netCommon.commonStyle />
 </head>
@@ -28,14 +28,15 @@
 		<!-- Main content -->
 		<section class="content">
 			<div class="callout callout-info">
-				<h4>简介：分布式配置管理平台XXL-CONF</h4>
+				<h4>简介：微服务配置管理平台</h4>
 				<br>
 				<p>
-                    <a target="_blank" href="https://github.com/xuxueli/xxl-conf">Github</a>&nbsp;&nbsp;&nbsp;&nbsp;
-					<iframe src="https://ghbtns.com/github-btn.html?user=xuxueli&repo=xxl-conf&type=star&count=true" frameborder="0" scrolling="0" width="170px" height="20px" style="margin-bottom:-5px;"></iframe>
+<#--                    <a target="_blank" href="https://github.com/xuxueli/xxl-conf">Github</a>&nbsp;&nbsp;&nbsp;&nbsp;-->
+<#--					<iframe src="https://ghbtns.com/github-btn.html?user=xuxueli&repo=xxl-conf&type=star&count=true" frameborder="0" scrolling="0" width="170px" height="20px" style="margin-bottom:-5px;"></iframe>-->
 					<br><br>
-					<a target="_blank" href="https://www.xuxueli.com/xxl-conf/">官方文档</a>
-                    <br><br>
+<#--					<a target="_blank" href="https://www.xuxueli.com/xxl-conf/">官方文档</a>-->
+                    <br>
+					<br>
 
 				</p>
 				<p></p>
