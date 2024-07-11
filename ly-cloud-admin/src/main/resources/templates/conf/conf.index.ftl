@@ -100,7 +100,7 @@
                         <div class="form-group">
                             <label for="lastname" class="col-sm-2 control-label">环境</label>
                             <div class="col-sm-10">
-								<input type="text" class="form-control" name="env" value="${XXL_CONF_CURRENT_ENV}" readonly >
+								<input type="text" class="form-control" name="env" value="${LY_CLOUD_CURRENT_ENV}" readonly >
 							</div>
                         </div>
 						<div class="form-group">
@@ -149,7 +149,7 @@
                         <div class="form-group">
                             <label for="lastname" class="col-sm-2 control-label">环境</label>
                             <div class="col-sm-10">
-                                <input type="text" class="form-control" name="env" value="${XXL_CONF_CURRENT_ENV}" readonly >
+                                <input type="text" class="form-control" name="env" value="${LY_CLOUD_CURRENT_ENV}" readonly >
                             </div>
                         </div>
                         <div class="form-group">

@@ -1,16 +1,16 @@
 package top.linyuxb.lycloud.admin.service.impl;
 
-import top.linyuxb.lycloud.admin.core.model.XxlConfUser;
+import jakarta.annotation.Resource;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import top.linyuxb.lycloud.admin.core.util.CookieUtil;
 import top.linyuxb.lycloud.admin.core.util.JacksonUtil;
 import top.linyuxb.lycloud.admin.core.util.ReturnT;
-import top.linyuxb.lycloud.admin.dao.XxlConfUserDao;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.util.DigestUtils;
+import top.linyuxb.lycloud.admin.entity.XxlConfUserEntity;
+import top.linyuxb.lycloud.admin.repository.XxlConfUserRepository;
 
-import javax.annotation.Resource;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import java.math.BigInteger;
 
 /**
@@ -24,18 +24,18 @@ public class LoginService {
     public static final String LOGIN_IDENTITY = "LY_CLOUD_LOGIN_IDENTITY";
 
     @Resource
-    private XxlConfUserDao xxlConfUserDao;
+    private XxlConfUserRepository xxlConfUserRepository;
 
-    private String makeToken(XxlConfUser xxlConfUser){
+    private String makeToken(XxlConfUserEntity xxlConfUser){
         String tokenJson = JacksonUtil.writeValueAsString(xxlConfUser);
         String tokenHex = new BigInteger(tokenJson.getBytes()).toString(16);
         return tokenHex;
     }
-    private XxlConfUser parseToken(String tokenHex){
-        XxlConfUser xxlConfUser = null;
+    private XxlConfUserEntity parseToken(String tokenHex){
+        XxlConfUserEntity xxlConfUser = null;
         if (tokenHex != null) {
             String tokenJson = new String(new BigInteger(tokenHex, 16).toByteArray());      // username_password(md5)
-            xxlConfUser = JacksonUtil.readValue(tokenJson, XxlConfUser.class);
+            xxlConfUser = JacksonUtil.readValue(tokenJson, XxlConfUserEntity.class);
         }
         return xxlConfUser;
     }
@@ -51,7 +51,7 @@ public class LoginService {
      */
     public ReturnT<String> login(HttpServletResponse response, String usernameParam, String passwordParam, boolean ifRemember){
 
-        XxlConfUser xxlConfUser = xxlConfUserDao.load(usernameParam);
+        XxlConfUserEntity xxlConfUser = xxlConfUserRepository.findByUsername(usernameParam);
         if (xxlConfUser == null) {
             return new ReturnT<String>(500, "账号或密码错误");
         }
@@ -84,12 +84,12 @@ public class LoginService {
      * @param request
      * @return
      */
-    public XxlConfUser ifLogin(HttpServletRequest request){
+    public XxlConfUserEntity ifLogin(HttpServletRequest request){
         String cookieToken = CookieUtil.getValue(request, LOGIN_IDENTITY);
         if (cookieToken != null) {
-            XxlConfUser cookieUser = parseToken(cookieToken);
+            XxlConfUserEntity cookieUser = parseToken(cookieToken);
             if (cookieUser != null) {
-                XxlConfUser dbUser = xxlConfUserDao.load(cookieUser.getUsername());
+                XxlConfUserEntity dbUser = xxlConfUserRepository.findByUsername(cookieUser.getUsername());
                 if (dbUser != null) {
                     if (cookieUser.getPassword().equals(dbUser.getPassword())) {
                         return dbUser;

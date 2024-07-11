@@ -19,9 +19,15 @@ spring:
     username: root
     password: hfb568326
     driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    show-sql: true
 
-mybatis:
-  mapper-locations: classpath:/mybatis-mapper/*Mapper.xml
+#mybatis:
+#  mapper-locations: classpath:/mybatis-mapper/*Mapper.xml
 xxl:
   conf:
     confdata:

@@ -1,10 +1,9 @@
 package top.linyuxb.lycloud.admin.service;
 
-
-import top.linyuxb.lycloud.admin.core.model.XxlConfNode;
-import top.linyuxb.lycloud.admin.core.model.XxlConfUser;
 import top.linyuxb.lycloud.admin.core.util.ReturnT;
 import org.springframework.web.context.request.async.DeferredResult;
+import top.linyuxb.lycloud.admin.entity.XxlConfNodeEntity;
+import top.linyuxb.lycloud.admin.entity.XxlConfUserEntity;
 
 import java.util.List;
 import java.util.Map;
@@ -14,20 +13,20 @@ import java.util.Map;
  */
 public interface IXxlConfNodeService {
 
-	public boolean ifHasProjectPermission(XxlConfUser loginUser, String loginEnv, String appname);
+	public boolean ifHasProjectPermission(XxlConfUserEntity loginUser, String loginEnv, String appname);
 
 	public Map<String,Object> pageList(int offset,
 									   int pagesize,
 									   String appname,
 									   String key,
-									   XxlConfUser loginUser,
+									   XxlConfUserEntity loginUser,
 									   String loginEnv);
 
-	public ReturnT<String> delete(String key, XxlConfUser loginUser, String loginEnv);
+	public ReturnT<String> delete(String key, XxlConfUserEntity loginUser, String loginEnv);
 
-	public ReturnT<String> add(XxlConfNode xxlConfNode, XxlConfUser loginUser, String loginEnv);
+	public ReturnT<String> add(XxlConfNodeEntity xxlConfNode, XxlConfUserEntity loginUser, String loginEnv);
 
-	public ReturnT<String> update(XxlConfNode xxlConfNode, XxlConfUser loginUser, String loginEnv);
+	public ReturnT<String> update(XxlConfNodeEntity xxlConfNode, XxlConfUserEntity loginUser, String loginEnv);
 
     /*ReturnT<String> syncConf(String appname, XxlConfUser loginUser, String loginEnv);*/
 

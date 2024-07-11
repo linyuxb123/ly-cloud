@@ -1,5 +1,7 @@
 package top.linyuxb.lycloud.admin.controller.resolver;
 
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import top.linyuxb.lycloud.admin.core.util.JacksonUtil;
 import top.linyuxb.lycloud.admin.core.util.ReturnT;
 import org.slf4j.Logger;
@@ -10,8 +12,6 @@ import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 import org.springframework.web.servlet.ModelAndView;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 /**
@@ -29,7 +29,7 @@ public class WebExceptionResolver implements HandlerExceptionResolver {
 
 	@Override
 	public ModelAndView resolveException(HttpServletRequest request,
-			HttpServletResponse response, Object handler, Exception ex) {
+										 HttpServletResponse response, Object handler, Exception ex) {
 
 		logger.error("WebExceptionResolver:{}", ex);
 

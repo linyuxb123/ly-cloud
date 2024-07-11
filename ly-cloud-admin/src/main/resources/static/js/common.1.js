@@ -119,7 +119,7 @@ $(function(){
     // 切换Env
     $('.changeEnv').click(function(){
         var env = $(this).attr('env');
-        $.cookie('XXL_CONF_CURRENT_ENV', env, { expires: 7 });	//$.cookie('the_cookie', '', { expires: -1 });
+        $.cookie('LY_CLOUD_CURRENT_ENV', env, { expires: 7 });	//$.cookie('the_cookie', '', { expires: -1 });
 
         window.location.reload();
     });

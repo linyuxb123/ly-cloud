@@ -74,7 +74,7 @@
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
 							当前环境：
 								<#list envList as item>
-									<#if XXL_CONF_CURRENT_ENV == item.env>
+									<#if LY_CLOUD_CURRENT_ENV == item.env>
 										${item.title}(${item.env})
 									</#if>
 								</#list>

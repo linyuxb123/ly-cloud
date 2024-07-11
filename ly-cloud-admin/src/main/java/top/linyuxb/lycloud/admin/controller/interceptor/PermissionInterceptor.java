@@ -1,25 +1,29 @@
 package top.linyuxb.lycloud.admin.controller.interceptor;
 
+import jakarta.annotation.Resource;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.web.context.request.WebRequestInterceptor;
+import org.springframework.web.servlet.handler.WebRequestHandlerInterceptorAdapter;
 import top.linyuxb.lycloud.admin.controller.annotation.PermessionLimit;
-import top.linyuxb.lycloud.admin.core.model.XxlConfUser;
+import top.linyuxb.lycloud.admin.entity.XxlConfUserEntity;
 import top.linyuxb.lycloud.admin.service.impl.LoginService;
 import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
-import org.springframework.web.servlet.handler.HandlerInterceptorAdapter;
-
-import javax.annotation.Resource;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 
 /**
  * 权限拦截, 简易版
  * @author xuxueli 2015-12-12 18:09:04
  */
 @Component
-public class PermissionInterceptor extends HandlerInterceptorAdapter {
+public class PermissionInterceptor extends WebRequestHandlerInterceptorAdapter {
 
 	@Resource
 	private LoginService loginService;
+
+	public PermissionInterceptor(WebRequestInterceptor requestInterceptor) {
+		super(requestInterceptor);
+	}
 
 	@Override
 	public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
@@ -39,7 +43,7 @@ public class PermissionInterceptor extends HandlerInterceptorAdapter {
 		}
 
 		if (needLogin) {
-			XxlConfUser loginUser = loginService.ifLogin(request);
+			XxlConfUserEntity loginUser = loginService.ifLogin(request);
 			if (loginUser == null) {
 				response.sendRedirect(request.getContextPath() + "/toLogin");
 				//request.getRequestDispatcher("/toLogin").forward(request, response);

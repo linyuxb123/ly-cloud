@@ -1,14 +1,15 @@
 package top.linyuxb.lycloud.admin.controller.interceptor;
 
-import top.linyuxb.lycloud.admin.core.model.XxlConfEnv;
+import jakarta.annotation.Resource;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.web.context.request.WebRequestInterceptor;
+import org.springframework.web.servlet.handler.WebRequestHandlerInterceptorAdapter;
 import top.linyuxb.lycloud.admin.core.util.CookieUtil;
-import top.linyuxb.lycloud.admin.dao.XxlConfEnvDao;
 import org.springframework.stereotype.Component;
-import org.springframework.web.servlet.handler.HandlerInterceptorAdapter;
+import top.linyuxb.lycloud.admin.entity.XxlConfEnvEntity;
+import top.linyuxb.lycloud.admin.repository.XxlConfEnvRepository;
 
-import javax.annotation.Resource;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 
 /**
@@ -16,18 +17,22 @@ import java.util.List;
  * @author xuxueli 2015-12-12 18:09:04
  */
 @Component
-public class EnvInterceptor extends HandlerInterceptorAdapter {
+public class EnvInterceptor extends WebRequestHandlerInterceptorAdapter {
 
-	public static final String CURRENT_ENV = "XXL_CONF_CURRENT_ENV";
+	public static final String CURRENT_ENV = "LY_CLOUD_CURRENT_ENV";
 
 	@Resource
-	private XxlConfEnvDao xxlConfEnvDao;
+	private XxlConfEnvRepository xxlConfEnvRepository;
+
+	public EnvInterceptor(WebRequestInterceptor requestInterceptor) {
+		super(requestInterceptor);
+	}
 
 	@Override
 	public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
 
 		// env list
-		List<XxlConfEnv> envList = xxlConfEnvDao.findAll();
+		List<XxlConfEnvEntity> envList = xxlConfEnvRepository.findAll();
 		if (envList==null || envList.size()==0) {
 			throw new RuntimeException("系统异常，获取Env数据失败");
 		}
@@ -36,7 +41,7 @@ public class EnvInterceptor extends HandlerInterceptorAdapter {
 		String currentEnv = envList.get(0).getEnv();
 		String currentEnvCookie = CookieUtil.getValue(request, CURRENT_ENV);
 		if (currentEnvCookie!=null && currentEnvCookie.trim().length()>0) {
-			for (XxlConfEnv envItem: envList) {
+			for (XxlConfEnvEntity envItem: envList) {
 				if (currentEnvCookie.equals(envItem.getEnv())) {
 					currentEnv = envItem.getEnv();
 				}
