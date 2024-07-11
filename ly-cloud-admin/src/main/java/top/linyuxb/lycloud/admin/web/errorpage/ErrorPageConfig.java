@@ -1,4 +1,4 @@
-package top.linyuxb.lycloud.admin.controller.errorpage;
+package top.linyuxb.lycloud.admin.web.errorpage;
 
 import org.springframework.boot.web.server.ErrorPage;
 import org.springframework.boot.web.server.ErrorPageRegistrar;

@@ -1,9 +1,9 @@
-package top.linyuxb.lycloud.admin.controller.resolver;
+package top.linyuxb.lycloud.admin.web.resolver;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import top.linyuxb.lycloud.admin.core.util.JacksonUtil;
-import top.linyuxb.lycloud.admin.core.util.ReturnT;
+import top.linyuxb.lycloud.admin.utils.JacksonUtil;
+import top.linyuxb.lycloud.admin.utils.ReturnT;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;

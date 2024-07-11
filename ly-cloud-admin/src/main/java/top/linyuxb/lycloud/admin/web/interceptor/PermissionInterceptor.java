@@ -1,11 +1,11 @@
-package top.linyuxb.lycloud.admin.controller.interceptor;
+package top.linyuxb.lycloud.admin.web.interceptor;
 
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.web.context.request.WebRequestInterceptor;
 import org.springframework.web.servlet.handler.WebRequestHandlerInterceptorAdapter;
-import top.linyuxb.lycloud.admin.controller.annotation.PermessionLimit;
+import top.linyuxb.lycloud.admin.web.annotation.PermessionLimit;
 import top.linyuxb.lycloud.admin.entity.XxlConfUserEntity;
 import top.linyuxb.lycloud.admin.service.impl.LoginService;
 import org.springframework.stereotype.Component;

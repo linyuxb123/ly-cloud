@@ -1,4 +1,4 @@
-package top.linyuxb.lycloud.admin.controller.annotation;
+package top.linyuxb.lycloud.admin.web.annotation;
 
 
 import java.lang.annotation.ElementType;

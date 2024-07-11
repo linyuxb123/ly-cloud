@@ -91,7 +91,8 @@
 					<#-- login user -->
                     <li class="dropdown">
                         <a href="javascript:" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
-							欢迎 ${Request["LY_CLOUD_LOGIN_IDENTITY"].username}
+<#--							欢迎 ${Request["LY_CLOUD_LOGIN_IDENTITY"].username}-->
+							欢迎 ${LY_CLOUD_LOGIN_IDENTITY.username}
 							<span class="caret"></span>
 						</a>
                         <ul class="dropdown-menu" role="menu">
@@ -143,7 +144,8 @@
 			<ul class="sidebar-menu">
 				<li class="header">导航</li>
 				<li class="nav-click <#if pageName == "conf">active</#if>" ><a href="${request.contextPath}/conf"><i class="fa fa-circle-o text-aqua"></i><span>配置管理</span></a></li>
-				<#if Request["LY_CLOUD_LOGIN_IDENTITY"].permission == 1>
+<#--				<#if Request["LY_CLOUD_LOGIN_IDENTITY"].permission == 1>-->
+				<#if LY_CLOUD_LOGIN_IDENTITY.permission == 1>
                     <li class="nav-click <#if pageName == "user">active</#if>" ><a href="${request.contextPath}/user"><i class="fa fa-circle-o text-green"></i><span>用户管理</span></a></li>
 					<li class="nav-click <#if pageName == "project">active</#if>" ><a href="${request.contextPath}/project"><i class="fa fa-circle-o text-yellow"></i><span>项目管理</span></a></li>
 					<li class="nav-click <#if pageName == "env">active</#if>" ><a href="${request.contextPath}/env"><i class="fa fa-circle-o text-blue"></i><span>环境管理</span></a></li>

@@ -1,6 +1,6 @@
 package top.linyuxb.lycloud.admin.service;
 
-import top.linyuxb.lycloud.admin.core.util.ReturnT;
+import top.linyuxb.lycloud.admin.utils.ReturnT;
 import org.springframework.web.context.request.async.DeferredResult;
 import top.linyuxb.lycloud.admin.entity.XxlConfNodeEntity;
 import top.linyuxb.lycloud.admin.entity.XxlConfUserEntity;

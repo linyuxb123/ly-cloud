@@ -1,4 +1,4 @@
-package top.linyuxb.lycloud.admin.core.util;
+package top.linyuxb.lycloud.admin.utils;
 
 /**
  * @author xuxueli 2015-12-4 16:32:31

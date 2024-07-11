@@ -1,4 +1,4 @@
-package top.linyuxb.lycloud.admin.core.util;
+package top.linyuxb.lycloud.admin.utils;
 
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;

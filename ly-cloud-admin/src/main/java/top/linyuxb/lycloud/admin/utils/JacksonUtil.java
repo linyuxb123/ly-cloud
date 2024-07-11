@@ -1,4 +1,4 @@
-package top.linyuxb.lycloud.admin.core.util;
+package top.linyuxb.lycloud.admin.utils;
 
 import com.fasterxml.jackson.core.JsonGenerationException;
 import com.fasterxml.jackson.core.JsonParseException;

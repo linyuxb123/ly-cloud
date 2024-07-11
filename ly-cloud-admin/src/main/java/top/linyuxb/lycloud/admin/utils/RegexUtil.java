@@ -1,4 +1,4 @@
-package top.linyuxb.lycloud.admin.core.util;
+package top.linyuxb.lycloud.admin.utils;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 

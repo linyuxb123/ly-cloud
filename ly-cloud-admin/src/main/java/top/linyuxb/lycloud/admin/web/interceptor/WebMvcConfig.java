@@ -1,4 +1,4 @@
-package top.linyuxb.lycloud.admin.controller.interceptor;
+package top.linyuxb.lycloud.admin.web.interceptor;
 
 import jakarta.annotation.Resource;
 import org.springframework.context.annotation.Configuration;
