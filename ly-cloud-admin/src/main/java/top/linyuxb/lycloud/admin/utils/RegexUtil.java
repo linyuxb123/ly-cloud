@@ -3,12 +3,13 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * regex tool
+ * Created by Intellij IDEA.
  *
- * @author xuxueli 2015-5-12 23:57:48
+ * @Author: linyuxb
+ * @Date: 2024/7/29 14:43
+ * @Desc:
  */
 public class RegexUtil {
-
 	// 字母和数字组成
 	public static final String abc_ABC_number = "^[a-zA-Z0-9]+$";
 
@@ -47,21 +48,20 @@ public class RegexUtil {
 		return matcher.matches();
 	}
 
-
-	public static void main(String[] args) {
-		System.out.println(matches(abc_number_line_point_pattern, null));
-		System.out.println(matches(abc_number_line_point_pattern, ""));
-		System.out.println(matches(abc_number_line_point_pattern, "./"));
-		System.out.println(matches(abc_number_line_point_pattern, "EE"));
-		System.out.println(matches(abc_number_line_point_pattern, "demo-project.test.conf"));
-
-		long start = System.currentTimeMillis();
-		for (int i = 0; i < 10000; i++) {
-			matches(abc_number_line_point_pattern, "abc.123.abc"+i);
-		}
-		long end = System.currentTimeMillis();
-		System.out.println("cost = " + (end-start));
-	}
+//	public static void main(String[] args) {
+//		System.out.println(matches(abc_number_line_point_pattern, null));
+//		System.out.println(matches(abc_number_line_point_pattern, ""));
+//		System.out.println(matches(abc_number_line_point_pattern, "./"));
+//		System.out.println(matches(abc_number_line_point_pattern, "EE"));
+//		System.out.println(matches(abc_number_line_point_pattern, "demo-project.test.conf"));
+//
+//		long start = System.currentTimeMillis();
+//		for (int i = 0; i < 10000; i++) {
+//			matches(abc_number_line_point_pattern, "abc.123.abc"+i);
+//		}
+//		long end = System.currentTimeMillis();
+//		System.out.println("cost = " + (end-start));
+//	}
 
 
 }

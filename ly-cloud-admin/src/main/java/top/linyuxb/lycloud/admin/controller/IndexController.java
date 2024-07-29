@@ -4,26 +4,25 @@ package top.linyuxb.lycloud.admin.controller;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import top.linyuxb.lycloud.admin.web.annotation.PermessionLimit;
-import top.linyuxb.lycloud.admin.utils.ReturnT;
-import top.linyuxb.lycloud.admin.service.impl.LoginService;
 import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
+import top.linyuxb.lycloud.admin.service.impl.LoginService;
+import top.linyuxb.lycloud.admin.utils.ReturnT;
+import top.linyuxb.lycloud.admin.web.annotation.PermissionLimit;
 
 /**
- * Created by xuxueli on 16/7/30.
+ * Created by Intellij IDEA.
+ *
+ * @Author: linyuxb
+ * @Date: 2024/7/29 14:43
+ * @Desc:
  */
-
 @Controller
 public class IndexController {
-    private static Logger logger = LoggerFactory.getLogger(IndexController.class.getName());
-
     @Resource
     private LoginService loginService;
 
@@ -33,7 +32,7 @@ public class IndexController {
     }
 
     @RequestMapping("/toLogin")
-    @PermessionLimit(limit=false)
+    @PermissionLimit(limit=false)
     public String toLogin(Model model, HttpServletRequest request) {
         if (loginService.ifLogin(request) != null) {
             return "redirect:/";
@@ -43,7 +42,7 @@ public class IndexController {
 
     @RequestMapping(value="login", method= RequestMethod.POST)
     @ResponseBody
-    @PermessionLimit(limit=false)
+    @PermissionLimit(limit=false)
     public ReturnT<String> loginDo(HttpServletRequest request, HttpServletResponse response, String userName, String password, String ifRemember){
         // valid
         if (loginService.ifLogin(request) != null) {
@@ -62,7 +61,7 @@ public class IndexController {
 
     @RequestMapping(value="logout", method=RequestMethod.POST)
     @ResponseBody
-    @PermessionLimit(limit=false)
+    @PermissionLimit(limit=false)
     public ReturnT<String> logout(HttpServletRequest request, HttpServletResponse response){
         if (loginService.ifLogin(request) != null) {
             loginService.logout(request, response);

@@ -35,10 +35,10 @@
                     <div class="col-xs-3">
                         <div class="input-group">
                             <span class="input-group-addon">项目</span>
-                            <select class="form-control" id="appname" >
+                            <select class="form-control" id="app" >
                                 <#--<option value="" >全部</option>-->
 								<#list ProjectList as item>
-									<option value="${item.appname}" <#if item.appname = project.appname>selected</#if> >${item.title}</option>
+									<option value="${item.app}" <#if item.app = project.app>selected</#if> >${item.title}</option>
 								</#list>
                             </select>
                         </div>
@@ -107,10 +107,10 @@
 							<label for="firstname" class="col-sm-2 control-label">KEY</label>
                             <div class="col-sm-10">
 								<div class="input-group" >
-									<span class="input-group-addon" style="background-color: #eee;" >${project.appname}.</span>
+									<span class="input-group-addon" style="background-color: #eee;" >${project.app}.</span>
 									<input type="text" class="form-control" name="key" placeholder="请输入配置Key" maxlength="100" >
 
-                                    <input type="hidden" name="appname" value="${project.appname}" >
+                                    <input type="hidden" name="app" value="${project.app}" >
 
                                 </div>
                             </div>

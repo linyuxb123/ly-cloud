@@ -5,9 +5,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * Cookie.Util
+ * Created by Intellij IDEA.
  *
- * @author xuxueli 2015-12-12 18:01:06
+ * @Author: linyuxb
+ * @Date: 2024/7/29 14:43
+ * @Desc:
  */
 public class CookieUtil {
 

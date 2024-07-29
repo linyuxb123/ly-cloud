@@ -6,9 +6,11 @@ import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * web mvc config
+ * Created by Intellij IDEA.
  *
- * @author xuxueli 2018-04-02 20:48:20
+ * @Author: linyuxb
+ * @Date: 2024/7/29 14:43
+ * @Desc: web mvc 设置
  */
 @Configuration
 public class WebMvcConfig implements WebMvcConfigurer {

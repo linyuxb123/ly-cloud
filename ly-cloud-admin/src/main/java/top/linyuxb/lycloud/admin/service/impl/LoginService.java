@@ -3,20 +3,22 @@ package top.linyuxb.lycloud.admin.service.impl;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.util.DigestUtils;
+import top.linyuxb.lycloud.admin.entity.LyCloudUserEntity;
+import top.linyuxb.lycloud.admin.repository.LyCloudUserRepository;
 import top.linyuxb.lycloud.admin.utils.CookieUtil;
 import top.linyuxb.lycloud.admin.utils.JacksonUtil;
 import top.linyuxb.lycloud.admin.utils.ReturnT;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.util.DigestUtils;
-import top.linyuxb.lycloud.admin.entity.XxlConfUserEntity;
-import top.linyuxb.lycloud.admin.repository.XxlConfUserRepository;
 
 import java.math.BigInteger;
 
 /**
- * Login Service
+ * Created by Intellij IDEA.
  *
- * @author xuxueli 2018-02-04 03:25:55
+ * @Author: linyuxb
+ * @Date: 2024/7/29 14:43
+ * @Desc: 登入服务
  */
 @Configuration
 public class LoginService {
@@ -24,20 +26,21 @@ public class LoginService {
     public static final String LOGIN_IDENTITY = "LY_CLOUD_LOGIN_IDENTITY";
 
     @Resource
-    private XxlConfUserRepository xxlConfUserRepository;
+    private LyCloudUserRepository lyCloudUserRepository;
 
-    private String makeToken(XxlConfUserEntity xxlConfUser){
-        String tokenJson = JacksonUtil.writeValueAsString(xxlConfUser);
+    private String makeToken(LyCloudUserEntity lyCloudUserEntity) {
+        String tokenJson = JacksonUtil.writeValueAsString(lyCloudUserEntity);
         String tokenHex = new BigInteger(tokenJson.getBytes()).toString(16);
         return tokenHex;
     }
-    private XxlConfUserEntity parseToken(String tokenHex){
-        XxlConfUserEntity xxlConfUser = null;
+
+    private LyCloudUserEntity parseToken(String tokenHex) {
+        LyCloudUserEntity lyCloudUser = null;
         if (tokenHex != null) {
             String tokenJson = new String(new BigInteger(tokenHex, 16).toByteArray());      // username_password(md5)
-            xxlConfUser = JacksonUtil.readValue(tokenJson, XxlConfUserEntity.class);
+            lyCloudUser = JacksonUtil.readValue(tokenJson, LyCloudUserEntity.class);
         }
-        return xxlConfUser;
+        return lyCloudUser;
     }
 
     /**
@@ -49,19 +52,19 @@ public class LoginService {
      * @param ifRemember
      * @return
      */
-    public ReturnT<String> login(HttpServletResponse response, String usernameParam, String passwordParam, boolean ifRemember){
+    public ReturnT<String> login(HttpServletResponse response, String usernameParam, String passwordParam, boolean ifRemember) {
 
-        XxlConfUserEntity xxlConfUser = xxlConfUserRepository.findByUsername(usernameParam);
-        if (xxlConfUser == null) {
-            return new ReturnT<String>(500, "账号或密码错误");
+        LyCloudUserEntity lyCloudUserEntity = lyCloudUserRepository.findByUsername(usernameParam);
+        if (lyCloudUserEntity == null) {
+            return new ReturnT<>(500, "账号或密码错误");
         }
 
         String passwordParamMd5 = DigestUtils.md5DigestAsHex(passwordParam.getBytes());
-        if (!xxlConfUser.getPassword().equals(passwordParamMd5)) {
-            return new ReturnT<String>(500, "账号或密码错误");
+        if (!lyCloudUserEntity.getPassword().equals(passwordParamMd5)) {
+            return new ReturnT<>(500, "账号或密码错误");
         }
 
-        String loginToken = makeToken(xxlConfUser);
+        String loginToken = makeToken(lyCloudUserEntity);
 
         // do login
         CookieUtil.set(response, LOGIN_IDENTITY, loginToken, ifRemember);
@@ -74,7 +77,7 @@ public class LoginService {
      * @param request
      * @param response
      */
-    public void logout(HttpServletRequest request, HttpServletResponse response){
+    public void logout(HttpServletRequest request, HttpServletResponse response) {
         CookieUtil.remove(request, response, LOGIN_IDENTITY);
     }
 
@@ -84,12 +87,12 @@ public class LoginService {
      * @param request
      * @return
      */
-    public XxlConfUserEntity ifLogin(HttpServletRequest request){
+    public LyCloudUserEntity ifLogin(HttpServletRequest request) {
         String cookieToken = CookieUtil.getValue(request, LOGIN_IDENTITY);
         if (cookieToken != null) {
-            XxlConfUserEntity cookieUser = parseToken(cookieToken);
+            LyCloudUserEntity cookieUser = parseToken(cookieToken);
             if (cookieUser != null) {
-                XxlConfUserEntity dbUser = xxlConfUserRepository.findByUsername(cookieUser.getUsername());
+                LyCloudUserEntity dbUser = lyCloudUserRepository.findByUsername(cookieUser.getUsername());
                 if (dbUser != null) {
                     if (cookieUser.getPassword().equals(dbUser.getPassword())) {
                         return dbUser;

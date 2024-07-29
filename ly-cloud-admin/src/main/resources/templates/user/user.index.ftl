@@ -191,10 +191,10 @@
                                     <#if projectList?exists>
                                         <#list projectList as project>
                                             <tr>
-                                                <td>${project.title}(${project.appname})</td>
+                                                <td>${project.title}(${project.app})</td>
                                                 <#list envList as env>
                                                     <td>
-                                                        <input type="checkbox" name="permissionData" value="${project.appname}#${env.env}" >
+                                                        <input type="checkbox" name="permissionData" value="${project.app}#${env.env}" >
                                                     </td>
                                                 </#list>
                                             </tr>

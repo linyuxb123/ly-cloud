@@ -10,6 +10,7 @@ CREATE TABLE `ly_conf_env`
     `id`     bigint       NOT NULL AUTO_INCREMENT,
     `env`    varchar(100) NOT NULL COMMENT 'Env',
     `title`  varchar(100) NOT NULL COMMENT '环境名称',
+    `order`  tinyint(4)   NOT NULL DEFAULT '0' COMMENT '显示排序',
     `status` tinyint(1)   NOT NULL DEFAULT '1' COMMENT '状态：0-无效，1-有效',
     `ctime`  timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     `utime`  timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
@@ -86,10 +87,26 @@ CREATE TABLE `ly_conf_server`
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4 comment '服务注册表';
 
-INSERT INTO `ly_conf_env` (`env`, `title`)
-VALUES ('test', '测试环境'),
-       ('pre', '预发布环境'),
-       ('prod', '生产环境');
+DROP TABLE IF EXISTS `ly_cloud_user`;
+CREATE TABLE `ly_cloud_user`
+(
+    `id`              int(11)      NOT NULL AUTO_INCREMENT,
+    `username`        varchar(100) NOT NULL COMMENT '账号',
+    `password`        varchar(100) NOT NULL COMMENT '密码',
+    `permission`      tinyint(4)   NOT NULL DEFAULT '0' COMMENT '权限：0-普通用户、1-管理员',
+    `permission_data` varchar(1000)         DEFAULT NULL COMMENT '权限配置数据',
+    `status`          tinyint(1)   NOT NULL DEFAULT '1' COMMENT '状态：0-无效，1-有效',
+    `ctime`           timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `utime`           timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (`id`),
+    KEY `idx_username` (`username`)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4 comment '微服务用户表';
+
+INSERT INTO `ly_conf_env` (`env`, `title`, `order`)
+VALUES ('test', '测试环境', 10),
+       ('pre', '预发布环境', 20),
+       ('prod', '生产环境', 30);
 
 INSERT INTO `ly_conf_cluster` (`env`, `title`, `cluster_key`, `cluster_ips`, `order`)
 VALUES ('test', '测试集群_01', 'test_01', '172.16.154.1', 1),
@@ -121,5 +138,8 @@ VALUES ('test', 'test_01', 'default.key01', '1', '测试配置01', '1', ''),
         'org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy', 'jpa自动映射驼峰配置', '3', 'test_01'),
        ('test', 'test_01', 'spring.jpa.show-sql', 'true', 'jpa日志配置', '3', 'test_01');
 
+INSERT INTO `ly_cloud_user` (`username`, `password`, `permission`, `permission_data`)
+VALUES ('admin', 'e10adc3949ba59abbe56e057f20f883e', 1, NULL),
+       ('user', 'e10adc3949ba59abbe56e057f20f883e', 0, 'default#test,default#ppe');
 
 

@@ -5,24 +5,19 @@ import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
 
 /**
- * Jackson util
+ * Created by Intellij IDEA.
  *
- * 1、obj need private and set/get；
- * 2、do not support inner class；
- *
- * @author xuxueli 2015-9-25 18:02:56
+ * @Author: linyuxb
+ * @Date: 2024/7/29 14:43
+ * @Desc:
  */
+@Slf4j
 public class JacksonUtil {
-	private static Logger logger = LoggerFactory.getLogger(JacksonUtil.class);
-
 	private final static ObjectMapper objectMapper = new ObjectMapper();
 	public static ObjectMapper getInstance() {
 		return objectMapper;
@@ -39,11 +34,11 @@ public class JacksonUtil {
 		try {
 			return getInstance().writeValueAsString(obj);
 		} catch (JsonGenerationException e) {
-			logger.error(e.getMessage(), e);
+			log.error(e.getMessage(), e);
 		} catch (JsonMappingException e) {
-			logger.error(e.getMessage(), e);
+			log.error(e.getMessage(), e);
 		} catch (IOException e) {
-			logger.error(e.getMessage(), e);
+			log.error(e.getMessage(), e);
 		}
 		return null;
 	}
@@ -60,11 +55,11 @@ public class JacksonUtil {
 		try {
 			return getInstance().readValue(jsonStr, clazz);
 		} catch (JsonParseException e) {
-			logger.error(e.getMessage(), e);
+			log.error(e.getMessage(), e);
 		} catch (JsonMappingException e) {
-			logger.error(e.getMessage(), e);
+			log.error(e.getMessage(), e);
 		} catch (IOException e) {
-			logger.error(e.getMessage(), e);
+			log.error(e.getMessage(), e);
 		}
 		return null;
 	}
@@ -72,25 +67,25 @@ public class JacksonUtil {
 		try {
 			return getInstance().readValue(jsonStr, new TypeReference<T>() { });
 		} catch (JsonParseException e) {
-			logger.error(e.getMessage(), e);
+			log.error(e.getMessage(), e);
 		} catch (JsonMappingException e) {
-			logger.error(e.getMessage(), e);
+			log.error(e.getMessage(), e);
 		} catch (IOException e) {
-			logger.error(e.getMessage(), e);
+			log.error(e.getMessage(), e);
 		}
 		return null;
 	}
 
-	public static void main(String[] args) {
-		try {
-			Map<String, String> map = new HashMap<String, String>();
-			map.put("aaa", "111");
-			map.put("bbb", "222");
-			String json = writeValueAsString(map);
-			System.out.println(json);
-			System.out.println(readValue(json, Map.class));
-		} catch (Exception e) {
-			logger.error(e.getMessage(), e);
-		}
-	}
+//	public static void main(String[] args) {
+//		try {
+//			Map<String, String> map = new HashMap<String, String>();
+//			map.put("aaa", "111");
+//			map.put("bbb", "222");
+//			String json = writeValueAsString(map);
+//			System.out.println(json);
+//			System.out.println(readValue(json, Map.class));
+//		} catch (Exception e) {
+//			log.error(e.getMessage(), e);
+//		}
+//	}
 }

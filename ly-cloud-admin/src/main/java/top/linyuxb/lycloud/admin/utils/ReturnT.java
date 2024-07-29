@@ -1,7 +1,11 @@
 package top.linyuxb.lycloud.admin.utils;
 
 /**
- * @author xuxueli 2015-12-4 16:32:31
+ * Created by Intellij IDEA.
+ *
+ * @Author: linyuxb
+ * @Date: 2024/7/29 14:43
+ * @Desc:
  */
 public class ReturnT<T> {
 

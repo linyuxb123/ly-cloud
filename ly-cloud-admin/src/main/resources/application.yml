@@ -26,11 +26,3 @@ spring:
         physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
     show-sql: true
 
-#mybatis:
-#  mapper-locations: classpath:/mybatis-mapper/*Mapper.xml
-xxl:
-  conf:
-    confdata:
-      filepath: /Users/fbhou/hfb/git/xxl-conf/confdata
-    access:
-      token: ''

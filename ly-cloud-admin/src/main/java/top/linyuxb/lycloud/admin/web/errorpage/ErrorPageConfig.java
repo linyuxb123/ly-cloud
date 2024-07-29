@@ -7,7 +7,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
 /**
- * @author xuxueli 2018-06-11 20:50:02
+ * Created by Intellij IDEA.
+ *
+ * @Author: linyuxb
+ * @Date: 2024/7/29 14:43
+ * @Desc:
  */
 @Component
 public class ErrorPageConfig implements ErrorPageRegistrar {
