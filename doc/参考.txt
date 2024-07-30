@@ -4,3 +4,6 @@ https://blog.csdn.net/ao_li_ao_/article/details/120445398
 
 springData-jpa 参考：
 https://blog.csdn.net/ming19951224/article/details/106308544
+
+gate way 网管配置 参考：
+https://blog.csdn.net/yuechuzhixing/article/details/132141251

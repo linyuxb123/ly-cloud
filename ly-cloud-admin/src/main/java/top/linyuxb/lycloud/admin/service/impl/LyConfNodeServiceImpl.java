@@ -5,11 +5,15 @@ import jakarta.persistence.criteria.Predicate;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.BeanWrapper;
+import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import top.linyuxb.lycloud.admin.constant.StatusEnum;
 import top.linyuxb.lycloud.admin.entity.LyCloudUserEntity;
 import top.linyuxb.lycloud.admin.entity.LyConfEnvEntity;
 import top.linyuxb.lycloud.admin.entity.LyConfNodeEntity;
@@ -18,12 +22,10 @@ import top.linyuxb.lycloud.admin.repository.LyConfEnvRepository;
 import top.linyuxb.lycloud.admin.repository.LyConfNodeRepository;
 import top.linyuxb.lycloud.admin.repository.LyConfProjectRepository;
 import top.linyuxb.lycloud.admin.service.ILyConfNodeService;
+import top.linyuxb.lycloud.admin.utils.EntityUtil;
 import top.linyuxb.lycloud.admin.utils.ReturnT;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Created by Intellij IDEA.
@@ -55,13 +57,12 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
     }
 
     @Override
-    public Map<String, Object> pageList(int offset, int pagesize, String appname, String key,
+    public Map<String, Object> pageList(int offset, int pagesize, String app, String key,
                                         LyCloudUserEntity loginUser, String loginEnv) {
         // project permission
-        if (StringUtils.isBlank(loginEnv) || StringUtils.isBlank(appname) ||
-                !ifHasProjectPermission(loginUser, loginEnv, appname)) {
-            //return new ReturnT<String>(500, "您没有该项目的配置权限,请联系管理员开通");
-            Map<String, Object> emptyMap = new HashMap<String, Object>();
+        if (StringUtils.isBlank(loginEnv) || StringUtils.isBlank(app) ||
+                !ifHasProjectPermission(loginUser, loginEnv, app)) {
+            Map<String, Object> emptyMap = new HashMap<>();
             emptyMap.put("data", new ArrayList<>());
             emptyMap.put("recordsTotal", 0);
             emptyMap.put("recordsFiltered", 0);
@@ -74,8 +75,8 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
             if (StringUtils.isNotBlank(loginEnv)) {
                 predicates.add(cb.equal(root.get("env").as(String.class), loginEnv));
             }
-            if (StringUtils.isNotBlank(appname)) {
-                predicates.add(cb.equal(root.get("app").as(String.class), appname));
+            if (StringUtils.isNotBlank(app)) {
+                predicates.add(cb.equal(root.get("app").as(String.class), app));
             }
             if (StringUtils.isNotBlank(key)) {
                 predicates.add(cb.like(root.get("key").as(String.class), "%" + key + "%"));
@@ -83,7 +84,7 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
             return cb.and(predicates.toArray(new Predicate[predicates.size()]));
         };
         Page<LyConfNodeEntity> all = lyConfNodeRepository.findAll(querySpecifi,
-                PageRequest.of((offset > 0 ? offset / pagesize : 1), pagesize));
+                PageRequest.of((offset > 0 ? offset / pagesize : 0), pagesize));
         List<LyConfNodeEntity> data = all.getContent();
         int list_count = (int) all.getTotalElements();
 
@@ -110,7 +111,7 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
         if (!ifHasProjectPermission(loginUser, loginEnv, existNode.getApp())) {
             return new ReturnT<>(500, "您没有该项目的配置权限,请联系管理员开通");
         }
-        lyConfNodeRepository.deleteByEnvAndKey(loginEnv, key);
+        lyConfNodeRepository.removeById(existNode.getId());
 
         return ReturnT.SUCCESS;
     }
@@ -169,7 +170,7 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
         if (StringUtils.isBlank(lyConfNode.getKey())) {
             return new ReturnT<>(500, "配置Key不可为空");
         }
-        LyConfNodeEntity existNode = lyConfNodeRepository.findByEnvAndKey(lyConfNode.getEnv(), lyConfNode.getKey());
+        LyConfNodeEntity existNode = lyConfNodeRepository.findByIdAndStatus(lyConfNode.getId(), StatusEnum.VALID.getType());
         if (existNode == null) {
             return new ReturnT<>(500, "配置Key非法");
         }
@@ -184,11 +185,8 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
         if (lyConfNode.getValue() == null) {
             lyConfNode.setValue("");
         }
-
-        existNode.setTitle(lyConfNode.getTitle());
-        existNode.setValue(lyConfNode.getValue());
+        BeanUtils.copyProperties(lyConfNode, existNode, EntityUtil.getNullPropertyNames(lyConfNode));
         lyConfNodeRepository.save(existNode);
-
         return ReturnT.SUCCESS;
     }
 

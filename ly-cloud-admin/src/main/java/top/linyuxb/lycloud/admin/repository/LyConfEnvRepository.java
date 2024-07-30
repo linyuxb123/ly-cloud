@@ -16,7 +16,7 @@ import top.linyuxb.lycloud.admin.entity.LyConfEnvEntity;
  * @Desc:
  */
 @Repository
-public interface LyConfEnvRepository extends JpaRepository<LyConfEnvEntity, Integer>, JpaSpecificationExecutor<LyConfEnvEntity> {
+public interface LyConfEnvRepository extends JpaRepository<LyConfEnvEntity, Long>, JpaSpecificationExecutor<LyConfEnvEntity> {
     /**
      * 环境查询
      * @param env

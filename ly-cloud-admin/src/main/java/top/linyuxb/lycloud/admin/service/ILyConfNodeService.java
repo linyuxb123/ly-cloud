@@ -1,5 +1,6 @@
 package top.linyuxb.lycloud.admin.service;
 
+import org.springframework.transaction.annotation.Transactional;
 import top.linyuxb.lycloud.admin.entity.LyCloudUserEntity;
 import top.linyuxb.lycloud.admin.entity.LyConfNodeEntity;
 import top.linyuxb.lycloud.admin.utils.ReturnT;
@@ -23,6 +24,7 @@ public interface ILyConfNodeService {
 
     ReturnT<String> add(LyConfNodeEntity lyConfNode, LyCloudUserEntity loginUser, String loginEnv);
 
+    @Transactional(rollbackFor = Exception.class)
     ReturnT<String> update(LyConfNodeEntity lyConfNode, LyCloudUserEntity loginUser, String loginEnv);
 
 }

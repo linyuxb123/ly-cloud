@@ -14,7 +14,6 @@
 	<div class="wrapper">
 		
 		<@netCommon.commonHeader />
-
 		<@netCommon.commonLeft "conf" />
 
 		<!-- Content Wrapper. Contains page content -->
@@ -22,15 +21,10 @@
 			<!-- Content Header (Page header) -->
 			<section class="content-header">
 				<h1>配置管理 <small></small></h1>
-				<#--<ol class="breadcrumb">
-					<li><a><i class="fa fa-dashboard"></i>配置中心</a></li>
-					<li class="active">配置管理</li>
-				</ol>-->
 			</section>
 
 			<!-- Main content -->
 			<section class="content">
-			
                 <div class="row">
                     <div class="col-xs-3">
                         <div class="input-group">
@@ -55,9 +49,6 @@
                     <div class="col-xs-2">
                         <button class="btn btn-block btn-success" id="add" type="button">新增配置</button>
                     </div>
-                    <#--<div class="col-xs-2">
-                        <button class="btn btn-block btn-nomal" id="syncConf">全量同步</button>
-                    </div>-->
                 </div>
 
 				<!-- 全部配置 -->
@@ -66,6 +57,7 @@
 	                  	<table id="conf_list" class="table table-bordered table-hover" width="100%" >
 		                    <thead>
 		                      	<tr>
+                                    <th>ID</th>
                                     <th>KEY</th>
 			                        <th>VALUE</th>
 			                        <th>描述</th>
@@ -146,7 +138,10 @@
 	         	</div>
 	         	<div class="modal-body">
 					<form class="form-horizontal form" role="form" >
-                        <div class="form-group">
+						<label>
+							<input type="text" name="id" hidden="hidden" >
+						</label>
+						<div class="form-group">
                             <label for="lastname" class="col-sm-2 control-label">环境</label>
                             <div class="col-sm-10">
                                 <input type="text" class="form-control" name="env" value="${LY_CLOUD_CURRENT_ENV}" readonly >
@@ -186,7 +181,7 @@
     <script src="${request.contextPath}/static/adminlte/plugins/datatables/jquery.dataTables.min.js"></script>
     <script src="${request.contextPath}/static/adminlte/plugins/datatables/dataTables.bootstrap.min.js"></script>
     <script src="${request.contextPath}/static/adminlte/plugins/daterangepicker/moment.min.js"></script>
-    <script src="${request.contextPath}/static/js/xxl.alert.1.js"></script>
+    <script src="${request.contextPath}/static/js/ly.alert.1.js"></script>
     <script src="${request.contextPath}/static/js/conf.1.js"></script>
 	
 </body>

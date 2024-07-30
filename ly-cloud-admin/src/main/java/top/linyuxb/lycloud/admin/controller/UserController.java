@@ -73,7 +73,7 @@ public class UserController {
             return cb.and(predicates.toArray(new Predicate[predicates.size()]));
         };
         Page<LyCloudUserEntity> all = lyCloudUserRepository.findAll(querySpecifi,
-                PageRequest.of((start > 0 ? start / length : 1), length));
+                PageRequest.of((start > 0 ? start / length : 0), length));
         List<LyCloudUserEntity> data = all.getContent();
         int list_count = (int) all.getTotalElements();
 

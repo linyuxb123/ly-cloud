@@ -16,7 +16,7 @@ import top.linyuxb.lycloud.admin.entity.LyConfNodeEntity;
  * @Desc:
  */
 @Repository
-public interface LyConfNodeRepository extends JpaRepository<LyConfNodeEntity, Integer>, JpaSpecificationExecutor<LyConfNodeEntity> {
+public interface LyConfNodeRepository extends JpaRepository<LyConfNodeEntity, Long>, JpaSpecificationExecutor<LyConfNodeEntity> {
     /**
      * 配置查询
      *
@@ -27,14 +27,34 @@ public interface LyConfNodeRepository extends JpaRepository<LyConfNodeEntity, In
     LyConfNodeEntity findByEnvAndKey(String env, String key);
 
     /**
+     * 通过id查询
+     *
+     * @param id
+     * @param status
+     * @return
+     */
+    LyConfNodeEntity findByIdAndStatus(Long id, Integer status);
+
+    /**
+     * 通过id更新属性
+     *
+     * @param value
+     * @param title
+     * @param id
+     */
+    @Modifying
+    @Transactional
+    @Query(value = "UPDATE ly_conf_node node SET node.`value` = ?1, `title` = ?2 where `id` = ?3 and `status` = 1", nativeQuery = true)
+    void editFieldById(String value, String title, Long id);
+
+    /**
      * 配置删除
      *
-     * @param env
-     * @param key
+     * @param id
      * @return
      */
     @Modifying
     @Transactional
-    @Query(value = "UPDATE ly_conf_node SET status = 0 WHERE env = ?1 and `key` = ?2 and status = 1", nativeQuery = true)
-    Integer deleteByEnvAndKey(String env, String key);
+    @Query(value = "UPDATE ly_conf_node SET `status` = 0 WHERE `id` = ?1 and `status` = 1", nativeQuery = true)
+    void removeById(Long id);
 }

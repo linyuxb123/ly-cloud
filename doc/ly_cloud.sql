@@ -114,8 +114,8 @@ VALUES ('test', '测试集群_01', 'test_01', '172.16.154.1', 1),
        ('prod', '生产集群_01', 'prod_01', '172.16.154.1,127.0.0.1', 3);
 
 INSERT INTO `ly_conf_project` (`app`, `title`)
-VALUES ('project_01', '示例项目01'),
-       ('project_02', '示例项目02');
+VALUES ('test_01', '示例项目01'),
+       ('test_02', '示例项目02');
 
 INSERT INTO `ly_conf_node` (`env`, `app`, `key`, `value`, `title`, `type`, `server_infos`)
 VALUES ('test', 'test_01', 'default.key01', '1', '测试配置01', '1', ''),

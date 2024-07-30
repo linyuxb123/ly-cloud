@@ -1,9 +1,6 @@
 package top.linyuxb.lycloud.admin.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -22,7 +19,8 @@ import java.sql.Timestamp;
 @Table(name = "ly_conf_env")
 public class LyConfEnvEntity {
     @Id
-    private Integer id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private String env;
     private String title;
     @Column(name = "`order`")

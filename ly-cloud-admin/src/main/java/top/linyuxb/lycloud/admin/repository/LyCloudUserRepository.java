@@ -16,7 +16,7 @@ import top.linyuxb.lycloud.admin.entity.LyCloudUserEntity;
  * @Desc:
  */
 @Repository
-public interface LyCloudUserRepository extends JpaRepository<LyCloudUserEntity, Integer>, JpaSpecificationExecutor<LyCloudUserEntity> {
+public interface LyCloudUserRepository extends JpaRepository<LyCloudUserEntity, Long>, JpaSpecificationExecutor<LyCloudUserEntity> {
     /**
      * 用户查询
      *

@@ -13,5 +13,5 @@ import top.linyuxb.lycloud.admin.entity.LyConfServerEntity;
  * @Desc:
  */
 @Repository
-public interface LyConfServerRepository extends JpaRepository<LyConfServerEntity, Integer>, JpaSpecificationExecutor<LyConfServerEntity> {
+public interface LyConfServerRepository extends JpaRepository<LyConfServerEntity, Long>, JpaSpecificationExecutor<LyConfServerEntity> {
 }
