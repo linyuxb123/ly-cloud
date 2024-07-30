@@ -3,8 +3,16 @@ package top.linyuxb.lycloud.admin.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.DynamicUpdate;
+import org.springframework.data.annotation.CreatedBy;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedBy;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import top.linyuxb.lycloud.admin.config.CustomEntityAuditingListener;
 
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 /**
  * Created by Intellij IDEA.
@@ -17,7 +25,7 @@ import java.sql.Timestamp;
 @Getter
 @Entity
 @Table(name = "ly_conf_server")
-public class LyConfServerEntity {
+public class LyConfServerEntity extends BaseEntity{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -27,8 +35,4 @@ public class LyConfServerEntity {
     private String server_port;
     private Timestamp active;
     private Integer weight;
-
-    private Integer status;
-    private Timestamp ctime;
-    private Timestamp utime;
 }

@@ -50,7 +50,6 @@ public class UserController {
 
         List<LyConfEnvEntity> envList = lyConfEnvRepository.findAll();
         model.addAttribute("envList", envList);
-
         return "user/user.index";
     }
 
@@ -61,7 +60,6 @@ public class UserController {
                                         @RequestParam(required = false, defaultValue = "10") int length,
                                         String username,
                                         int permission) {
-        // xxlConfNode in mysql
         Specification<LyCloudUserEntity> querySpecifi = (root, criteriaQuery, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             if (StringUtils.isNotBlank(username)) {
