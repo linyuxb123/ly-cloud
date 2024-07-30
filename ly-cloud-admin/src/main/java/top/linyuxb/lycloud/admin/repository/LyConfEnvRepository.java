@@ -19,13 +19,24 @@ import top.linyuxb.lycloud.admin.entity.LyConfEnvEntity;
 public interface LyConfEnvRepository extends JpaRepository<LyConfEnvEntity, Long>, JpaSpecificationExecutor<LyConfEnvEntity> {
     /**
      * 环境查询
+     *
      * @param env
      * @return
      */
     LyConfEnvEntity findByEnv(String env);
 
     /**
+     * 通过id和状态查询
+     *
+     * @param id
+     * @param status
+     * @return
+     */
+    LyConfEnvEntity findByIdAndStatus(Long id, Integer status);
+
+    /**
      * 环境删除
+     *
      * @param env
      * @return
      */

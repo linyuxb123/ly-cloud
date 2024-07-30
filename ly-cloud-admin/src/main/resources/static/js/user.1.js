@@ -21,10 +21,11 @@ $(function(){
 		"ordering": false,
 		//"scrollX": true,	// X轴滚动条，取消自适应
 		"columns": [
-			{ "data": 'username', 'width': '40%'},
+			{ "data": 'id', 'width': '20%'},
+			{ "data": 'username', 'width': '30%'},
 			{
 				"data": 'permission',
-				'width': '30%',
+				'width': '20%',
 				"visible" : true,
 				"render": function ( data, type, row ) {
 				    var tmp = '';

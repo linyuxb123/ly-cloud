@@ -2,7 +2,7 @@ $(function() {
 
 	// remove
 	$('.remove').on('click', function(){
-		var appname = $(this).attr('appname');
+		var app = $(this).attr('app');
 
         layer.confirm( "确认删除该项目?" , {
             icon: 3,
@@ -14,7 +14,7 @@ $(function() {
             $.ajax({
                 type : 'POST',
                 url : base_url + '/project/remove',
-                data : {"appname":appname},
+                data : {"app":app},
                 dataType : "json",
                 success : function(data){
                     if (data.code == 200) {
@@ -56,7 +56,7 @@ $(function() {
 		errorClass : 'help-block',
 		focusInvalid : true,
 		rules : {
-            appname : {
+            app : {
 				required : true,
 				rangelength:[4,100],
 				myValid01 : true
@@ -67,9 +67,9 @@ $(function() {
 			}
 		},
 		messages : {
-            appname : {
-				required :"请输入AppName",
-				rangelength:"AppName长度限制为4~100"
+            app : {
+				required :"请输入App",
+				rangelength:"App长度限制为4~100"
 			},
             title : {
 				required :"请输入项目名称",
@@ -115,7 +115,8 @@ $(function() {
 	});
 
 	$('.update').on('click', function(){
-		$("#updateModal .form input[name='appname']").val($(this).attr("appname"));
+		$("#updateModal .form input[name='id']").val($(this).attr("id"));
+		$("#updateModal .form input[name='app']").val($(this).attr("app"));
 		$("#updateModal .form input[name='title']").val($(this).attr("title"));
 
 		$('#updateModal').modal({backdrop: false, keyboard: false}).modal('show');
@@ -125,7 +126,7 @@ $(function() {
 		errorClass : 'help-block',
 		focusInvalid : true,
         rules : {
-            appname : {
+            app : {
                 required : true,
                 rangelength:[4,100],
                 myValid01 : true
@@ -136,9 +137,9 @@ $(function() {
             }
         },
         messages : {
-            appname : {
-                required :"请输入AppName",
-                rangelength:"AppName长度限制为4~100"
+            app : {
+                required :"请输入App",
+                rangelength:"App长度限制为4~100"
             },
             title : {
                 required :"请输入项目名称",

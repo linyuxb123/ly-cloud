@@ -3,13 +3,17 @@ package top.linyuxb.lycloud.admin.controller;
 import jakarta.annotation.Resource;
 import jakarta.persistence.criteria.Predicate;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
+import top.linyuxb.lycloud.admin.constant.StatusEnum;
 import top.linyuxb.lycloud.admin.entity.LyConfEnvEntity;
+import top.linyuxb.lycloud.admin.entity.LyConfNodeEntity;
 import top.linyuxb.lycloud.admin.repository.LyConfEnvRepository;
 import top.linyuxb.lycloud.admin.repository.LyConfNodeRepository;
+import top.linyuxb.lycloud.admin.utils.EntityUtil;
 import top.linyuxb.lycloud.admin.utils.ReturnT;
 import top.linyuxb.lycloud.admin.web.annotation.PermissionLimit;
 
@@ -79,8 +83,9 @@ public class EnvController {
         if (StringUtils.isBlank(lyConfEnv.getTitle())) {
             return new ReturnT<>(500, "请输入Env名称");
         }
-
-        lyConfEnvRepository.save(lyConfEnv);
+        LyConfEnvEntity existEnv = lyConfEnvRepository.findByIdAndStatus(lyConfEnv.getId(), StatusEnum.VALID.getType());
+        BeanUtils.copyProperties(lyConfEnv, existEnv, EntityUtil.getNullPropertyNames(lyConfEnv));
+        lyConfEnvRepository.save(existEnv);
         return ReturnT.SUCCESS;
     }
 

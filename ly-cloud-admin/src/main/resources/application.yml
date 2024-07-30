@@ -13,7 +13,7 @@ spring:
     charset: UTF-8
     request-context-attribute: request
     settings:
-      number_format: 0.
+      number_format: 0
   datasource:
     url: jdbc:mysql://127.0.0.1:3306/ly_cloud?Unicode=true&characterEncoding=UTF-8
     username: root

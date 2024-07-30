@@ -36,11 +36,11 @@ $(function () {
         "ordering": false,
         //"scrollX": true,	// X轴滚动条，取消自适应
         "columns": [
-            {"data": 'id', 'width': '20%', "visible": true},
-            {"data": 'key', 'width': '20%', "visible": true},
+            {"data": 'id', 'width': '15%', "visible": true},
+            {"data": 'key', 'width': '15%', "visible": true},
             {
                 "data": 'value',
-                'width': '30%',
+                'width': '25%',
                 "visible": true,
                 "render": function (data, type, row) {
 
@@ -49,7 +49,7 @@ $(function () {
                     ;
                 }
             },
-            {"data": 'title', 'width': '30%', "visible": true},
+            {"data": 'title', 'width': '25%', "visible": true},
             {
                 "data": '操作',
                 'width': '20%',

@@ -37,6 +37,7 @@
 			              	<table id="joblog_list" class="table table-bordered table-striped display" width="100%" >
 				                <thead>
 					            	<tr>
+                                        <th>Id</th>
                                         <th>App</th>
                                         <th>项目名称</th>
 					                </tr>
@@ -45,8 +46,9 @@
 								<#if list?exists && list?size gt 0>
 								<#list list as project>
 									<tr>
-                                        <td width="40%" >${project.app}</td>
-                                        <td width="40%" >${project.title}</td>
+                                        <td width="20%" >${project.id ? int}</td>
+                                        <td width="30%" >${project.app}</td>
+                                        <td width="30%" >${project.title}</td>
 										<td width="20%" >
                                             <button class="btn btn-warning btn-xs update" app="${project.app}" title="${project.title}" >编辑</button>
                                             <button class="btn btn-danger btn-xs remove" app="${project.app}" >删除</button>
@@ -102,6 +104,9 @@
                 </div>
                 <div class="modal-body">
                     <form class="form-horizontal form" role="form" >
+                        <label>
+                            <input type="text" name="id" hidden="hidden" >
+                        </label>
                         <div class="form-group">
                             <label for="lastname" class="col-sm-2 control-label">App<font color="red">*</font></label>
                             <div class="col-sm-10"><input type="text" class="form-control" name="app" placeholder="请输入App" maxlength="100" readonly></div>

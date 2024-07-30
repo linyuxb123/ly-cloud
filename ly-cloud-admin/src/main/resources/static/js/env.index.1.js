@@ -117,6 +117,7 @@ $(function() {
 	});
 
 	$('.update').on('click', function(){
+		$("#updateModal .form input[name='id']").val($(this).attr("thisId"));
 		$("#updateModal .form input[name='env']").val($(this).attr("env"));
 		$("#updateModal .form input[name='title']").val($(this).attr("title"));
         $("#updateModal .form input[name='order']").val($(this).attr("order"));
@@ -164,7 +165,7 @@ $(function() {
 		},
 		submitHandler : function(form) {
 			$.post(base_url + "/env/update",  $("#updateModal .form").serialize(), function(data, status) {
-                if (data.code == 200) {
+                if (data.code === 200) {
                     $('#addModal').modal('hide');
 
                     layer.open({

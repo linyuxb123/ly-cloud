@@ -58,6 +58,7 @@
 	                  	<table id="data_list" class="table table-bordered table-hover" width="100%" >
 		                    <thead>
 		                      	<tr>
+                                    <th>ID</th>
                                     <th>用户名</th>
 			                        <th>权限</th>
                                     <th>操作</th>

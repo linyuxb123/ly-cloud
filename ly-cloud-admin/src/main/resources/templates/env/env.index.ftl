@@ -15,7 +15,7 @@
 	<@netCommon.commonHeader />
 	<!-- left -->
 	<@netCommon.commonLeft "env" />
-	
+
 	<!-- Content Wrapper. Contains page content -->
 	<div class="content-wrapper">
 		<!-- Content Header (Page header) -->
@@ -25,7 +25,7 @@
 
 		<!-- Main content -->
 	    <section class="content">
-			
+
 			<div class="row">
 				<div class="col-xs-12">
 					<div class="box">
@@ -37,6 +37,7 @@
 			              	<table id="joblog_list" class="table table-bordered table-striped display" width="100%" >
 				                <thead>
 					            	<tr>
+                                        <th>Id</th>
                                         <th>Env</th>
                                         <th>环境名称</th>
                                         <th>顺序</th>
@@ -47,11 +48,12 @@
 								<#if list?exists && list?size gt 0>
 								<#list list as item>
 									<tr>
-                                        <td width="30%" >${item.env}</td>
-                                        <td width="40%" >${item.title}</td>
+                                        <td width="10%" >${item.id}</td>
+                                        <td width="25%" >${item.env}</td>
+                                        <td width="35%" >${item.title}</td>
                                         <td width="10%" >${item.order}</td>
 										<td width="20%" >
-                                            <button class="btn btn-warning btn-xs update" env="${item.env}" title="${item.title}" order="${item.order}" >编辑</button>
+                                            <button class="btn btn-warning btn-xs update" thisId="${item.id}" env="${item.env}" title="${item.title}" order="${item.order}" >编辑</button>
                                             <button class="btn btn-danger btn-xs remove" env="${item.env}" >删除</button>
 										</td>
 									</tr>
@@ -109,6 +111,9 @@
                 </div>
                 <div class="modal-body">
                     <form class="form-horizontal form" role="form" >
+                        <label>
+                            <input type="text" name="id" hidden="hidden" >
+                        </label>
                         <div class="form-group">
                             <label for="lastname" class="col-sm-2 control-label">Env<font color="red">*</font></label>
                             <div class="col-sm-10"><input type="text" class="form-control" name="env" placeholder="请输入Env" maxlength="50" readonly ></div>
@@ -133,7 +138,7 @@
             </div>
         </div>
     </div>
-	
+
 	<!-- footer -->
 	<@netCommon.commonFooter />
 </div>
