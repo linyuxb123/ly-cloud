@@ -1,13 +1,16 @@
 package top.linyuxb.lycloud.config.samples.client.service.impl;
 
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import top.linyuxb.lycloud.config.samples.client.config.UserConfig;
 import top.linyuxb.lycloud.config.samples.client.entity.UserBaseInfoEntity;
 import top.linyuxb.lycloud.config.samples.client.repository.UserBaseInfoRepository;
 import top.linyuxb.lycloud.config.samples.client.service.IUserBaseInfoService;
+import top.linyuxb.lycloud.config.starter.annotation.LyConfigListener;
 import top.linyuxb.lycloud.config.starter.annotation.LyConfigurationValue;
+import top.linyuxb.lycloud.config.starter.common.ChangeTypeEnum;
 
 import java.util.List;
 
@@ -19,6 +22,7 @@ import java.util.List;
  * @Desc:
  */
 @Lazy
+@Slf4j
 @Service(value = "userBaseInfoService")
 public class UserBaseInfoServiceImpl implements IUserBaseInfoService {
     @LyConfigurationValue(value = "${default.key01:3}")
@@ -30,6 +34,7 @@ public class UserBaseInfoServiceImpl implements IUserBaseInfoService {
 
     @Resource
     private UserBaseInfoRepository userBaseInfoRepository;
+
     @Override
     public List<UserBaseInfoEntity> getUserInfos() {
         return userBaseInfoRepository.findAll();
@@ -48,5 +53,22 @@ public class UserBaseInfoServiceImpl implements IUserBaseInfoService {
     @Override
     public UserConfig getUserConfig() {
         return userConfig;
+    }
+
+    @Override
+    @LyConfigListener(keys = {"default.key01", "default.key02"}, changeType = ChangeTypeEnum.ALL)
+    public void testListener1() {
+        log.info("testListener1 :{},{}", key01, key02);
+    }
+
+    @Override
+    public void testListener2() {
+        log.info("testListener2 :{}", key01);
+    }
+
+    @Override
+    @LyConfigListener(keys = "default.key01")
+    public void testListener3() {
+        log.info("testListener3 :{}", key01);
     }
 }

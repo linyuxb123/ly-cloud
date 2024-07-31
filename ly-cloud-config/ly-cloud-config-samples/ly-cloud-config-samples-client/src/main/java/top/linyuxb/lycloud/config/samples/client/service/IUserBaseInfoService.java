@@ -2,6 +2,7 @@ package top.linyuxb.lycloud.config.samples.client.service;
 
 import top.linyuxb.lycloud.config.samples.client.config.UserConfig;
 import top.linyuxb.lycloud.config.samples.client.entity.UserBaseInfoEntity;
+import top.linyuxb.lycloud.config.starter.annotation.LyConfigListener;
 
 import java.util.List;
 
@@ -17,4 +18,11 @@ public interface IUserBaseInfoService {
     Integer getKey01();
     String getKey02();
     UserConfig getUserConfig();
+
+    void testListener1();
+
+    @LyConfigListener(keys = "default.key01")
+    void testListener2();
+
+    void testListener3();
 }

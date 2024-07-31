@@ -2,10 +2,13 @@ package top.linyuxb.lycloud.config.starter.common;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.map.MapUtil;
+import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.system.SystemUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.origin.OriginTrackedValue;
+import top.linyuxb.lycloud.config.starter.dto.LyConfigListenerDto;
 import top.linyuxb.lycloud.config.starter.dto.LyConfigServerDto;
 import top.linyuxb.lycloud.config.starter.mapper.LyConfigClusterMapper;
 import top.linyuxb.lycloud.config.starter.mapper.LyConfigNodeMapper;
@@ -45,6 +48,10 @@ public class LyConfigService {
      */
     private static final List<Long> dbIdList = new ArrayList<>();
     /**
+     * 配置修改监听集合
+     */
+    private static final List<LyConfigListenerDto> listenerList = new ArrayList<>();
+    /**
      * ip地址存储
      */
     private static final List<String> ipAddressList = new ArrayList<>();
@@ -59,6 +66,15 @@ public class LyConfigService {
         List<LyConfigServerDto> orDefault = servers.getOrDefault(key, new ArrayList<>());
         orDefault.add(lyConfigServerDto);
         servers.put(key, orDefault);
+    }
+
+    /**
+     * 添加配置修改监听
+     *
+     * @param lyConfigListenerDto
+     */
+    public static void saveListener(LyConfigListenerDto lyConfigListenerDto) {
+        listenerList.add(lyConfigListenerDto);
     }
 
     /**
@@ -162,12 +178,15 @@ public class LyConfigService {
     public static void updateValues(LyConfigProperties lyRpcClientProperties) {
         Map<String, String> valueMap = getValueMaps(lyRpcClientProperties.getRegisterType(),
                 lyRpcClientProperties.getEnv(), lyRpcClientProperties.getApp());
+        // 记录当前轮次更新过的key
+        Map<String, Object> changeKeyValMap = MapUtil.newHashMap();
         servers.forEach((key, val) -> {
             // 当存在值时尝试替换、配置丢失，保持原数据
             if (valueMap.containsKey(key)) {
                 Object value = StringToTypeConverterUtil.convertStringToType(
                         val.get(0).getField().getType(), valueMap.get(key));
 
+                // 记录当下更新过的默认值key，若更新过后续都更新
                 Set<String> keySets = new HashSet<>();
                 for (int i = 0; i < val.size(); i++) {
                     LyConfigServerDto lyConfigServerDto = val.get(i);
@@ -181,11 +200,15 @@ public class LyConfigService {
                         continue;
                     }
                     keySets.add(thisKey);
+                    changeKeyValMap.put(key, value);
                     configMap.put(thisKey, value);
                     doSetValue(lyConfigServerDto, value);
                 }
             }
         });
+
+        // 导入事件监听逻辑
+        handleListener(changeKeyValMap);
     }
 
     /**
@@ -200,7 +223,7 @@ public class LyConfigService {
         // 获取当前ip
         String address = getIpAddress(registerType);
         String sql = """
-                SELECT * FROM ly_conf_node where `env` = ? and `app` = ? and `status` = 1 and `type` != 0 order by `id` desc;
+                    SELECT * FROM ly_conf_node where `env` = ? and `app` = ? and `status` = 1 and `type` != 0 order by `id` desc;
                 """;
 
         Map<String, List<LyConfigNodePo>> configNodeMap = LyConfigJdbcService.getJdbcTemplate().query(sql,
@@ -259,6 +282,40 @@ public class LyConfigService {
     }
 
     /**
+     * 处理监听逻辑
+     *
+     * @param changeKeyValMap
+     */
+    private static void handleListener(Map<String, Object> changeKeyValMap) {
+        for (LyConfigListenerDto lyConfigListenerDto : listenerList) {
+            boolean status = false;
+            switch (lyConfigListenerDto.getChangeTypeEnum()) {
+                case ANY -> {
+                    for (String key : lyConfigListenerDto.getKeys()) {
+                        if (changeKeyValMap.containsKey(key)) {
+                            status = true;
+                            break;
+                        }
+                    }
+                }
+                case ALL -> {
+                    status = true;
+                    for (String key : lyConfigListenerDto.getKeys()) {
+                        if (!changeKeyValMap.containsKey(key)) {
+                            status = false;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (status) {
+                // TODO 未处理多台并发执行问题
+                ReflectUtil.invoke(lyConfigListenerDto.getBean(), lyConfigListenerDto.getMethod());
+            }
+        }
+    }
+
+    /**
      * 获取集群map
      *
      * @param env
@@ -267,7 +324,7 @@ public class LyConfigService {
     private static Map<String, String> getClusterMap(String env) {
         return LyConfigJdbcService.getJdbcTemplate().query(
                         """
-                                SELECT * FROM ly_conf_cluster where `env` = ? and `status` = 1 order by `id` desc;
+                                    SELECT * FROM ly_conf_cluster where `env` = ? and `status` = 1 order by `id` desc;
                                 """,
                         new Object[]{env},
                         new int[]{Types.VARCHAR},
@@ -310,8 +367,10 @@ public class LyConfigService {
         }
 
         String address = getIpAddress(lyRpcClientProperties.getRegisterType());
-        String sql = "SELECT * FROM ly_conf_server where `env` = ? and `app` = ? and `server_ip` = ? " +
-                "and `server_port` = ? order by `id` desc limit 1;";
+        String sql = """
+                    SELECT * FROM ly_conf_server where `env` = ? and `app` = ? and `server_ip` = ? and `server_port` = ?
+                    order by `id` desc limit 1;
+                """;
         List<LyConfigServerPo> lyConfigNodePos = LyConfigJdbcService.getJdbcTemplate()
                 .query(sql,
                         new Object[]{lyRpcClientProperties.getEnv(), lyRpcClientProperties.getApp(), address, port},
@@ -319,8 +378,10 @@ public class LyConfigService {
                         new LyConfigServerMapper());
         //2、没有记录、新增注册信息
         if (CollUtil.isEmpty(lyConfigNodePos)) {
-            String saveSql = "INSERT INTO ly_conf_server (`env`,`app`,`server_ip`,`server_port`,`active`,`weight`) " +
-                    "VALUES ( ?, ?, ?, ?, ?, ?);";
+            String saveSql = """
+                        INSERT INTO ly_conf_server (`env`,`app`,`server_ip`,`server_port`,`active`,`weight`)
+                        VALUES ( ?, ?, ?, ?, ?, ?);
+                    """;
             int update = LyConfigJdbcService.getJdbcTemplate().update(saveSql,
                     new Object[]{lyRpcClientProperties.getEnv(), lyRpcClientProperties.getApp(), address, port,
                             DateUtil.offsetMinute(DateUtil.date(), lyRpcClientProperties.getActive()), lyRpcClientProperties.getWeight()},
@@ -343,7 +404,9 @@ public class LyConfigService {
      * @param lyRpcClientProperties
      */
     private static void doUpdate(LyConfigProperties lyRpcClientProperties) {
-        String editSql = "UPDATE ly_conf_server set `active` = ?, `weight` = ? where `id` = ?";
+        String editSql = """
+                    UPDATE ly_conf_server set `active` = ?, `weight` = ? where `id` = ? ;
+                """;
         int update = LyConfigJdbcService.getJdbcTemplate().update(editSql,
                 new Object[]{DateUtil.offsetMinute(DateUtil.date(), lyRpcClientProperties.getActive()),
                         lyRpcClientProperties.getWeight(), dbIdList.get(0)},
