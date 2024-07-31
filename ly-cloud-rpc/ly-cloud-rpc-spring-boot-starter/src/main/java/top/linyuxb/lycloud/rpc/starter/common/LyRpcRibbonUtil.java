@@ -1,17 +1,26 @@
 package top.linyuxb.lycloud.rpc.starter.common;
 
+import cn.hutool.cache.Cache;
+import cn.hutool.cache.CacheUtil;
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.collection.ListUtil;
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang3.StringUtils;
+import top.linyuxb.lycloud.common.common.LyConfigServerService;
+import top.linyuxb.lycloud.common.po.LyConfigServerPo;
 import top.linyuxb.lycloud.rpc.starter.dto.LyRpcServerDto;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
@@ -29,9 +38,17 @@ public class LyRpcRibbonUtil {
      */
     private static final List<LyRpcServerDto> servers = new ArrayList<>();
     /**
+     * 存放注册中心，服务信息
+     */
+    private static final Cache<String, List<LyRpcServerDto>> cache = CacheUtil.newLRUCache(100, 10 * 60 * 1000);
+    /**
      * 存放加权服务地址
      */
     private static final List<String> ipArrayList = new ArrayList<>();
+    /**
+     * 通讯类型
+     */
+    private static String TYPE = "";
     /**
      * 服务信息存放
      */
@@ -51,45 +68,76 @@ public class LyRpcRibbonUtil {
      * @param serverInfo
      * @return
      */
-    public static Integer initServer(String serverInfo) {
+    public static Integer initServer(String type, String serverInfo) {
+        if (StrUtil.isEmpty(TYPE)) {
+            TYPE = type;
+        }
         if (StrUtil.isEmpty(SERVER_INFO)) {
             SERVER_INFO = serverInfo;
         }
-        if (CollUtil.isEmpty(servers)) {
-            Lock lock = new ReentrantLock();
-            try {
-                if (lock.tryLock(5000, TimeUnit.MILLISECONDS)) {
-                    try {
-                        if (CollUtil.isEmpty(servers)) {
-                            Stream.of(serverInfo.split(";"))
-                                    .map(info -> {
-                                        if (info.contains(",")) {
-                                            String[] split = info.split(",");
+        if (Objects.equals(CommunicationTypeEnum.SIMPLE.getType(), type)) {
+            if (CollUtil.isEmpty(servers)) {
+                Lock lock = new ReentrantLock();
+                try {
+                    if (lock.tryLock(5000, TimeUnit.MILLISECONDS)) {
+                        try {
+                            if (CollUtil.isEmpty(servers)) {
+                                Stream.of(serverInfo.split(";"))
+                                        .map(info -> {
+                                            if (info.contains(",")) {
+                                                String[] split = info.split(",");
+                                                return LyRpcServerDto.builder()
+                                                        .server(split[0])
+                                                        .weight(Integer.valueOf(split[1]))
+                                                        .build();
+                                            }
                                             return LyRpcServerDto.builder()
-                                                    .server(split[0])
-                                                    .weight(Integer.valueOf(split[1]))
+                                                    .server(info)
+                                                    .weight(10)
                                                     .build();
-                                        }
-                                        return LyRpcServerDto.builder()
-                                                .server(info)
-                                                .weight(10)
-                                                .build();
-                                    })
-                                    .forEach(servers::add);
-                        }
-                        if (CollUtil.isEmpty(ipArrayList)) {
-                            for (LyRpcServerDto server : servers) {
-                                for (int i = 0; i < server.getWeight(); i++) {
-                                    ipArrayList.add(server.getServer());
+                                        })
+                                        .forEach(servers::add);
+                            }
+                            if (CollUtil.isEmpty(ipArrayList)) {
+                                for (LyRpcServerDto server : servers) {
+                                    for (int i = 0; i < server.getWeight(); i++) {
+                                        ipArrayList.add(server.getServer());
+                                    }
                                 }
                             }
+                        } finally {
+                            lock.unlock();
                         }
-                    } finally {
-                        lock.unlock();
                     }
+                } catch (InterruptedException e) {
+                    log.error("RoundRobin InterruptedException", e);
                 }
-            } catch (InterruptedException e) {
-                log.error("RoundRobin InterruptedException", e);
+            }
+        }
+        if (Objects.equals(CommunicationTypeEnum.REGISTER.getType(), type)) {
+            if (CollUtil.isEmpty(servers)) {
+                Lock lock = new ReentrantLock();
+                try {
+                    if (lock.tryLock(5000, TimeUnit.MILLISECONDS)) {
+                        try {
+                            if (CollUtil.isEmpty(servers)) {
+                                Stream.of(serverInfo.split(";"))
+                                        .map(info -> {
+                                            String[] split = info.split(",");
+                                            return LyRpcServerDto.builder()
+                                                    .app(split[0])
+                                                    .env(split[1])
+                                                    .build();
+                                        })
+                                        .forEach(servers::add);
+                            }
+                        } finally {
+                            lock.unlock();
+                        }
+                    }
+                } catch (InterruptedException e) {
+                    log.error("RoundRobin InterruptedException", e);
+                }
             }
         }
         return servers.size();
@@ -101,7 +149,7 @@ public class LyRpcRibbonUtil {
     private static void checkServer() {
         if (CollUtil.isEmpty(servers)) {
             for (int i = 0; i < 5; i++) {
-                Integer i1 = initServer(SERVER_INFO);
+                Integer i1 = initServer(TYPE, SERVER_INFO);
                 if (i1 > 0) {
                     return;
                 }
@@ -110,13 +158,67 @@ public class LyRpcRibbonUtil {
     }
 
     /**
+     * 获取配置服务
+     *
+     * @return
+     */
+    private static List<LyRpcServerDto> getRegisterServer(String app, String env) {
+        List<LyRpcServerDto> lyRpcServerDtos = cache.get(app + "_" + env);
+        if (CollUtil.isNotEmpty(lyRpcServerDtos)) {
+            return new ArrayList<>(lyRpcServerDtos);
+        }
+        Map<String, List<LyConfigServerPo>> servers1 = LyConfigServerService.getServers(env);
+        servers1.forEach((thisApp, thisServers) -> {
+            String thisKey = thisApp + "_" + env;
+            List<LyRpcServerDto> thisLyRpcServerDto = thisServers.stream()
+                    .map(server ->
+                            LyRpcServerDto.builder()
+                                    .server("http://" + server.getServerIp() + ":" + server.getServerPort())
+                                    .weight(server.getWeight())
+                                    .build()
+                    )
+                    .collect(Collectors.toList());
+            cache.put(thisKey, thisLyRpcServerDto);
+        });
+        lyRpcServerDtos = cache.get(app + "_" + env);
+        if (CollUtil.isNotEmpty(lyRpcServerDtos)) {
+            return new ArrayList<>(lyRpcServerDtos);
+        }
+        return ListUtil.empty();
+    }
+
+    /**
      * 轮询
      *
      * @return
      */
-    public static String roundRobin() {
+    public static String roundRobin(String app, String env) {
         checkServer();
         String serverName = null;
+        if (Objects.equals(CommunicationTypeEnum.SIMPLE.getType(), TYPE)) {
+            serverName = doRoundRobin(serverName, servers);
+        }
+        if (Objects.equals(CommunicationTypeEnum.REGISTER.getType(), TYPE)) {
+            if (StrUtil.isBlank(app)) {
+                app = servers.get(0).getApp();
+                env = servers.get(0).getEnv();
+            }
+            List<LyRpcServerDto> registerServer = getRegisterServer(app, env);
+            if (CollUtil.isNotEmpty(registerServer)) {
+                serverName = doRoundRobin(serverName, registerServer);
+            }
+        }
+        return serverName;
+    }
+
+    /**
+     * 执行轮训逻辑
+     *
+     * @param serverName
+     * @param servers
+     * @return
+     */
+    private static String doRoundRobin(String serverName, List<LyRpcServerDto> servers) {
         Lock lock = new ReentrantLock();
         try {
             if (lock.tryLock(1000, TimeUnit.MILLISECONDS)) {
@@ -145,9 +247,39 @@ public class LyRpcRibbonUtil {
      *
      * @return
      */
-    public static String weightRobin() {
+    public static String weightRobin(String app, String env) {
         checkServer();
         String serverName = null;
+        if (Objects.equals(CommunicationTypeEnum.SIMPLE.getType(), TYPE)) {
+            serverName = doWeightRobin(serverName, ipArrayList);
+        }
+        if (Objects.equals(CommunicationTypeEnum.REGISTER.getType(), TYPE)) {
+            if (StrUtil.isBlank(app)) {
+                app = servers.get(0).getApp();
+                env = servers.get(0).getEnv();
+            }
+            List<LyRpcServerDto> registerServer = getRegisterServer(app, env);
+            if (CollUtil.isNotEmpty(registerServer)) {
+                List<String> thisIpArrayList = ListUtil.list(false);
+                for (LyRpcServerDto server : registerServer) {
+                    for (int i = 0; i < server.getWeight(); i++) {
+                        thisIpArrayList.add(server.getServer());
+                    }
+                }
+                serverName = doWeightRobin(serverName, thisIpArrayList);
+            }
+        }
+        return serverName;
+    }
+
+    /**
+     * 执行加权轮训
+     *
+     * @param serverName
+     * @param ipArrayList
+     * @return
+     */
+    private static String doWeightRobin(String serverName, List<String> ipArrayList) {
         Lock lock = new ReentrantLock();
         try {
             if (lock.tryLock(1000, TimeUnit.MILLISECONDS)) {
@@ -176,9 +308,22 @@ public class LyRpcRibbonUtil {
      *
      * @return
      */
-    public static String random() {
+    public static String random(String app, String env) {
         checkServer();
-        return servers.get(RandomUtil.randomInt(servers.size())).getServer();
+        if (Objects.equals(CommunicationTypeEnum.SIMPLE.getType(), TYPE)) {
+            return servers.get(RandomUtil.randomInt(servers.size())).getServer();
+        }
+        if (Objects.equals(CommunicationTypeEnum.REGISTER.getType(), TYPE)) {
+            if (StrUtil.isBlank(app)) {
+                app = servers.get(0).getApp();
+                env = servers.get(0).getEnv();
+            }
+            List<LyRpcServerDto> registerServer = getRegisterServer(app, env);
+            if (CollUtil.isNotEmpty(registerServer)) {
+                return registerServer.get(RandomUtil.randomInt(registerServer.size())).getServer();
+            }
+        }
+        return StringUtils.EMPTY;
     }
 
     /**
@@ -186,9 +331,28 @@ public class LyRpcRibbonUtil {
      *
      * @return
      */
-    public static String weightRandom() {
+    public static String weightRandom(String app, String env) {
         checkServer();
-        return ipArrayList.get(RandomUtil.randomInt(ipArrayList.size()));
+        if (Objects.equals(CommunicationTypeEnum.SIMPLE.getType(), TYPE)) {
+            return ipArrayList.get(RandomUtil.randomInt(ipArrayList.size()));
+        }
+        if (Objects.equals(CommunicationTypeEnum.REGISTER.getType(), TYPE)) {
+            if (StrUtil.isBlank(app)) {
+                app = servers.get(0).getApp();
+                env = servers.get(0).getEnv();
+            }
+            List<LyRpcServerDto> registerServer = getRegisterServer(app, env);
+            if (CollUtil.isNotEmpty(registerServer)) {
+                List<String> thisIpArrayList = ListUtil.list(false);
+                for (LyRpcServerDto server : registerServer) {
+                    for (int i = 0; i < server.getWeight(); i++) {
+                        thisIpArrayList.add(server.getServer());
+                    }
+                }
+                return thisIpArrayList.get(RandomUtil.randomInt(thisIpArrayList.size()));
+            }
+        }
+        return StringUtils.EMPTY;
     }
 
     /**
@@ -197,10 +361,25 @@ public class LyRpcRibbonUtil {
      * @param clientIP
      * @return
      */
-    public static String ipHash(String clientIP) {
+    public static String ipHash(String app, String env, String clientIP) {
         checkServer();
-        int hashCode = clientIP.hashCode();
-        int pos = hashCode % servers.size();
-        return servers.get(pos).getServer();
+        if (Objects.equals(CommunicationTypeEnum.SIMPLE.getType(), TYPE)) {
+            int hashCode = clientIP.hashCode();
+            int pos = hashCode % servers.size();
+            return servers.get(pos).getServer();
+        }
+        if (Objects.equals(CommunicationTypeEnum.REGISTER.getType(), TYPE)) {
+            if (StrUtil.isBlank(app)) {
+                app = servers.get(0).getApp();
+                env = servers.get(0).getEnv();
+            }
+            List<LyRpcServerDto> registerServer = getRegisterServer(app, env);
+            if (CollUtil.isNotEmpty(registerServer)) {
+                int hashCode = clientIP.hashCode();
+                int pos = hashCode % registerServer.size();
+                return registerServer.get(pos).getServer();
+            }
+        }
+        return StringUtils.EMPTY;
     }
 }

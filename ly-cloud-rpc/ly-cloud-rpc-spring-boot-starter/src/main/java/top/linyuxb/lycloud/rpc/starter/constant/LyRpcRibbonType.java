@@ -14,32 +14,32 @@ import top.linyuxb.lycloud.rpc.starter.common.LyRpcRibbonUtil;
 public enum LyRpcRibbonType {
     ROUND_ROBIN("轮询", "roundRobin") {
         @Override
-        public String getServer(String clientIP) {
-            return LyRpcRibbonUtil.roundRobin();
+        public String getServer(String app, String env, String clientIP) {
+            return LyRpcRibbonUtil.roundRobin(app, env);
         }
     },
     WEIGHT_ROBIN("加权轮询", "weightRobin") {
         @Override
-        public String getServer(String clientIP) {
-            return LyRpcRibbonUtil.weightRobin();
+        public String getServer(String app, String env, String clientIP) {
+            return LyRpcRibbonUtil.weightRobin(app, env);
         }
     },
     RANDOM("随机", "random") {
         @Override
-        public String getServer(String clientIP) {
-            return LyRpcRibbonUtil.random();
+        public String getServer(String app, String env, String clientIP) {
+            return LyRpcRibbonUtil.random(app, env);
         }
     },
     WEIGHT_RANDOM("加权随机", "weightRandom") {
         @Override
-        public String getServer(String clientIP) {
-            return LyRpcRibbonUtil.weightRandom();
+        public String getServer(String app, String env, String clientIP) {
+            return LyRpcRibbonUtil.weightRandom(app, env);
         }
     },
     IP_HASH("ip哈希", "ipHash") {
         @Override
-        public String getServer(String clientIP) {
-            return LyRpcRibbonUtil.ipHash(clientIP);
+        public String getServer(String app, String env, String clientIP) {
+            return LyRpcRibbonUtil.ipHash(app, env, clientIP);
         }
     },
 
@@ -58,8 +58,10 @@ public enum LyRpcRibbonType {
     /**
      * 获取服务
      *
+     * @param app
+     * @param env
      * @param clientIP
      * @return
      */
-    public abstract String getServer(String clientIP);
+    public abstract String getServer(String app, String env, String clientIP);
 }

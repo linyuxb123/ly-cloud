@@ -24,4 +24,12 @@ public class LyRpcServerDto {
      * 权重
      */
     private Integer weight;
+    /**
+     * 服务名称
+     */
+    private String app;
+    /**
+     * 服务环境
+     */
+    private String env;
 }

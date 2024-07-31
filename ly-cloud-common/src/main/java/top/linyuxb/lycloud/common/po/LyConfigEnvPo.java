@@ -22,6 +22,8 @@ public class LyConfigEnvPo {
     private String env;
     private String title;
     private Integer status;
+    private Long creatorId;
+    private Long lastModifierId;
     private Timestamp ctime;
     private Timestamp utime;
 }

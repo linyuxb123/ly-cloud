@@ -2,7 +2,6 @@ package top.linyuxb.lycloud.common.common;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateUtil;
-import cn.hutool.system.SystemUtil;
 import lombok.extern.slf4j.Slf4j;
 import top.linyuxb.lycloud.common.mapper.LyConfigServerMapper;
 import top.linyuxb.lycloud.common.po.LyConfigServerPo;

@@ -22,7 +22,9 @@ public class LyRpcClientProperties {
      */
     private Boolean open = Boolean.FALSE;
     /**
-     * 通讯类型：简单（点对点）
+     * 通讯类型：
+     * 简单类型：直连 simple
+     * 注册中心：配置 register
      */
     private String type = "simple";
     /**
@@ -31,8 +33,11 @@ public class LyRpcClientProperties {
     private String classes = "";
     /**
      * 服务端地址，逗号分割
+     * simple模型配置：http://127.0.0.1:8082,10;http://127.0.0.1:8083,10
+     * register模式非必要配置，可注解LyRpcReference配置app和env即可，若注解未配置，取该参数配置
+     * eg: app,env
      */
-    private String servers;
+    private String servers = "";
     /**
      * 认证用户
      */

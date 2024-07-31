@@ -14,6 +14,19 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface LyRpcReference {
     /**
+     * 使用注册中心调用，标记服务名称，空默认第一个
+     *
+     * @return
+     */
+    String app() default "";
+
+    /**
+     * 使用注册中心调用，标记服务环境，默认test
+     *
+     * @return
+     */
+    String env() default "test";
+    /**
      * 标记服务版本 默认空，服务端默认获取的第一个服务处理逻辑
      *
      * @return

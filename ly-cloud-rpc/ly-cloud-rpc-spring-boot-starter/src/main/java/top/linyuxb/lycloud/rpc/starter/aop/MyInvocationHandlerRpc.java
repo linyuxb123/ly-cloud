@@ -15,6 +15,7 @@ import top.linyuxb.lycloud.rpc.starter.common.LyRpcBeanUtil;
 import top.linyuxb.lycloud.rpc.starter.common.LyRpcData;
 import top.linyuxb.lycloud.rpc.starter.common.LyRpcRibbonUtil;
 import top.linyuxb.lycloud.rpc.starter.constant.LyRpcRibbonType;
+import top.linyuxb.lycloud.rpc.starter.dto.LyRpcReferenceDto;
 import top.linyuxb.lycloud.rpc.starter.dto.LyRpcRibbonDto;
 import top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties;
 
@@ -86,7 +87,7 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
             ipAddress = request.getRemoteAddr();
         }
         // 2、获取服务配置
-        int retry = LyRpcRibbonUtil.initServer(lyRpcClientProperties.getServers());
+        int retry = LyRpcRibbonUtil.initServer(lyRpcClientProperties.getType(), lyRpcClientProperties.getServers());
         // 3、获取负载均衡器
         StackTraceElement[] stackTraceElements = Thread.currentThread().getStackTrace();
         String className = stackTraceElements[4].getClassName();
@@ -106,10 +107,31 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
                 retry = ribbon.getRetry();
             }
         }
+
         // 支持指定重试次数
+        return getObject(method, args, retry, lyRpcRibbonType, ipAddress, simpleName, timeOut);
+    }
+
+    /**
+     * 业务逻辑处理
+     *
+     * @param method
+     * @param args
+     * @param retry
+     * @param lyRpcRibbonType
+     * @param ipAddress
+     * @param simpleName
+     * @param timeOut
+     * @return
+     */
+    private Object getObject(Method method, Object[] args, int retry, LyRpcRibbonType lyRpcRibbonType,
+                             String ipAddress, String simpleName, int timeOut) {
+        String name = LyRpcBeanUtil.getClassName(lyRpcServer.name(), classz);
+        String key2 = simpleName + "_" + name;
+        LyRpcReferenceDto lyRpcReference = LyRpcData.getLyRpcReference(key2);
         for (int i = 0; i < retry; i++) {
             // 使用轮训负载均衡器
-            String path = lyRpcRibbonType.getServer(ipAddress);
+            String path = lyRpcRibbonType.getServer(lyRpcReference.getApp(), lyRpcReference.getEnv(), ipAddress);
             String url = path + "/lyRpc/getInfo";
             // 设置请求参数
             JSONObject param = new JSONObject();
@@ -120,10 +142,7 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
             Map<String, String> headers = new HashMap<>();
             headers.put("user", lyRpcClientProperties.getUser());
             headers.put("password", lyRpcClientProperties.getPassword());
-            String name = LyRpcBeanUtil.getClassName(lyRpcServer.name(), classz);
-            String key2 = simpleName + "_" + name;
-            headers.put("version", LyRpcData.getVersion(key2));
-
+            headers.put("version", lyRpcReference.getVersion());
             String body = StrUtil.EMPTY;
             try {
                 body = HttpRequest.post(url)

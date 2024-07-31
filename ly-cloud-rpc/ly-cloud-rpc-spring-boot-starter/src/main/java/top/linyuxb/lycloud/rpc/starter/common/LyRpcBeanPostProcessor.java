@@ -8,6 +8,7 @@ import org.springframework.beans.factory.config.BeanPostProcessor;
 import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcReference;
 import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcRibbon;
 import top.linyuxb.lycloud.rpc.starter.constant.LyRpcRibbonType;
+import top.linyuxb.lycloud.rpc.starter.dto.LyRpcReferenceDto;
 import top.linyuxb.lycloud.rpc.starter.dto.LyRpcRibbonDto;
 
 import java.lang.reflect.Field;
@@ -50,9 +51,17 @@ public class LyRpcBeanPostProcessor implements BeanPostProcessor {
                 LyRpcReference lyRpcReference = field.getAnnotation(LyRpcReference.class);
                 if (Objects.nonNull(lyRpcReference)) {
                     // 存放调用版本
+                    String app = lyRpcReference.app();
+                    String env = lyRpcReference.env();
                     String version = lyRpcReference.version();
                     String key = objClz.getSimpleName() + "_" + field.getName();
-                    LyRpcData.putVersion(key, version);
+                    LyRpcData.putLyRpcReference(key,
+                            LyRpcReferenceDto.builder()
+                                    .app(app)
+                                    .env(env)
+                                    .version(version)
+                                    .build()
+                    );
                     String name = field.getName();
                     Object o = servers.get(name);
                     if (Objects.nonNull(o)) {

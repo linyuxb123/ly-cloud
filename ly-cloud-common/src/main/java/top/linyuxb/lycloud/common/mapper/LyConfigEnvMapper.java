@@ -21,6 +21,8 @@ public class LyConfigEnvMapper implements RowMapper<LyConfigEnvPo> {
                 .env(rs.getString("env"))
                 .title(rs.getString("title"))
                 .status(rs.getInt("status"))
+                .creatorId(rs.getLong("creator_id"))
+                .lastModifierId(rs.getLong("last_modifier_id"))
                 .ctime(rs.getTimestamp("ctime"))
                 .utime(rs.getTimestamp("utime"))
                 .build();

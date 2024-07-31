@@ -22,10 +22,6 @@ public class LyRpcServerProperties {
      */
     private Boolean open = Boolean.FALSE;
     /**
-     * 通讯类型：简单（点对点）
-     */
-    private String type = "simple";
-    /**
      * 服务扫描地址，逗号分割
      */
     private String classes = "";

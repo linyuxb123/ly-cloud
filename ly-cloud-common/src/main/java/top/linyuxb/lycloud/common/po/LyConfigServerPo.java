@@ -32,6 +32,8 @@ public class LyConfigServerPo {
      */
     private Integer weight;
     private Integer status;
+    private Long creatorId;
+    private Long lastModifierId;
     private Timestamp ctime;
     private Timestamp utime;
 }

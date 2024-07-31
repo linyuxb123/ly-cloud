@@ -1,8 +1,8 @@
 package top.linyuxb.lycloud.rpc.starter.common;
 
 import cn.hutool.core.map.MapUtil;
-import cn.hutool.core.util.StrUtil;
 import lombok.extern.slf4j.Slf4j;
+import top.linyuxb.lycloud.rpc.starter.dto.LyRpcReferenceDto;
 import top.linyuxb.lycloud.rpc.starter.dto.LyRpcRibbonDto;
 
 import java.util.Map;
@@ -19,7 +19,7 @@ public class LyRpcData {
     /**
      * 存放rpc远程调用版本信息
      */
-    private static final Map<String, String> RPC_VERSION_MAP = MapUtil.newHashMap();
+    private static final Map<String, LyRpcReferenceDto> RPC_REFERENCE_MAP = MapUtil.newHashMap();
     /**
      * 存放rpc远程调用负载均衡信息
      */
@@ -29,11 +29,11 @@ public class LyRpcData {
      * 放入版本
      *
      * @param key
-     * @param version
+     * @param lyRpcReferenceDto
      */
-    public static void putVersion(String key, String version) {
-        log.debug("LyRpcData putVersion key:{},version:{}", key, version);
-        RPC_VERSION_MAP.put(key, version);
+    public static void putLyRpcReference(String key, LyRpcReferenceDto lyRpcReferenceDto) {
+        log.debug("LyRpcData putVersion key:{},version:{}", key, lyRpcReferenceDto);
+        RPC_REFERENCE_MAP.put(key, lyRpcReferenceDto);
     }
 
     /**
@@ -42,10 +42,10 @@ public class LyRpcData {
      * @param key
      * @return
      */
-    public static String getVersion(String key) {
-        String version = RPC_VERSION_MAP.getOrDefault(key, StrUtil.EMPTY);
-        log.debug("LyRpcData getVersion key:{},version:{}", key, version);
-        return version;
+    public static LyRpcReferenceDto getLyRpcReference(String key) {
+        LyRpcReferenceDto lyRpcReferenceDto = RPC_REFERENCE_MAP.get(key);
+        log.debug("LyRpcData getVersion key:{},lyRpcReferenceDto:{}", key, lyRpcReferenceDto);
+        return lyRpcReferenceDto;
     }
 
     /**

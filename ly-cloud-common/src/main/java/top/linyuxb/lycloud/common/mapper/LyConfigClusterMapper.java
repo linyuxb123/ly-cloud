@@ -24,6 +24,8 @@ public class LyConfigClusterMapper implements RowMapper<LyConfigClusterPo> {
                 .clusterIps(rs.getString("cluster_ips"))
                 .order(rs.getInt("order"))
                 .status(rs.getInt("status"))
+                .creatorId(rs.getLong("creator_id"))
+                .lastModifierId(rs.getLong("last_modifier_id"))
                 .ctime(rs.getTimestamp("ctime"))
                 .utime(rs.getTimestamp("utime"))
                 .build();

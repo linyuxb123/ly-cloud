@@ -30,6 +30,8 @@ public class LyConfigNodePo {
     private Integer type;
     private String serverInfos;
     private Integer status;
+    private Long creatorId;
+    private Long lastModifierId;
     private Timestamp ctime;
     private Timestamp utime;
 }
