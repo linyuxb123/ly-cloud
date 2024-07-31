@@ -1,7 +1,5 @@
 package top.linyuxb.lycloud.config.starter.common;
 
-import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
@@ -11,14 +9,12 @@ import org.springframework.boot.origin.OriginTrackedValue;
 import top.linyuxb.lycloud.common.common.LyConfigJdbcService;
 import top.linyuxb.lycloud.common.mapper.LyConfigClusterMapper;
 import top.linyuxb.lycloud.common.mapper.LyConfigNodeMapper;
-import top.linyuxb.lycloud.common.mapper.LyConfigServerMapper;
 import top.linyuxb.lycloud.common.po.LyConfigClusterPo;
 import top.linyuxb.lycloud.common.po.LyConfigNodePo;
-import top.linyuxb.lycloud.common.po.LyConfigServerPo;
 import top.linyuxb.lycloud.common.properties.LyConfigProperties;
+import top.linyuxb.lycloud.common.utils.InetAddressUtil;
 import top.linyuxb.lycloud.config.starter.dto.LyConfigListenerDto;
 import top.linyuxb.lycloud.config.starter.dto.LyConfigServerDto;
-import top.linyuxb.lycloud.config.starter.utils.InetAddressUtil;
 import top.linyuxb.lycloud.config.starter.utils.StringToTypeConverterUtil;
 
 import java.sql.Types;
@@ -45,17 +41,9 @@ public class LyConfigService {
      */
     private static final Map<String, Object> configMap = new HashMap<>();
     /**
-     * 存放注册中心 数据库id
-     */
-    private static final List<Long> dbIdList = new ArrayList<>();
-    /**
      * 配置修改监听集合
      */
     private static final List<LyConfigListenerDto> listenerList = new ArrayList<>();
-    /**
-     * ip地址存储
-     */
-    private static final List<String> ipAddressList = new ArrayList<>();
 
     /**
      * 添加属性服务映射
@@ -142,7 +130,7 @@ public class LyConfigService {
      */
     public static void setValue(Integer registerType, LyConfigServerDto lyConfigServerDto) {
         // 获取当前ip
-        String address = getIpAddress(registerType);
+        String address = InetAddressUtil.getIpAddress(registerType);
         String thisKey = lyConfigServerDto.getKey();
         if (Objects.nonNull(lyConfigServerDto.getDefaultValue())) {
             thisKey = thisKey + ":" + lyConfigServerDto.getDefaultValue();
@@ -222,7 +210,7 @@ public class LyConfigService {
      */
     private static Map<String, String> getValueMaps(Integer registerType, String env, String app) {
         // 获取当前ip
-        String address = getIpAddress(registerType);
+        String address = InetAddressUtil.getIpAddress(registerType);
         String sql = """
                     SELECT * FROM ly_conf_node where `env` = ? and `app` = ? and `status` = 1 and `type` != 0 order by `id` desc;
                 """;
@@ -352,87 +340,4 @@ public class LyConfigService {
         }
     }
 
-    /* ------------------------以上为配置中心，以下为注册中心---------------------------- */
-
-    /**
-     * 注册服务 续命
-     *
-     * @param lyRpcClientProperties
-     * @param port
-     */
-    public static void register(LyConfigProperties lyRpcClientProperties, String port) {
-        // 1、缓存id存在，更新注册信息
-        if (!dbIdList.isEmpty()) {
-            doUpdate(lyRpcClientProperties);
-            return;
-        }
-
-        String address = getIpAddress(lyRpcClientProperties.getRegisterType());
-        String sql = """
-                    SELECT * FROM ly_conf_server where `env` = ? and `app` = ? and `server_ip` = ? and `server_port` = ?
-                    order by `id` desc limit 1;
-                """;
-        List<LyConfigServerPo> lyConfigNodePos = LyConfigJdbcService.getJdbcTemplate()
-                .query(sql,
-                        new Object[]{lyRpcClientProperties.getEnv(), lyRpcClientProperties.getApp(), address, port},
-                        new int[]{Types.VARCHAR, Types.VARCHAR, Types.VARCHAR, Types.VARCHAR},
-                        new LyConfigServerMapper());
-        //2、没有记录、新增注册信息
-        if (CollUtil.isEmpty(lyConfigNodePos)) {
-            String saveSql = """
-                        INSERT INTO ly_conf_server (`env`,`app`,`server_ip`,`server_port`,`active`,`weight`)
-                        VALUES ( ?, ?, ?, ?, ?, ?);
-                    """;
-            int update = LyConfigJdbcService.getJdbcTemplate().update(saveSql,
-                    new Object[]{lyRpcClientProperties.getEnv(), lyRpcClientProperties.getApp(), address, port,
-                            DateUtil.offsetMinute(DateUtil.date(), lyRpcClientProperties.getActive()), lyRpcClientProperties.getWeight()},
-                    new int[]{Types.VARCHAR, Types.VARCHAR, Types.VARCHAR, Types.VARCHAR, Types.TIMESTAMP, Types.INTEGER}
-            );
-            if (update < 1) {
-                log.error("[LyConfigService register] [INSERT error]");
-            }
-            return;
-        }
-
-        // 3、存在记录，缓存id，更新注册信息
-        dbIdList.add(0, lyConfigNodePos.get(0).getId());
-        doUpdate(lyRpcClientProperties);
-    }
-
-    /**
-     * 执行服务更新
-     *
-     * @param lyRpcClientProperties
-     */
-    private static void doUpdate(LyConfigProperties lyRpcClientProperties) {
-        String editSql = """
-                    UPDATE ly_conf_server set `active` = ?, `weight` = ? where `id` = ? ;
-                """;
-        int update = LyConfigJdbcService.getJdbcTemplate().update(editSql,
-                new Object[]{DateUtil.offsetMinute(DateUtil.date(), lyRpcClientProperties.getActive()),
-                        lyRpcClientProperties.getWeight(), dbIdList.get(0)},
-                new int[]{Types.TIMESTAMP, Types.INTEGER, Types.BIGINT}
-        );
-        if (update < 1) {
-            log.error("[LyConfigService register] [UPDATE error]");
-        }
-    }
-
-    /**
-     * 获取ip地址
-     *
-     * @param registerType
-     * @return
-     */
-    private static String getIpAddress(Integer registerType) {
-        if (!ipAddressList.isEmpty()) {
-            return ipAddressList.get(0);
-        }
-        String address = SystemUtil.getHostInfo().getAddress();
-        if (registerType == 2) {
-            address = InetAddressUtil.getPublicAddress();
-        }
-        ipAddressList.add(0, address);
-        return address;
-    }
 }

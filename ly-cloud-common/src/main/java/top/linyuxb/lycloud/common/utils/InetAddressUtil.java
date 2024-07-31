@@ -1,11 +1,14 @@
-package top.linyuxb.lycloud.config.starter.utils;
+package top.linyuxb.lycloud.common.utils;
 
+import cn.hutool.system.SystemUtil;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Created by Intellij IDEA.
@@ -16,6 +19,29 @@ import java.net.URL;
  */
 @Slf4j
 public class InetAddressUtil {
+    /**
+     * ip地址存储
+     */
+    private static final List<String> ipAddressList = new ArrayList<>();
+
+    /**
+     * 获取ip地址
+     *
+     * @param registerType
+     * @return
+     */
+    public static String getIpAddress(Integer registerType) {
+        if (!ipAddressList.isEmpty()) {
+            return ipAddressList.get(0);
+        }
+        String address = SystemUtil.getHostInfo().getAddress();
+        if (registerType == 2) {
+            address = getPublicAddress();
+        }
+        ipAddressList.add(0, address);
+        return address;
+    }
+
     /**
      * 获取公网地址 服务需要可联网
      *

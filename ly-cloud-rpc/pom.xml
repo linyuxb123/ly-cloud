@@ -30,6 +30,8 @@
         <org.apache.commons.commons-collections4.version>4.4</org.apache.commons.commons-collections4.version>
         <cn.hutool.hutool-all.version>5.8.25</cn.hutool.hutool-all.version>
         <fastjson2-extension-spring6.version>2.0.50</fastjson2-extension-spring6.version>
+
+        <top.linyuxb.cloud.ly-cloud-common.version>1.0-SNAPSHOT</top.linyuxb.cloud.ly-cloud-common.version>
     </properties>
 
     <dependencyManagement>
@@ -94,6 +96,12 @@
                 <groupId>com.alibaba.fastjson2</groupId>
                 <artifactId>fastjson2-extension-spring6</artifactId>
                 <version>${fastjson2-extension-spring6.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>top.linyuxb.cloud</groupId>
+                <artifactId>ly-cloud-common</artifactId>
+                <version>${top.linyuxb.cloud.ly-cloud-common.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
