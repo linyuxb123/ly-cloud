@@ -24,7 +24,7 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <org.springframework.spring-jdkb.version>6.1.6</org.springframework.spring-jdkb.version>
+        <org.springframework.spring-jdbc.version>6.1.6</org.springframework.spring-jdbc.version>
         <com.mysql.mysql-connector-j.version>8.0.33</com.mysql.mysql-connector-j.version>
         <com.alibaba.druid.version>1.2.22</com.alibaba.druid.version>
         <org.projectlombok.lombok.version>1.18.28</org.projectlombok.lombok.version>
@@ -32,6 +32,8 @@
         <org.apache.commons.commons-collections4.version>4.4</org.apache.commons.commons-collections4.version>
         <cn.hutool.hutool-all.version>5.8.25</cn.hutool.hutool-all.version>
         <fastjson2-extension-spring6.version>2.0.50</fastjson2-extension-spring6.version>
+
+        <top.linyuxb.cloud.ly-cloud-common.version>1.0-SNAPSHOT</top.linyuxb.cloud.ly-cloud-common.version>
     </properties>
 
     <dependencyManagement>
@@ -39,7 +41,7 @@
             <dependency>
                 <groupId>org.springframework</groupId>
                 <artifactId>spring-jdbc</artifactId>
-                <version>${org.springframework.spring-jdkb.version}</version>
+                <version>${org.springframework.spring-jdbc.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.mysql</groupId>
@@ -79,6 +81,12 @@
                 <groupId>com.alibaba.fastjson2</groupId>
                 <artifactId>fastjson2-extension-spring6</artifactId>
                 <version>${fastjson2-extension-spring6.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>top.linyuxb.cloud</groupId>
+                <artifactId>ly-cloud-common</artifactId>
+                <version>${top.linyuxb.cloud.ly-cloud-common.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

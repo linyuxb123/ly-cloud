@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.stereotype.Component;
-import top.linyuxb.lycloud.config.starter.properties.LyConfigProperties;
+import top.linyuxb.lycloud.common.properties.LyConfigProperties;
 import top.linyuxb.lycloud.config.starter.thread.LyConfigThread;
 import top.linyuxb.lycloud.config.starter.thread.LyServerThread;
 

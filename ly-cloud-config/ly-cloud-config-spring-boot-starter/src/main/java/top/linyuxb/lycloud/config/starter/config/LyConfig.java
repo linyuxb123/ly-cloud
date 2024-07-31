@@ -9,9 +9,9 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
+import top.linyuxb.lycloud.common.common.LyConfigJdbcService;
+import top.linyuxb.lycloud.common.properties.LyConfigProperties;
 import top.linyuxb.lycloud.config.starter.common.LyConfigBeanPostProcessor;
-import top.linyuxb.lycloud.config.starter.common.LyConfigJdbcService;
-import top.linyuxb.lycloud.config.starter.properties.LyConfigProperties;
 
 /**
  * Created by Intellij IDEA.

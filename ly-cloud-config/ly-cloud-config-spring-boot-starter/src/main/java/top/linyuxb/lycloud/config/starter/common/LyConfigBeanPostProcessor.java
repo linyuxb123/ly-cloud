@@ -6,15 +6,14 @@ import org.springframework.aop.support.AopUtils;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.beans.factory.config.BeanPostProcessor;
+import top.linyuxb.lycloud.common.properties.LyConfigProperties;
 import top.linyuxb.lycloud.config.starter.annotation.LyConfigListener;
 import top.linyuxb.lycloud.config.starter.annotation.LyConfigurationProperties;
 import top.linyuxb.lycloud.config.starter.annotation.LyConfigurationValue;
 import top.linyuxb.lycloud.config.starter.dto.LyConfigListenerDto;
 import top.linyuxb.lycloud.config.starter.dto.LyConfigServerDto;
-import top.linyuxb.lycloud.config.starter.properties.LyConfigProperties;
 import top.linyuxb.lycloud.config.starter.utils.StringToTypeConverterUtil;
 
-import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;

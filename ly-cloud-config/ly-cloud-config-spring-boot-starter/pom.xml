@@ -80,6 +80,11 @@
             <groupId>com.alibaba.fastjson2</groupId>
             <artifactId>fastjson2-extension-spring6</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>top.linyuxb.cloud</groupId>
+            <artifactId>ly-cloud-common</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

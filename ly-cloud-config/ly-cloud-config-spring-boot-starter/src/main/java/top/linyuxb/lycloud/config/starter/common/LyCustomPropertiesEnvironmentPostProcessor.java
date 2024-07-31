@@ -7,6 +7,7 @@ import org.springframework.boot.env.OriginTrackedMapPropertySource;
 import org.springframework.boot.origin.OriginTrackedValue;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.PropertySource;
+import top.linyuxb.lycloud.common.common.LyConfigJdbcService;
 
 import java.util.Collections;
 import java.util.HashMap;
