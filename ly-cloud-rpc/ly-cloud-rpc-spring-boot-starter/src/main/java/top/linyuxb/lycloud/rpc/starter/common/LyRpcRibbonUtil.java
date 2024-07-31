@@ -7,7 +7,6 @@ import cn.hutool.core.collection.ListUtil;
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang3.StringUtils;
 import top.linyuxb.lycloud.common.common.LyConfigServerService;
 import top.linyuxb.lycloud.common.po.LyConfigServerPo;
@@ -38,9 +37,9 @@ public class LyRpcRibbonUtil {
      */
     private static final List<LyRpcServerDto> servers = new ArrayList<>();
     /**
-     * 存放注册中心，服务信息
+     * 存放注册中心，服务信息 缓存5分钟
      */
-    private static final Cache<String, List<LyRpcServerDto>> cache = CacheUtil.newLRUCache(100, 10 * 60 * 1000);
+    private static final Cache<String, List<LyRpcServerDto>> cache = CacheUtil.newLRUCache(100, 5 * 60 * 1000);
     /**
      * 存放加权服务地址
      */

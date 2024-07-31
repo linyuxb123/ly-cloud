@@ -7,6 +7,14 @@
     <groupId>top.linyuxb.cloud</groupId>
     <artifactId>ly-cloud-samples</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <modules>
+        <module>ly-cloud-samples-client</module>
+        <module>ly-cloud-samples-config</module>
+        <module>ly-cloud-samples-server1</module>
+        <module>ly-cloud-samples-server2</module>
+        <module>ly-cloud-samples-server3</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
