@@ -20,6 +20,15 @@ import java.lang.reflect.Method;
 @NoArgsConstructor
 public class LyConfigListenerDto {
     /**
+     * 当前环境
+     */
+    private String env;
+    /**
+     * 服务key
+     */
+    private String app;
+
+    /**
      * 监听属性key集合
      */
     private String[] keys;

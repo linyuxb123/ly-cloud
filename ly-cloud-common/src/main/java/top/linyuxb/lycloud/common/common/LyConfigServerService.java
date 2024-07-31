@@ -12,6 +12,8 @@ import top.linyuxb.lycloud.common.utils.InetAddressUtil;
 import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * Created by Intellij IDEA.
@@ -90,5 +92,25 @@ public class LyConfigServerService {
             log.error("[LyConfigService register] [UPDATE error]");
         }
     }
+
+    /**
+     * 获取全量有效服务
+     *
+     * @param env
+     * @return
+     */
+    public static Map<String, List<LyConfigServerPo>> getServers(String env) {
+        String sql = """
+                    select * from ly_conf_server where `env` = ? and `status` = 1 and `active` > now();
+                """;
+        List<LyConfigServerPo> lyConfigNodePos = LyConfigJdbcService.getJdbcTemplate()
+                .query(sql,
+                        new Object[]{env},
+                        new int[]{Types.VARCHAR},
+                        new LyConfigServerMapper());
+        return lyConfigNodePos.stream()
+                .collect(Collectors.groupingBy(LyConfigServerPo::getApp));
+    }
+
 
 }

@@ -4,7 +4,6 @@ import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import top.linyuxb.lycloud.common.common.LyConfigServerService;
 import top.linyuxb.lycloud.common.properties.LyConfigProperties;
-import top.linyuxb.lycloud.config.starter.common.LyConfigService;
 
 import java.util.concurrent.TimeUnit;
 

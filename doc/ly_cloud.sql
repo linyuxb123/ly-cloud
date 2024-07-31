@@ -24,17 +24,17 @@ CREATE TABLE `ly_conf_env`
 DROP TABLE IF EXISTS `ly_conf_cluster`;
 CREATE TABLE `ly_conf_cluster`
 (
-    `id`          bigint       NOT NULL AUTO_INCREMENT,
-    `env`         varchar(100) NOT NULL COMMENT 'Env',
-    `title`       varchar(100) NOT NULL COMMENT '集群名称',
-    `cluster_key` varchar(100) NOT NULL DEFAULT '' COMMENT '集群key',
-    `cluster_ips` varchar(512) NOT NULL DEFAULT '' COMMENT '集群ip，逗号分割',
-    `order`       tinyint(4)   NOT NULL DEFAULT '0' COMMENT '显示排序',
-    `status`      tinyint(1)   NOT NULL DEFAULT '1' COMMENT '状态：0-无效，1-有效',
+    `id`               bigint       NOT NULL AUTO_INCREMENT,
+    `env`              varchar(100) NOT NULL COMMENT 'Env',
+    `title`            varchar(100) NOT NULL COMMENT '集群名称',
+    `cluster_key`      varchar(100) NOT NULL DEFAULT '' COMMENT '集群key',
+    `cluster_ips`      varchar(512) NOT NULL DEFAULT '' COMMENT '集群ip，逗号分割',
+    `order`            tinyint(4)   NOT NULL DEFAULT '0' COMMENT '显示排序',
+    `status`           tinyint(1)   NOT NULL DEFAULT '1' COMMENT '状态：0-无效，1-有效',
     `creator_id`       bigint       NOT NULL DEFAULT '-1' COMMENT '创建人id',
     `last_modifier_id` bigint       NOT NULL DEFAULT '-1' COMMENT '更新人id',
-    `ctime`       timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    `utime`       timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    `ctime`            timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `utime`            timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     PRIMARY KEY (`id`),
     UNIQUE INDEX `idx_env_cluster_key` (`env`, `cluster_key`)
 ) ENGINE = InnoDB
@@ -43,14 +43,14 @@ CREATE TABLE `ly_conf_cluster`
 DROP TABLE IF EXISTS `ly_conf_project`;
 CREATE TABLE `ly_conf_project`
 (
-    `id`     bigint       NOT NULL AUTO_INCREMENT,
-    `app`    varchar(100) NOT NULL COMMENT '项目key',
-    `title`  varchar(100) NOT NULL DEFAULT '' COMMENT '项目名称',
-    `status` tinyint(1)   NOT NULL DEFAULT '1' COMMENT '状态：0-无效，1-有效',
+    `id`               bigint       NOT NULL AUTO_INCREMENT,
+    `app`              varchar(100) NOT NULL COMMENT '项目key',
+    `title`            varchar(100) NOT NULL DEFAULT '' COMMENT '项目名称',
+    `status`           tinyint(1)   NOT NULL DEFAULT '1' COMMENT '状态：0-无效，1-有效',
     `creator_id`       bigint       NOT NULL DEFAULT '-1' COMMENT '创建人id',
     `last_modifier_id` bigint       NOT NULL DEFAULT '-1' COMMENT '更新人id',
-    `ctime`  timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    `utime`  timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    `ctime`            timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `utime`            timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     PRIMARY KEY (`id`),
     UNIQUE INDEX `idx_app` (`app`)
 ) ENGINE = InnoDB
@@ -59,19 +59,19 @@ CREATE TABLE `ly_conf_project`
 DROP TABLE IF EXISTS `ly_conf_node`;
 CREATE TABLE `ly_conf_node`
 (
-    `id`           bigint        NOT NULL AUTO_INCREMENT,
-    `env`          varchar(100)  NOT NULL COMMENT 'Env',
-    `app`          varchar(100)  NOT NULL COMMENT '项目key',
-    `key`          varchar(200)  NOT NULL DEFAULT '' COMMENT '配置Key',
-    `value`        varchar(2000) NOT NULL DEFAULT '' COMMENT '配置Value',
-    `title`        varchar(100)  NOT NULL DEFAULT '' COMMENT '配置描述',
-    `type`         tinyint(1)    NOT NULL DEFAULT '0' COMMENT '状态：0-无效，1-全量生效，2-指定ip生效，3-指定集群生效',
-    `server_infos` varchar(512)  NOT NULL DEFAULT '' COMMENT '服务信息（ip或集群key），逗号分割',
-    `status`       tinyint(1)    NOT NULL DEFAULT '1' COMMENT '状态：0-无效，1-有效',
-    `creator_id`       bigint       NOT NULL DEFAULT '-1' COMMENT '创建人id',
-    `last_modifier_id` bigint       NOT NULL DEFAULT '-1' COMMENT '更新人id',
-    `ctime`        timestamp     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    `utime`        timestamp     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    `id`               bigint        NOT NULL AUTO_INCREMENT,
+    `env`              varchar(100)  NOT NULL COMMENT 'Env',
+    `app`              varchar(100)  NOT NULL COMMENT '项目key',
+    `key`              varchar(200)  NOT NULL DEFAULT '' COMMENT '配置Key',
+    `value`            varchar(2000) NOT NULL DEFAULT '' COMMENT '配置Value',
+    `title`            varchar(100)  NOT NULL DEFAULT '' COMMENT '配置描述',
+    `type`             tinyint(1)    NOT NULL DEFAULT '0' COMMENT '状态：0-无效，1-全量生效，2-指定ip生效，3-指定集群生效',
+    `server_infos`     varchar(512)  NOT NULL DEFAULT '' COMMENT '服务信息（ip或集群key），逗号分割',
+    `status`           tinyint(1)    NOT NULL DEFAULT '1' COMMENT '状态：0-无效，1-有效',
+    `creator_id`       bigint        NOT NULL DEFAULT '-1' COMMENT '创建人id',
+    `last_modifier_id` bigint        NOT NULL DEFAULT '-1' COMMENT '更新人id',
+    `ctime`            timestamp     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `utime`            timestamp     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     PRIMARY KEY (`id`),
     KEY `idx_env_app_key` (`env`, `app`, `key`)
 ) ENGINE = InnoDB
@@ -80,18 +80,18 @@ CREATE TABLE `ly_conf_node`
 DROP TABLE IF EXISTS `ly_conf_server`;
 CREATE TABLE `ly_conf_server`
 (
-    `id`          bigint       NOT NULL AUTO_INCREMENT,
-    `env`         varchar(100) NOT NULL COMMENT 'Env',
-    `app`         varchar(100) NOT NULL COMMENT '服务key',
-    `server_ip`   varchar(100) NOT NULL DEFAULT '' COMMENT '服务ip',
-    `server_port` varchar(100) NOT NULL DEFAULT '' COMMENT '服务端口',
-    `active`      timestamp    NOT NULL COMMENT '活跃截止时间，自动续命',
-    `weight`      int          NOT NULL DEFAULT '10' COMMENT '服务权重',
-    `status`      tinyint(1)   NOT NULL DEFAULT '1' COMMENT '状态：0-无效，1-有效',
+    `id`               bigint       NOT NULL AUTO_INCREMENT,
+    `env`              varchar(100) NOT NULL COMMENT 'Env',
+    `app`              varchar(100) NOT NULL COMMENT '服务key',
+    `server_ip`        varchar(100) NOT NULL DEFAULT '' COMMENT '服务ip',
+    `server_port`      varchar(100) NOT NULL DEFAULT '' COMMENT '服务端口',
+    `active`           timestamp    NOT NULL COMMENT '活跃截止时间，自动续命',
+    `weight`           int          NOT NULL DEFAULT '10' COMMENT '服务权重',
+    `status`           tinyint(1)   NOT NULL DEFAULT '1' COMMENT '状态：0-无效，1-有效',
     `creator_id`       bigint       NOT NULL DEFAULT '-1' COMMENT '创建人id',
     `last_modifier_id` bigint       NOT NULL DEFAULT '-1' COMMENT '更新人id',
-    `ctime`       timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    `utime`       timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    `ctime`            timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `utime`            timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     PRIMARY KEY (`id`),
     KEY `idx_env_app_ip_port` (`env`, `app`, `server_ip`, `server_port`)
 ) ENGINE = InnoDB
@@ -100,16 +100,16 @@ CREATE TABLE `ly_conf_server`
 DROP TABLE IF EXISTS `ly_cloud_user`;
 CREATE TABLE `ly_cloud_user`
 (
-    `id`              int(11)      NOT NULL AUTO_INCREMENT,
-    `username`        varchar(100) NOT NULL COMMENT '账号',
-    `password`        varchar(100) NOT NULL COMMENT '密码',
-    `permission`      tinyint(4)   NOT NULL DEFAULT '0' COMMENT '权限：0-普通用户、1-管理员',
-    `permission_data` varchar(1000)         DEFAULT NULL COMMENT '权限配置数据',
-    `status`          tinyint(1)   NOT NULL DEFAULT '1' COMMENT '状态：0-无效，1-有效',
+    `id`               int(11)      NOT NULL AUTO_INCREMENT,
+    `username`         varchar(100) NOT NULL COMMENT '账号',
+    `password`         varchar(100) NOT NULL COMMENT '密码',
+    `permission`       tinyint(4)   NOT NULL DEFAULT '0' COMMENT '权限：0-普通用户、1-管理员',
+    `permission_data`  varchar(1000)         DEFAULT NULL COMMENT '权限配置数据',
+    `status`           tinyint(1)   NOT NULL DEFAULT '1' COMMENT '状态：0-无效，1-有效',
     `creator_id`       bigint       NOT NULL DEFAULT '-1' COMMENT '创建人id',
     `last_modifier_id` bigint       NOT NULL DEFAULT '-1' COMMENT '更新人id',
-    `ctime`           timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    `utime`           timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    `ctime`            timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `utime`            timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     PRIMARY KEY (`id`),
     KEY `idx_username` (`username`)
 ) ENGINE = InnoDB

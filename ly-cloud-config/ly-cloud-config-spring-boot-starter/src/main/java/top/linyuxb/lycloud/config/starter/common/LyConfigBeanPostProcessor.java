@@ -56,21 +56,7 @@ public class LyConfigBeanPostProcessor implements BeanPostProcessor {
                 this.handleFieldField(bean, objClz);
             }
             // 3、处理监听事件
-            for (Method method : objClz.getDeclaredMethods()) {
-                LyConfigListener lyConfigListener = method.getAnnotation(LyConfigListener.class);
-                if (Objects.nonNull(lyConfigListener)) {
-                    String[] keys = lyConfigListener.keys();
-                    ChangeTypeEnum changeTypeEnum = lyConfigListener.changeType();
-                    LyConfigService.saveListener(
-                            LyConfigListenerDto.builder()
-                                    .keys(keys)
-                                    .changeTypeEnum(changeTypeEnum)
-                                    .bean(bean)
-                                    .method(method)
-                                    .build()
-                    );
-                }
-            }
+            this.handleListener(bean, objClz);
         } catch (Exception e) {
             log.error("LyConfigBeanPostProcessor postProcessAfterInitialization error", e);
             throw new BeanCreationException(beanName, e);
@@ -143,5 +129,30 @@ public class LyConfigBeanPostProcessor implements BeanPostProcessor {
         }
     }
 
+    /**
+     * 处理监听
+     *
+     * @param bean
+     * @param objClz
+     */
+    private void handleListener(Object bean, Class<?> objClz) {
+        for (Method method : objClz.getDeclaredMethods()) {
+            LyConfigListener lyConfigListener = method.getAnnotation(LyConfigListener.class);
+            if (Objects.nonNull(lyConfigListener)) {
+                String[] keys = lyConfigListener.keys();
+                ChangeTypeEnum changeTypeEnum = lyConfigListener.changeType();
+                LyConfigService.saveListener(
+                        LyConfigListenerDto.builder()
+                                .env(lyRpcClientProperties.getEnv())
+                                .app(lyRpcClientProperties.getApp())
+                                .keys(keys)
+                                .changeTypeEnum(changeTypeEnum)
+                                .bean(bean)
+                                .method(method)
+                                .build()
+                );
+            }
+        }
+    }
 
 }

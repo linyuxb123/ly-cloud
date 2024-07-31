@@ -1,5 +1,6 @@
 package top.linyuxb.lycloud.config.starter.common;
 
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
@@ -7,10 +8,12 @@ import cn.hutool.system.SystemUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.origin.OriginTrackedValue;
 import top.linyuxb.lycloud.common.common.LyConfigJdbcService;
+import top.linyuxb.lycloud.common.common.LyConfigServerService;
 import top.linyuxb.lycloud.common.mapper.LyConfigClusterMapper;
 import top.linyuxb.lycloud.common.mapper.LyConfigNodeMapper;
 import top.linyuxb.lycloud.common.po.LyConfigClusterPo;
 import top.linyuxb.lycloud.common.po.LyConfigNodePo;
+import top.linyuxb.lycloud.common.po.LyConfigServerPo;
 import top.linyuxb.lycloud.common.properties.LyConfigProperties;
 import top.linyuxb.lycloud.common.utils.InetAddressUtil;
 import top.linyuxb.lycloud.config.starter.dto.LyConfigListenerDto;
@@ -197,7 +200,7 @@ public class LyConfigService {
         });
 
         // 导入事件监听逻辑
-        handleListener(changeKeyValMap);
+        handleListener(changeKeyValMap, lyRpcClientProperties.getRegisterType());
     }
 
     /**
@@ -275,14 +278,17 @@ public class LyConfigService {
      *
      * @param changeKeyValMap
      */
-    private static void handleListener(Map<String, Object> changeKeyValMap) {
+    private static void handleListener(Map<String, Object> changeKeyValMap, Integer registerType) {
         for (LyConfigListenerDto lyConfigListenerDto : listenerList) {
             boolean status = false;
+            // 全量匹配，绑定最后一个参数
+            Object value = null;
             switch (lyConfigListenerDto.getChangeTypeEnum()) {
                 case ANY -> {
                     for (String key : lyConfigListenerDto.getKeys()) {
                         if (changeKeyValMap.containsKey(key)) {
                             status = true;
+                            value = changeKeyValMap.get(key);
                             break;
                         }
                     }
@@ -294,12 +300,27 @@ public class LyConfigService {
                             status = false;
                             break;
                         }
+                        value = changeKeyValMap.get(key);
                     }
                 }
             }
-            if (status) {
-                // TODO 未处理多台并发执行问题
-                ReflectUtil.invoke(lyConfigListenerDto.getBean(), lyConfigListenerDto.getMethod());
+            if (status && Objects.nonNull(value)) {
+                String ipAddress = InetAddressUtil.getIpAddress(registerType);
+                List<LyConfigServerPo> lyConfigServerPos =
+                        LyConfigServerService.getServers(lyConfigListenerDto.getEnv()).get(lyConfigListenerDto.getApp());
+                if (CollUtil.isEmpty(lyConfigServerPos)) {
+                    return;
+                }
+                if (lyConfigServerPos.size() == 1 &&
+                        Objects.equals(ipAddress, lyConfigServerPos.get(0).getServerIp())) {
+                    ReflectUtil.invoke(lyConfigListenerDto.getBean(), lyConfigListenerDto.getMethod());
+                    return;
+                }
+                int hashCode = value.hashCode();
+                int pos = hashCode % lyConfigServerPos.size();
+                if(Objects.equals(ipAddress, lyConfigServerPos.get(pos).getServerIp())){
+                    ReflectUtil.invoke(lyConfigListenerDto.getBean(), lyConfigListenerDto.getMethod());
+                }
             }
         }
     }
