@@ -7,7 +7,7 @@ import java.lang.annotation.*;
  *
  * @Author: linyuxb
  * @Date: 2024/6/3 17:51
- * @Desc: rpc 服务注解
+ * @Desc: rpc 服务注解 作用域接口上
  */
 @Inherited
 @Target({ElementType.TYPE})

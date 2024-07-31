@@ -7,7 +7,7 @@ import java.lang.annotation.*;
  *
  * @Author: linyuxb
  * @Date: 2024/6/3 17:51
- * @Desc: rpc 方法注解
+ * @Desc: rpc 方法注解 作用于接口上
  */
 @Inherited
 @Target({ElementType.METHOD})

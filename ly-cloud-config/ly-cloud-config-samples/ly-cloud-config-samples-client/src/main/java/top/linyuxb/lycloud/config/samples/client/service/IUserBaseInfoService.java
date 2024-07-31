@@ -21,7 +21,6 @@ public interface IUserBaseInfoService {
 
     void testListener1();
 
-    @LyConfigListener(keys = "default.key01")
     void testListener2();
 
     void testListener3();

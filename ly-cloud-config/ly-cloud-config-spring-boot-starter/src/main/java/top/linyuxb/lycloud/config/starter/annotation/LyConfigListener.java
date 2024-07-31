@@ -9,7 +9,7 @@ import java.lang.annotation.*;
  *
  * @Author: linyuxb
  * @Date: 2024/7/31 11:07
- * @Desc: 配置变化监听 该注解直接作用域方法上，接口方法上会失效
+ * @Desc: 配置变化监听 该注解作用于实例方法上
  */
 @Inherited
 @Target({ElementType.METHOD})

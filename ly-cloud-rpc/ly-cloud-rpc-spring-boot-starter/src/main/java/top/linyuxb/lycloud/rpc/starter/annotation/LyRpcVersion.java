@@ -7,7 +7,7 @@ import java.lang.annotation.*;
  *
  * @Author: linyuxb
  * @Date: 2024/6/3 17:51
- * @Desc: rpc 服务端版本注解
+ * @Desc: rpc 服务端版本注解 作用于实例类上
  */
 @Inherited
 @Target({ElementType.TYPE})

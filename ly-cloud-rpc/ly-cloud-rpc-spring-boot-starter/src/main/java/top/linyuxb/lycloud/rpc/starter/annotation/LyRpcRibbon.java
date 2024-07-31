@@ -9,7 +9,7 @@ import java.lang.annotation.*;
  *
  * @Author: linyuxb
  * @Date: 2024/6/7 11:29
- * @Desc: 负载均衡器注解
+ * @Desc: 负载均衡器注解 作用于实例方法上
  */
 @Inherited
 @Target({ElementType.METHOD})

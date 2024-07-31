@@ -62,6 +62,7 @@ public class UserBaseInfoServiceImpl implements IUserBaseInfoService {
     }
 
     @Override
+    @LyConfigListener(keys = "default.key02")
     public void testListener2() {
         log.info("testListener2 :{}", key01);
     }

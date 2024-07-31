@@ -58,7 +58,7 @@ public class LyConfigBeanPostProcessor implements BeanPostProcessor {
             }
             // 3、处理监听事件
             for (Method method : objClz.getDeclaredMethods()) {
-                LyConfigListener lyConfigListener = method.getDeclaredAnnotation(LyConfigListener.class);
+                LyConfigListener lyConfigListener = method.getAnnotation(LyConfigListener.class);
                 if (Objects.nonNull(lyConfigListener)) {
                     String[] keys = lyConfigListener.keys();
                     ChangeTypeEnum changeTypeEnum = lyConfigListener.changeType();
