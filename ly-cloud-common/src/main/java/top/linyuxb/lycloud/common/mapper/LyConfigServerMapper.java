@@ -22,6 +22,8 @@ public class LyConfigServerMapper implements RowMapper<LyConfigServerPo> {
                 .app(rs.getString("app"))
                 .serverIp(rs.getString("server_ip"))
                 .serverPort(rs.getString("server_port"))
+                .user(rs.getString("user"))
+                .userPassword(rs.getString("user_password"))
                 .active(rs.getTimestamp("active"))
                 .weight(rs.getInt("weight"))
                 .status(rs.getInt("status"))

@@ -39,11 +39,11 @@ public class LyRpcClientProperties {
      */
     private String servers = "";
     /**
-     * 认证用户
+     * 认证用户 simple模型使用，register模型使用注册中心服务注册的user
      */
     private String user = "";
     /**
-     * 认证密码
+     * 认证密码 simple模型使用，register模型使用注册中心服务注册的userPassword
      */
     private String password = "";
 }

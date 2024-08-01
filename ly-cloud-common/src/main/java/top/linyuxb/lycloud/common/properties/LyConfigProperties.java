@@ -4,7 +4,6 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
 
 /**
  * Created by Intellij IDEA.
@@ -52,6 +51,14 @@ public class LyConfigProperties {
      * 注册中心，服务权重
      */
     private Integer weight = 10;
+    /**
+     * 注册中心，服务-认证用户
+     */
+    private String user = "";
+    /**
+     * 注册中心，服务-认证密码
+     */
+    private String userPassword = "";
 
     /**
      * ly-config mysql数据库驱动

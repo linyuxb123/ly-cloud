@@ -11,12 +11,14 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcMethod;
 import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcServer;
+import top.linyuxb.lycloud.rpc.starter.common.CommunicationTypeEnum;
 import top.linyuxb.lycloud.rpc.starter.common.LyRpcBeanUtil;
 import top.linyuxb.lycloud.rpc.starter.common.LyRpcData;
 import top.linyuxb.lycloud.rpc.starter.common.LyRpcRibbonUtil;
 import top.linyuxb.lycloud.rpc.starter.constant.LyRpcRibbonType;
 import top.linyuxb.lycloud.rpc.starter.dto.LyRpcReferenceDto;
 import top.linyuxb.lycloud.rpc.starter.dto.LyRpcRibbonDto;
+import top.linyuxb.lycloud.rpc.starter.dto.LyRpcServerDto;
 import top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties;
 
 import java.lang.reflect.InvocationHandler;
@@ -131,8 +133,8 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
         LyRpcReferenceDto lyRpcReference = LyRpcData.getLyRpcReference(key2);
         for (int i = 0; i < retry; i++) {
             // 使用轮训负载均衡器
-            String path = lyRpcRibbonType.getServer(lyRpcReference.getApp(), lyRpcReference.getEnv(), ipAddress);
-            String url = path + "/lyRpc/getInfo";
+            LyRpcServerDto lyRpcServerDto = lyRpcRibbonType.getServer(lyRpcReference.getApp(), lyRpcReference.getEnv(), ipAddress);
+            String url = lyRpcServerDto.getServer() + "/lyRpc/getInfo";
             // 设置请求参数
             JSONObject param = new JSONObject();
             param.put("name", LyRpcBeanUtil.getClassName(lyRpcServer.name(), classz));
@@ -140,8 +142,14 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
             param.put("args", args);
             // 设置请求头
             Map<String, String> headers = new HashMap<>();
-            headers.put("user", lyRpcClientProperties.getUser());
-            headers.put("password", lyRpcClientProperties.getPassword());
+            if(Objects.equals(CommunicationTypeEnum.SIMPLE.getType(),lyRpcClientProperties.getType())){
+                headers.put("user", lyRpcClientProperties.getUser());
+                headers.put("password", lyRpcClientProperties.getPassword());
+            }
+            if(Objects.equals(CommunicationTypeEnum.REGISTER.getType(),lyRpcClientProperties.getType())){
+                headers.put("user", lyRpcServerDto.getUser());
+                headers.put("password", lyRpcServerDto.getUserPassword());
+            }
             headers.put("version", lyRpcReference.getVersion());
             String body = StrUtil.EMPTY;
             try {

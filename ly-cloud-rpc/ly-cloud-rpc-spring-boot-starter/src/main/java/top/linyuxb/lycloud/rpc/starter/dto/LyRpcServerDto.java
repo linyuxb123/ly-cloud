@@ -32,4 +32,12 @@ public class LyRpcServerDto {
      * 服务环境
      */
     private String env;
+    /**
+     * 注册中心，服务-认证用户
+     */
+    private String user;
+    /**
+     * 注册中心，服务-认证密码
+     */
+    private String userPassword;
 }

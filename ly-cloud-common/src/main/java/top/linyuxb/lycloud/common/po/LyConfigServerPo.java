@@ -23,6 +23,8 @@ public class LyConfigServerPo {
     private String app;
     private String serverIp;
     private String serverPort;
+    private String user;
+    private String userPassword;
     /**
      * 注册过期时间
      */

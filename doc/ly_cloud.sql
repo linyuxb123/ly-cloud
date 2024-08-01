@@ -85,6 +85,8 @@ CREATE TABLE `ly_conf_server`
     `app`              varchar(100) NOT NULL COMMENT '服务key',
     `server_ip`        varchar(100) NOT NULL DEFAULT '' COMMENT '服务ip',
     `server_port`      varchar(100) NOT NULL DEFAULT '' COMMENT '服务端口',
+    `user`             varchar(100) NOT NULL DEFAULT '' COMMENT '服务用户',
+    `user_password`    varchar(100) NOT NULL DEFAULT '' COMMENT '服务用户密码',
     `active`           timestamp    NOT NULL COMMENT '活跃截止时间，自动续命',
     `weight`           int          NOT NULL DEFAULT '10' COMMENT '服务权重',
     `status`           tinyint(1)   NOT NULL DEFAULT '1' COMMENT '状态：0-无效，1-有效',

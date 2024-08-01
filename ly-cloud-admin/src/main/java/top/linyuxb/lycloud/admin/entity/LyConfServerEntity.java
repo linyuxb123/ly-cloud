@@ -31,8 +31,11 @@ public class LyConfServerEntity extends BaseEntity{
     private Long id;
     private String env;
     private String app;
-    private String server_ip;
-    private String server_port;
+    private String serverIp;
+    private String serverPort;
+    @Column(name = "`user`")
+    private String user;
+    private String userPassword;
     private Timestamp active;
     private Integer weight;
 }

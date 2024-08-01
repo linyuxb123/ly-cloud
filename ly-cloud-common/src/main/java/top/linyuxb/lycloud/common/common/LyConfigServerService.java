@@ -54,13 +54,14 @@ public class LyConfigServerService {
         //2、没有记录、新增注册信息
         if (CollUtil.isEmpty(lyConfigNodePos)) {
             String saveSql = """
-                        INSERT INTO ly_conf_server (`env`,`app`,`server_ip`,`server_port`,`active`,`weight`)
-                        VALUES ( ?, ?, ?, ?, ?, ?);
+                        INSERT INTO ly_conf_server (`env`,`app`,`server_ip`,`server_port`,`user`,`user_password`,`active`,`weight`)
+                        VALUES ( ?, ?, ?, ?, ?, ?, ?, ?);
                     """;
             int update = LyConfigJdbcService.getJdbcTemplate().update(saveSql,
                     new Object[]{lyRpcClientProperties.getEnv(), lyRpcClientProperties.getApp(), address, port,
+                            lyRpcClientProperties.getUser(), lyRpcClientProperties.getUserPassword(),
                             DateUtil.offsetMinute(DateUtil.date(), lyRpcClientProperties.getActive()), lyRpcClientProperties.getWeight()},
-                    new int[]{Types.VARCHAR, Types.VARCHAR, Types.VARCHAR, Types.VARCHAR, Types.TIMESTAMP, Types.INTEGER}
+                    new int[]{Types.VARCHAR, Types.VARCHAR, Types.VARCHAR, Types.VARCHAR, Types.VARCHAR, Types.VARCHAR, Types.TIMESTAMP, Types.INTEGER}
             );
             if (update < 1) {
                 log.error("[LyConfigService register] [INSERT error]");
@@ -80,12 +81,13 @@ public class LyConfigServerService {
      */
     private static void doUpdate(LyConfigProperties lyRpcClientProperties) {
         String editSql = """
-                    UPDATE ly_conf_server set `active` = ?, `weight` = ? where `id` = ? ;
+                    UPDATE ly_conf_server set `user` = ?, `user_password` = ? ,`active` = ?, `weight` = ? where `id` = ? ;
                 """;
         int update = LyConfigJdbcService.getJdbcTemplate().update(editSql,
-                new Object[]{DateUtil.offsetMinute(DateUtil.date(), lyRpcClientProperties.getActive()),
+                new Object[]{lyRpcClientProperties.getUser(), lyRpcClientProperties.getUserPassword(),
+                        DateUtil.offsetMinute(DateUtil.date(), lyRpcClientProperties.getActive()),
                         lyRpcClientProperties.getWeight(), dbIdList.get(0)},
-                new int[]{Types.TIMESTAMP, Types.INTEGER, Types.BIGINT}
+                new int[]{Types.VARCHAR, Types.VARCHAR, Types.TIMESTAMP, Types.INTEGER, Types.BIGINT}
         );
         if (update < 1) {
             log.error("[LyConfigService register] [UPDATE error]");
