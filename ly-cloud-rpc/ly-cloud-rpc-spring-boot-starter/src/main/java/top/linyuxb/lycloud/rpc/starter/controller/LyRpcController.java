@@ -8,6 +8,8 @@ import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcVersion;
 import top.linyuxb.lycloud.rpc.starter.properties.LyRpcServerProperties;
@@ -27,6 +29,13 @@ import java.util.Objects;
 @RequestMapping(value = "/lyRpc")
 public class LyRpcController {
 
+    @Value("${ly-config.open:false}")
+    private Boolean open = false;
+    @Value("${ly-config.user:}")
+    private String user = StringUtils.EMPTY;
+    @Value("${ly-config.userPassword:}")
+    private String userPassword = StringUtils.EMPTY;
+
     @Resource
     private LyRpcServerProperties lyRpcServerProperties;
     @Resource
@@ -38,9 +47,16 @@ public class LyRpcController {
                         @RequestHeader(value = "password", defaultValue = "") String password,
                         @RequestHeader(value = "version", defaultValue = "") String version
     ) {
-        if (!Objects.equals(lyRpcServerProperties.getUser(), user) ||
-                !Objects.equals(lyRpcServerProperties.getPassword(), password)) {
-            return "接口请求非法！";
+        if (open) {
+            if (!Objects.equals(this.user, user) ||
+                    !Objects.equals(this.userPassword, password)) {
+                return "接口请求非法！";
+            }
+        } else {
+            if (!Objects.equals(lyRpcServerProperties.getUser(), user) ||
+                    !Objects.equals(lyRpcServerProperties.getPassword(), password)) {
+                return "接口请求非法！";
+            }
         }
         log.info("lyRpc:{}", JSON.toJSONString(req));
         String name = req.getString("name");

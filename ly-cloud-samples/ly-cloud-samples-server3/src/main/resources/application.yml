@@ -1,0 +1,12 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: ly-cloud-samples-server3
+
+ly-rpc-server:
+  open: true
+  classes: top.linyuxb.lycloud.samples.config.service
+  user: admin
+  password: 123456

@@ -3,6 +3,12 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.3</version>
+        <relativePath/>
+    </parent>
 
     <groupId>top.linyuxb.cloud</groupId>
     <artifactId>ly-cloud-samples</artifactId>
@@ -21,6 +27,93 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <org.springframework.boot.version>3.2.3</org.springframework.boot.version>
+        <org.projectlombok.lombok.version>1.18.28</org.projectlombok.lombok.version>
+        <org.apache.commons.commons-lang3.version>3.9</org.apache.commons.commons-lang3.version>
+        <org.apache.commons.commons-collections4.version>4.4</org.apache.commons.commons-collections4.version>
+        <cn.hutool.hutool-all.version>5.8.25</cn.hutool.hutool-all.version>
+        <fastjson2-extension-spring6.version>2.0.50</fastjson2-extension-spring6.version>
+
+        <top.linyuxb.ly-cloud-config-spring-boot-starter.version>1.0-SNAPSHOT</top.linyuxb.ly-cloud-config-spring-boot-starter.version>
+        <top.linyuxb.ly-cloud-rpc-spring-boot-starter.version>1.0-SNAPSHOT</top.linyuxb.ly-cloud-rpc-spring-boot-starter.version>
     </properties>
+
+   <dependencyManagement>
+       <dependencies>
+           <dependency>
+               <groupId>org.springframework.boot</groupId>
+               <artifactId>spring-boot-starter</artifactId>
+               <version>${org.springframework.boot.version}</version>
+           </dependency>
+           <!--自动装配依赖-->
+           <dependency>
+               <groupId>org.springframework.boot</groupId>
+               <artifactId>spring-boot-autoconfigure</artifactId>
+               <version>${org.springframework.boot.version}</version>
+           </dependency>
+           <!--自动装配依赖非必需依赖,该依赖作用是在使用IDEA编写配置文件有代码提示-->
+           <dependency>
+               <groupId>org.springframework.boot</groupId>
+               <artifactId>spring-boot-configuration-processor</artifactId>
+               <version>${org.springframework.boot.version}</version>
+           </dependency>
+           <dependency>
+               <groupId>org.springframework.boot</groupId>
+               <artifactId>spring-boot-starter-test</artifactId>
+               <version>${org.springframework.boot.version}</version>
+           </dependency>
+           <dependency>
+               <groupId>org.springframework.boot</groupId>
+               <artifactId>spring-boot-starter-aop</artifactId>
+               <version>${org.springframework.boot.version}</version>
+           </dependency>
+           <dependency>
+               <groupId>org.springframework.boot</groupId>
+               <artifactId>spring-boot-starter-web</artifactId>
+               <version>${org.springframework.boot.version}</version>
+           </dependency>
+
+           <dependency>
+               <groupId>org.projectlombok</groupId>
+               <artifactId>lombok</artifactId>
+               <version>${org.projectlombok.lombok.version}</version>
+               <scope>provided</scope>
+           </dependency>
+
+           <dependency>
+               <groupId>org.apache.commons</groupId>
+               <artifactId>commons-lang3</artifactId>
+               <version>${org.apache.commons.commons-lang3.version}</version>
+           </dependency>
+           <dependency>
+               <groupId>org.apache.commons</groupId>
+               <artifactId>commons-collections4</artifactId>
+               <version>${org.apache.commons.commons-collections4.version}</version>
+           </dependency>
+           <dependency>
+               <groupId>cn.hutool</groupId>
+               <artifactId>hutool-all</artifactId>
+               <version>${cn.hutool.hutool-all.version}</version>
+           </dependency>
+
+           <dependency>
+               <groupId>com.alibaba.fastjson2</groupId>
+               <artifactId>fastjson2-extension-spring6</artifactId>
+               <version>${fastjson2-extension-spring6.version}</version>
+           </dependency>
+
+           <dependency>
+               <groupId>top.linyuxb.cloud</groupId>
+               <artifactId>ly-cloud-config-spring-boot-starter</artifactId>
+               <version>${top.linyuxb.ly-cloud-config-spring-boot-starter.version}</version>
+           </dependency>
+           <dependency>
+               <groupId>top.linyuxb.cloud</groupId>
+               <artifactId>ly-cloud-rpc-spring-boot-starter</artifactId>
+               <version>${top.linyuxb.ly-cloud-rpc-spring-boot-starter.version}</version>
+           </dependency>
+       </dependencies>
+   </dependencyManagement>
 
 </project>
