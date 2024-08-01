@@ -19,7 +19,7 @@ import top.linyuxb.lycloud.samples.config.service.IServerService;
 public class ServerService002Impl implements IServerService {
     @Override
     public JSONObject test(String info, Integer number, Boolean type) {
-        log.info("serverService002 test,info:{},number:{},type:{}", info, number, type);
+        log.info("server3 serverService002 test,info:{},number:{},type:{}", info, number, type);
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("class", "serverService002");
         jsonObject.put("method", "test");

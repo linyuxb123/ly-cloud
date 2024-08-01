@@ -8,7 +8,9 @@ spring:
 ly-rpc-client:
   open: true
   classes: top.linyuxb.lycloud.samples.config.service
-#  servers: http://127.0.0.1:8082,http://127.0.0.1:8083,http://127.0.0.1:8084
   servers: http://127.0.0.1:8083,10;http://127.0.0.1:8084,10
+#  servers: http://127.0.0.1:8085,10
+#  user: server3
+#  password: test-server3
   user: admin
   password: 123456

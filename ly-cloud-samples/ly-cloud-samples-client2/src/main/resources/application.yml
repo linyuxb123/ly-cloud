@@ -4,11 +4,30 @@ server:
 spring:
   application:
     name: ly-cloud-samples-client2
+  datasource:
+    url: jdbc:mysql://localhost:3306/hhevaluation?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&failOverReadOnly=false
+    username: root
+    password: hfb568326
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    show-sql: true
+
+ly-config:
+  open: true
+  env: test
+  app: ly-cloud-samples-client2
+  url: jdbc:mysql://localhost:3306/ly_cloud?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&failOverReadOnly=false
+  username: root
+  password: hfb568326
+  user: client2
+  user-password: test-client2
 
 ly-rpc-client:
   open: true
+  type: register
   classes: top.linyuxb.lycloud.samples.config.service
 #  servers: http://127.0.0.1:8082,http://127.0.0.1:8083,http://127.0.0.1:8084
-  servers: http://127.0.0.1:8082,10;http://127.0.0.1:8083,10
-  user: admin
-  password: 123456
+  servers: ly-cloud-samples-server3,test

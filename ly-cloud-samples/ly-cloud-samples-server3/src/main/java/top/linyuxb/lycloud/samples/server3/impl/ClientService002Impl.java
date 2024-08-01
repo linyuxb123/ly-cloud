@@ -19,7 +19,7 @@ import top.linyuxb.lycloud.samples.config.service.IClientService;
 public class ClientService002Impl implements IClientService {
     @Override
     public JSONObject test(String info, JSONObject json) {
-        log.info("clientService002 test,info:{},number:{}", info, json);
+        log.info("server3 clientService002 test,info:{},number:{}", info, json);
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("class", "clientService002");
         jsonObject.put("method", "test");
@@ -30,7 +30,7 @@ public class ClientService002Impl implements IClientService {
 
     @Override
     public String getInfo(String info, Integer number, Boolean type) {
-        log.info("clientService002 getInfo,info:{},number:{},type:{}", info, number, type);
-        return "clientService002 getInfo" + info + "," + number + "," + type;
+        log.info("server3 clientService002 getInfo,info:{},number:{},type:{}", info, number, type);
+        return "server3 clientService002 getInfo" + info + "," + number + "," + type;
     }
 }

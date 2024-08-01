@@ -21,6 +21,8 @@
         <module>ly-cloud-samples-server3</module>
         <module>ly-cloud-samples-client1</module>
         <module>ly-cloud-samples-client2</module>
+        <module>ly-cloud-samples-server4</module>
+        <module>ly-cloud-samples-server5</module>
     </modules>
 
     <properties>

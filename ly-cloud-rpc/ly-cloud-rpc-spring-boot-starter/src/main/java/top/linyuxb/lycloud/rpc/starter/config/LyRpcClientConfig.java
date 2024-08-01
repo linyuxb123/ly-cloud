@@ -32,7 +32,7 @@ public class LyRpcClientConfig {
     @Resource
     LyRpcClientProperties lyRpcClientProperties;
 
-    @Bean
+    @Bean(value = "lyRpcClientConfigBeanPostProcessor")
     public BeanPostProcessor beanPostProcessor() {
         Map<String, Object> servers = LyRpcBeanUtil.getClientBeanMap(lyRpcClientProperties);
         return new LyRpcBeanPostProcessor(servers);

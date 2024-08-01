@@ -20,7 +20,7 @@ import top.linyuxb.lycloud.samples.config.service.IServerService;
 public class DemoController {
     @LyRpcReference(version = "002")
     private IClientService clientService;
-    @LyRpcReference
+    @LyRpcReference(app = "ly-cloud-samples-server5",version = "test")
     private IClientService2 iClientService2;
     @LyRpcReference(version = "001")
     private IServerService serverService;

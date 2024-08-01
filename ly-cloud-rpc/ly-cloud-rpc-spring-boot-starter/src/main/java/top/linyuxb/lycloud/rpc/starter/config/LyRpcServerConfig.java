@@ -32,7 +32,7 @@ public class LyRpcServerConfig {
     @Resource
     private LyRpcServerProperties lyRpcServerProperties;
 
-    @Bean(name = "serverClassMap")
+    @Bean(name = "lyRpcServerConfigServerClassMap")
     public Map<String, Class<?>> serverClassMap() {
         return LyRpcBeanUtil.getServerClassMap(lyRpcServerProperties);
     }

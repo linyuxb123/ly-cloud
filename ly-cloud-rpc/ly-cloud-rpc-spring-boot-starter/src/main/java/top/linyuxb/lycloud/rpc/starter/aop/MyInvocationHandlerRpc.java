@@ -76,7 +76,7 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
     private Object doInvoke(LyRpcMethod lyRpcMethod, Method method, Object[] args) {
         // 请求超时，优先级最低
         int timeOut = lyRpcServer.timeOut();
-        if (timeOut > 0) {
+        if (lyRpcMethod.timeOut() > 0) {
             // 请求超时，优先级中
             timeOut = lyRpcMethod.timeOut();
         }

@@ -5,8 +5,16 @@ spring:
   application:
     name: ly-cloud-samples-server3
 
+ly-config:
+  open: true
+  env: test
+  app: ly-cloud-samples-server3
+  url: jdbc:mysql://localhost:3306/ly_cloud?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&failOverReadOnly=false
+  username: root
+  password: hfb568326
+  user: server3
+  userPassword: test-server3
+
 ly-rpc-server:
   open: true
   classes: top.linyuxb.lycloud.samples.config.service
-  user: admin
-  password: 123456

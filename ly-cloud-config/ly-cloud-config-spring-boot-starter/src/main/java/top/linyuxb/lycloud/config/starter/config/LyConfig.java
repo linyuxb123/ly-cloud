@@ -34,7 +34,7 @@ public class LyConfig {
     @Resource
     private LyConfigProperties lyRpcClientProperties;
 
-    @Bean
+    @Bean(value = "lyConfigBeanPostProcessor")
     public BeanPostProcessor beanPostProcessor() {
         LyConfigJdbcService.initDataSource(lyRpcClientProperties);
         return new LyConfigBeanPostProcessor(lyRpcClientProperties);
