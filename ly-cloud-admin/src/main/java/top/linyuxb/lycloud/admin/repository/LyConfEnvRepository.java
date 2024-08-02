@@ -1,7 +1,5 @@
 package top.linyuxb.lycloud.admin.repository;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -18,7 +16,7 @@ import java.util.List;
  * @Desc:
  */
 @Repository
-public interface LyConfEnvRepository extends LyBaseRepository<LyConfEnvEntity, Long> {
+public interface LyConfEnvRepository extends BaseRepository<LyConfEnvEntity, Long> {
     /**
      * 环境查询
      *
@@ -28,14 +26,11 @@ public interface LyConfEnvRepository extends LyBaseRepository<LyConfEnvEntity, L
     LyConfEnvEntity findByEnv(String env);
 
     /**
-     * 通过id和状态查询
-     *
-     * @param id
+     * 排序查询
      * @param status
      * @return
      */
-//    LyConfEnvEntity findByIdAndStatus(Long id, Integer status);
-
+    List<LyConfEnvEntity> findByStatusOrderByOrderDesc(Integer status);
     /**
      * 环境删除
      *

@@ -1,7 +1,5 @@
 package top.linyuxb.lycloud.admin.repository;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -16,7 +14,7 @@ import top.linyuxb.lycloud.admin.entity.LyCloudUserEntity;
  * @Desc:
  */
 @Repository
-public interface LyCloudUserRepository extends LyBaseRepository<LyCloudUserEntity, Long> {
+public interface LyCloudUserRepository extends BaseRepository<LyCloudUserEntity, Long> {
     /**
      * 用户查询
      *

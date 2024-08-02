@@ -26,10 +26,8 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "ly_conf_cluster")
 public class LyConfClusterEntity extends BaseEntity{
-//    @Id
-//    @GeneratedValue(strategy = GenerationType.IDENTITY)
-//    private Long id;
     private String env;
+    private String title;
     private String clusterKey;
     private String clusterIps;
 

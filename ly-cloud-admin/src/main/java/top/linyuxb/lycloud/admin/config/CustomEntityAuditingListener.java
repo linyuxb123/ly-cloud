@@ -6,6 +6,7 @@ import jakarta.persistence.PreUpdate;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+import top.linyuxb.lycloud.admin.constant.StatusEnum;
 import top.linyuxb.lycloud.admin.entity.BaseEntity;
 import top.linyuxb.lycloud.admin.entity.LyCloudUserEntity;
 import top.linyuxb.lycloud.admin.service.impl.LoginService;
@@ -25,6 +26,7 @@ public class CustomEntityAuditingListener {
     private void prePersist(BaseEntity entity) {
         HttpServletRequest request = ((ServletRequestAttributes) Objects.requireNonNull(RequestContextHolder.getRequestAttributes())).getRequest();
         LyCloudUserEntity lyCloudUser = (LyCloudUserEntity) request.getAttribute(LoginService.LOGIN_IDENTITY);
+        entity.setStatus(StatusEnum.VALID.getType());
         if (Objects.nonNull(lyCloudUser)) {
             entity.setCreatorId(lyCloudUser.getId());
             entity.setLastModifierId(lyCloudUser.getId());

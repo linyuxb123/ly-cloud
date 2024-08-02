@@ -24,10 +24,6 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "ly_cloud_user")
 public class LyCloudUserEntity extends BaseEntity{
-//    @Id
-//    @GeneratedValue(strategy = GenerationType.IDENTITY)
-//    private Long id;
-
     private String username;
     private String password;
     private Integer permission;

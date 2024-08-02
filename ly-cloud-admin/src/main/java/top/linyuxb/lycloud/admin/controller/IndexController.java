@@ -32,37 +32,35 @@ public class IndexController {
     }
 
     @RequestMapping("/toLogin")
-    @PermissionLimit(limit=false)
-    public String toLogin(Model model, HttpServletRequest request) {
+    @PermissionLimit(limit = false)
+    public String toLogin(HttpServletRequest request) {
         if (loginService.ifLogin(request) != null) {
             return "redirect:/";
         }
         return "login";
     }
 
-    @RequestMapping(value="login", method= RequestMethod.POST)
+    @RequestMapping(value = "/login", method = RequestMethod.POST)
     @ResponseBody
-    @PermissionLimit(limit=false)
-    public ReturnT<String> loginDo(HttpServletRequest request, HttpServletResponse response, String userName, String password, String ifRemember){
-        // valid
+    @PermissionLimit(limit = false)
+    public ReturnT<String> loginDo(HttpServletRequest request, HttpServletResponse response,
+                                   String userName, String password, String ifRemember) {
         if (loginService.ifLogin(request) != null) {
             return ReturnT.SUCCESS;
         }
-
         // param
-        if (StringUtils.isBlank(userName) || StringUtils.isBlank(password)){
-            return new ReturnT<String>(500, "账号或密码为空");
+        if (StringUtils.isBlank(userName) || StringUtils.isBlank(password)) {
+            return new ReturnT<>(500, "账号或密码为空");
         }
-        boolean ifRem = (StringUtils.isNotBlank(ifRemember) && "on".equals(ifRemember))?true:false;
-
+        boolean ifRem = StringUtils.isNotBlank(ifRemember) && "on".equals(ifRemember);
         // do login
         return loginService.login(response, userName, password, ifRem);
     }
 
-    @RequestMapping(value="logout", method=RequestMethod.POST)
+    @RequestMapping(value = "/logout", method = RequestMethod.POST)
     @ResponseBody
-    @PermissionLimit(limit=false)
-    public ReturnT<String> logout(HttpServletRequest request, HttpServletResponse response){
+    @PermissionLimit(limit = false)
+    public ReturnT<String> logout(HttpServletRequest request, HttpServletResponse response) {
         if (loginService.ifLogin(request) != null) {
             loginService.logout(request, response);
         }

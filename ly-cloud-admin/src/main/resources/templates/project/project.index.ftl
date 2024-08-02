@@ -40,6 +40,7 @@
                                         <th>Id</th>
                                         <th>App</th>
                                         <th>项目名称</th>
+                                        <th>操作</th>
 					                </tr>
 				                </thead>
                                 <tbody>

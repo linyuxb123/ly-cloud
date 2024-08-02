@@ -11,6 +11,7 @@ import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import top.linyuxb.lycloud.admin.constant.StatusEnum;
@@ -69,22 +70,24 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
             return emptyMap;
         }
 
-        // xxlConfNode in mysql
-        Specification<LyConfNodeEntity> querySpecifi = (root, criteriaQuery, cb) -> {
-            List<Predicate> predicates = new ArrayList<>();
-            if (StringUtils.isNotBlank(loginEnv)) {
-                predicates.add(cb.equal(root.get("env").as(String.class), loginEnv));
-            }
-            if (StringUtils.isNotBlank(app)) {
-                predicates.add(cb.equal(root.get("app").as(String.class), app));
-            }
-            if (StringUtils.isNotBlank(key)) {
-                predicates.add(cb.like(root.get("key").as(String.class), "%" + key + "%"));
-            }
-            return cb.and(predicates.toArray(new Predicate[predicates.size()]));
-        };
-        Page<LyConfNodeEntity> all = lyConfNodeRepository.findAll(querySpecifi,
-                PageRequest.of((offset > 0 ? offset / pagesize : 0), pagesize));
+        Page<LyConfNodeEntity> all = lyConfNodeRepository.findAll(
+                (root, criteriaQuery, cb) -> {
+                    List<Predicate> predicates = new ArrayList<>();
+                    if (StringUtils.isNotBlank(loginEnv)) {
+                        predicates.add(cb.equal(root.get("env").as(String.class), loginEnv));
+                    }
+                    if (StringUtils.isNotBlank(app)) {
+                        predicates.add(cb.equal(root.get("app").as(String.class), app));
+                    }
+                    if (StringUtils.isNotBlank(key)) {
+                        predicates.add(cb.like(root.get("key").as(String.class), "%" + key + "%"));
+                    }
+                    return cb.and(predicates.toArray(new Predicate[0]));
+                },
+                PageRequest.of(
+                        (offset > 0 ? offset / pagesize : 0), pagesize,
+                        Sort.by(Sort.Direction.DESC, "id"))
+        );
         List<LyConfNodeEntity> data = all.getContent();
         int list_count = (int) all.getTotalElements();
 

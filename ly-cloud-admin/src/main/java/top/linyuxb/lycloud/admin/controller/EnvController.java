@@ -94,7 +94,6 @@ public class EnvController {
         if (StringUtils.isBlank(env)) {
             return new ReturnT<>(500, "参数Env非法");
         }
-
         // valid
         int listCount = (int) lyConfNodeRepository.count(
                 (root, criteriaQuery, cb) -> {
@@ -107,9 +106,8 @@ public class EnvController {
         if (listCount > 0) {
             return new ReturnT<>(500, "拒绝删除，该Env下存在配置数据");
         }
-
         // valid can not be empty
-        List<LyConfEnvEntity> allList = lyConfEnvRepository.findAll();
+        List<LyConfEnvEntity> allList = lyConfEnvRepository.findByStatusOrderByIdDesc(StatusEnum.VALID.getType());
         if (allList.size() == 1) {
             return new ReturnT<>(500, "拒绝删除, 需要至少预留一个Env");
         }

@@ -26,9 +26,6 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "ly_conf_env")
 public class LyConfEnvEntity extends BaseEntity{
-//    @Id
-//    @GeneratedValue(strategy = GenerationType.IDENTITY)
-//    private Long id;
     private String env;
     private String title;
     @Column(name = "`order`")

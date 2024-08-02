@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
+import top.linyuxb.lycloud.admin.constant.StatusEnum;
 import top.linyuxb.lycloud.admin.entity.LyConfServerEntity;
 import top.linyuxb.lycloud.admin.repository.LyConfServerRepository;
 import top.linyuxb.lycloud.admin.utils.ReturnT;
@@ -23,15 +24,14 @@ import java.util.Objects;
 @Controller
 @RequestMapping("/server")
 public class ServerController {
-
     @Resource
     private LyConfServerRepository lyConfServerRepository;
-
 
     @RequestMapping
     @PermissionLimit(adminuser = true)
     public String index(Model model) {
-        List<LyConfServerEntity> list = lyConfServerRepository.findAll();
+        List<LyConfServerEntity> list =
+                lyConfServerRepository.findByStatusOrderByIdDesc(StatusEnum.VALID.getType());
         model.addAttribute("list", list);
         return "server/server.index";
     }
@@ -40,11 +40,10 @@ public class ServerController {
     @PermissionLimit(adminuser = true)
     @ResponseBody
     public ReturnT<String> update(LyConfServerEntity lyConfServer) {
-        // valid
         if (Objects.isNull(lyConfServer.getId())) {
             return new ReturnT<>(500, "服务id不可为空");
         }
-        lyConfServerRepository.editServer(lyConfServer.getId(),lyConfServer.getStatus(),lyConfServer.getWeight());
+        lyConfServerRepository.editServer(lyConfServer.getId(), lyConfServer.getStatus(), lyConfServer.getWeight());
         return ReturnT.SUCCESS;
     }
 

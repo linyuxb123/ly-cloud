@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
+import top.linyuxb.lycloud.admin.constant.StatusEnum;
 import top.linyuxb.lycloud.admin.entity.LyConfProjectEntity;
 import top.linyuxb.lycloud.admin.repository.LyConfNodeRepository;
 import top.linyuxb.lycloud.admin.repository.LyConfProjectRepository;
@@ -35,7 +36,7 @@ public class ProjectController {
     @RequestMapping
     @PermissionLimit(adminuser = true)
     public String index(Model model) {
-        List<LyConfProjectEntity> list = lyConfProjectRepository.findAll();
+        List<LyConfProjectEntity> list = lyConfProjectRepository.findByStatusOrderByIdDesc(StatusEnum.VALID.getType());
         model.addAttribute("list", list);
 
         return "project/project.index";
@@ -89,7 +90,6 @@ public class ProjectController {
         if (StringUtils.isBlank(app)) {
             return new ReturnT<>(500, "参数AppName非法");
         }
-
         // valid
         int list_count = (int) lyConfNodeRepository.count(
                 (root, criteriaQuery, cb) -> {
@@ -97,14 +97,14 @@ public class ProjectController {
                     if (StringUtils.isNotBlank(app)) {
                         predicates.add(cb.equal(root.get("app").as(String.class), app));
                     }
-                    return cb.and(predicates.toArray(new Predicate[predicates.size()]));
+                    return cb.and(predicates.toArray(new Predicate[0]));
                 }
         );
         if (list_count > 0) {
             return new ReturnT<>(500, "拒绝删除，该项目下存在配置数据");
         }
 
-        List<LyConfProjectEntity> allList = lyConfProjectRepository.findAll();
+        List<LyConfProjectEntity> allList = lyConfProjectRepository.findByStatusOrderByIdDesc(StatusEnum.VALID.getType());
         if (allList.size() == 1) {
             return new ReturnT<>(500, "拒绝删除, 需要至少预留一个项目");
         }

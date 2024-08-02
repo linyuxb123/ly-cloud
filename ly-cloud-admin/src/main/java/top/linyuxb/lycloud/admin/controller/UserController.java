@@ -5,7 +5,9 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
+import top.linyuxb.lycloud.admin.constant.StatusEnum;
 import top.linyuxb.lycloud.admin.entity.*;
 import top.linyuxb.lycloud.admin.repository.*;
 import top.linyuxb.lycloud.admin.web.annotation.PermissionLimit;
@@ -45,10 +47,9 @@ public class UserController {
     @RequestMapping("")
     @PermissionLimit(adminuser = true)
     public String index(Model model) {
-        List<LyConfProjectEntity> projectList = lyConfProjectRepository.findAll();
+        List<LyConfProjectEntity> projectList = lyConfProjectRepository.findByStatusOrderByIdDesc(StatusEnum.VALID.getType());
         model.addAttribute("projectList", projectList);
-
-        List<LyConfEnvEntity> envList = lyConfEnvRepository.findAll();
+        List<LyConfEnvEntity> envList = lyConfEnvRepository.findByStatusOrderByOrderDesc(StatusEnum.VALID.getType());
         model.addAttribute("envList", envList);
         return "user/user.index";
     }
@@ -60,26 +61,32 @@ public class UserController {
                                         @RequestParam(required = false, defaultValue = "10") int length,
                                         String username,
                                         int permission) {
-        Specification<LyCloudUserEntity> querySpecifi = (root, criteriaQuery, cb) -> {
-            List<Predicate> predicates = new ArrayList<>();
-            if (StringUtils.isNotBlank(username)) {
-                predicates.add(cb.equal(root.get("username").as(String.class), username));
-            }
-            if (permission > -1) {
-                predicates.add(cb.equal(root.get("permission").as(Integer.class), permission));
-            }
-            return cb.and(predicates.toArray(new Predicate[predicates.size()]));
-        };
-        Page<LyCloudUserEntity> all = lyCloudUserRepository.findAll(querySpecifi,
-                PageRequest.of((start > 0 ? start / length : 0), length));
+        Page<LyCloudUserEntity> all = lyCloudUserRepository.findAll(
+                (root, criteriaQuery, cb) -> {
+                    List<Predicate> predicates = new ArrayList<>();
+                    if (StringUtils.isNotBlank(username)) {
+                        predicates.add(cb.equal(root.get("username").as(String.class), username));
+                    }
+                    if (permission > -1) {
+                        predicates.add(cb.equal(root.get("permission").as(Integer.class), permission));
+                    }
+                    return cb.and(predicates.toArray(new Predicate[0]));
+                },
+                PageRequest.of(
+                        (start > 0 ? start / length : 0), length,
+                        Sort.by(Sort.Direction.DESC, "id")
+                )
+        );
         List<LyCloudUserEntity> data = all.getContent();
         int list_count = (int) all.getTotalElements();
 
         // package result
         Map<String, Object> maps = new HashMap<>();
         maps.put("data", data);
-        maps.put("recordsTotal", list_count);        // 总记录数
-        maps.put("recordsFiltered", list_count);    // 过滤后的总记录数
+        // 总记录数
+        maps.put("recordsTotal", list_count);
+        // 过滤后的总记录数
+        maps.put("recordsFiltered", list_count);
         return maps;
     }
 
@@ -106,7 +113,6 @@ public class UserController {
         // passowrd md5
         String md5Password = DigestUtils.md5DigestAsHex(lyCloudUser.getPassword().getBytes());
         lyCloudUser.setPassword(md5Password);
-
         lyCloudUserRepository.save(lyCloudUser);
         return ReturnT.SUCCESS;
     }
@@ -169,13 +175,12 @@ public class UserController {
     @RequestMapping("/updatePermissionData")
     @PermissionLimit(adminuser = true)
     @ResponseBody
-    public ReturnT<String> updatePermissionData(HttpServletRequest request, String username,
-                                                @RequestParam(required = false) String[] permissionData) {
+    public ReturnT<String> updatePermissionData(
+            String username, @RequestParam(required = false) String[] permissionData) {
         LyCloudUserEntity existUser = lyCloudUserRepository.findByUsername(username);
         if (existUser == null) {
             return new ReturnT<>(ReturnT.FAIL.getCode(), "参数非法");
         }
-
         String permissionDataArrStr = permissionData != null ? StringUtils.join(permissionData, ",") : "";
         existUser.setPermissionData(permissionDataArrStr);
         lyCloudUserRepository.save(existUser);
