@@ -6,6 +6,8 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import top.linyuxb.lycloud.admin.entity.LyConfClusterEntity;
 
+import java.util.List;
+
 /**
  * Created by Intellij IDEA.
  *
@@ -15,6 +17,13 @@ import top.linyuxb.lycloud.admin.entity.LyConfClusterEntity;
  */
 @Repository
 public interface LyConfClusterRepository extends BaseRepository<LyConfClusterEntity, Long> {
+    /**
+     * 全量查询
+     * @param env
+     * @param status
+     * @return
+     */
+    List<LyConfClusterEntity> findByEnvAndStatusOrderByIdDesc(String env, Integer status);
     /**
      * 通过参数查询
      * @param env

@@ -1,6 +1,7 @@
 package top.linyuxb.lycloud.admin.controller;
 
 import jakarta.annotation.Resource;
+import jakarta.servlet.http.HttpServletRequest;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Controller;
@@ -17,6 +18,8 @@ import top.linyuxb.lycloud.admin.web.annotation.PermissionLimit;
 import java.util.List;
 import java.util.Objects;
 
+import static top.linyuxb.lycloud.admin.web.interceptor.EnvInterceptor.CURRENT_ENV;
+
 /**
  * Created by Intellij IDEA.
  *
@@ -32,8 +35,10 @@ public class ClusterController {
 
     @RequestMapping
     @PermissionLimit(adminuser = true)
-    public String index(Model model) {
-        List<LyConfClusterEntity> list = lyConfClusterRepository.findByStatusOrderByIdDesc(StatusEnum.VALID.getType());
+    public String index(HttpServletRequest request, Model model) {
+        String env = (String) request.getAttribute(CURRENT_ENV);
+        List<LyConfClusterEntity> list = lyConfClusterRepository.findByEnvAndStatusOrderByIdDesc(
+                env, StatusEnum.VALID.getType());
         model.addAttribute("list", list);
         return "cluster/cluster.index";
     }
@@ -53,7 +58,7 @@ public class ClusterController {
         }
 
         LyConfClusterEntity existEnv = lyConfClusterRepository.findByEnvAndClusterKeyAndStatus(
-                lyConfCluster.getEnv(),lyConfCluster.getClusterKey(),StatusEnum.VALID.getType());
+                lyConfCluster.getEnv(), lyConfCluster.getClusterKey(), StatusEnum.VALID.getType());
         if (existEnv != null) {
             return new ReturnT<>(500, "集群key已存在，请勿重复添加");
         }

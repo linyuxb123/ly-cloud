@@ -143,12 +143,14 @@
 			<!-- sidebar menu: : style can be found in sidebar.less -->
 			<ul class="sidebar-menu">
 				<li class="header">导航</li>
-				<li class="nav-click <#if pageName == "conf">active</#if>" ><a href="${request.contextPath}/conf"><i class="fa fa-circle-o text-aqua"></i><span>配置管理</span></a></li>
 <#--				<#if Request["LY_CLOUD_LOGIN_IDENTITY"].permission == 1>-->
 				<#if LY_CLOUD_LOGIN_IDENTITY.permission == 1>
 					<li class="nav-click <#if pageName == "env">active</#if>" ><a href="${request.contextPath}/env"><i class="fa fa-circle-o text-blue"></i><span>环境管理</span></a></li>
                     <li class="nav-click <#if pageName == "user">active</#if>" ><a href="${request.contextPath}/user"><i class="fa fa-circle-o text-green"></i><span>用户管理</span></a></li>
 					<li class="nav-click <#if pageName == "project">active</#if>" ><a href="${request.contextPath}/project"><i class="fa fa-circle-o text-yellow"></i><span>项目管理</span></a></li>
+				</#if>
+				<li class="nav-click <#if pageName == "conf">active</#if>" ><a href="${request.contextPath}/conf"><i class="fa fa-circle-o text-aqua"></i><span>配置管理</span></a></li>
+				<#if LY_CLOUD_LOGIN_IDENTITY.permission == 1>
 					<li class="nav-click <#if pageName == "server">active</#if>" ><a href="${request.contextPath}/server"><i class="fa fa-circle-o text-red"></i><span>服务管理</span></a></li>
 					<li class="nav-click <#if pageName == "cluster">active</#if>" ><a href="${request.contextPath}/cluster"><i class="fa fa-circle-o text-orange"></i><span>集群管理</span></a></li>
 				</#if>

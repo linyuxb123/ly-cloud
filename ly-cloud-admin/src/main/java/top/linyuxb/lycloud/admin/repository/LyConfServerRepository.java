@@ -17,7 +17,12 @@ import java.util.List;
  */
 @Repository
 public interface LyConfServerRepository extends BaseRepository<LyConfServerEntity, Long> {
-
+    /**
+     * 全量查询
+     * @param env
+     * @return
+     */
+    List<LyConfServerEntity> findByEnvOrderByIdDesc(String env);
     /**
      * 编辑服务状态
      *

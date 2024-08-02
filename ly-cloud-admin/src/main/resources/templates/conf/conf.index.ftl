@@ -58,6 +58,7 @@
 		                    <thead>
 		                      	<tr>
                                     <th>ID</th>
+									<th>ENV</th>
                                     <th>KEY</th>
 			                        <th>VALUE</th>
 			                        <th>描述</th>

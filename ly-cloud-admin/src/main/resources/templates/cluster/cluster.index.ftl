@@ -38,6 +38,7 @@
 				                <thead>
 					            	<tr>
                                         <th>Id</th>
+                                        <th>Env</th>
                                         <th>名称</th>
                                         <th>key</th>
                                         <th>集群ip</th>
@@ -48,8 +49,9 @@
 								<#if list?exists && list?size gt 0>
 								<#list list as item>
 									<tr>
-                                        <td width="10%" >${item.id}</td>
-                                        <td width="20%" >${item.title}</td>
+                                        <td width="5%" >${item.id}</td>
+                                        <td width="10%" >${item.env}</td>
+                                        <td width="15%" >${item.title}</td>
                                         <td width="20%" >${item.clusterKey}</td>
                                         <td width="30%" >${item.clusterIps}</td>
 										<td width="20%" >

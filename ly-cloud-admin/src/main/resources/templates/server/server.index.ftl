@@ -38,6 +38,7 @@
                                 <thead>
                                 <tr>
                                     <th>Id</th>
+                                    <th>Env</th>
                                     <th>服务key</th>
                                     <th>服务ip</th>
                                     <th>端口</th>
@@ -54,7 +55,8 @@
                                     <#list list as item>
                                         <tr>
                                             <td width="5%">${item.id}</td>
-                                            <td width="20%">${item.app}</td>
+                                            <td width="5%">${item.env}</td>
+                                            <td width="15%">${item.app}</td>
                                             <td width="10%">${item.serverIp}</td>
                                             <td width="5%">${item.serverPort}</td>
                                             <td width="10%">${item.user}</td>
