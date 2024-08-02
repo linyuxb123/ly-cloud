@@ -8,6 +8,8 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import top.linyuxb.lycloud.admin.entity.LyConfEnvEntity;
 
+import java.util.List;
+
 /**
  * Created by Intellij IDEA.
  *
@@ -16,7 +18,7 @@ import top.linyuxb.lycloud.admin.entity.LyConfEnvEntity;
  * @Desc:
  */
 @Repository
-public interface LyConfEnvRepository extends JpaRepository<LyConfEnvEntity, Long>, JpaSpecificationExecutor<LyConfEnvEntity> {
+public interface LyConfEnvRepository extends LyBaseRepository<LyConfEnvEntity, Long> {
     /**
      * 环境查询
      *
@@ -32,7 +34,7 @@ public interface LyConfEnvRepository extends JpaRepository<LyConfEnvEntity, Long
      * @param status
      * @return
      */
-    LyConfEnvEntity findByIdAndStatus(Long id, Integer status);
+//    LyConfEnvEntity findByIdAndStatus(Long id, Integer status);
 
     /**
      * 环境删除

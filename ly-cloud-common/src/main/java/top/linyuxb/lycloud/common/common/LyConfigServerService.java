@@ -81,13 +81,12 @@ public class LyConfigServerService {
      */
     private static void doUpdate(LyConfigProperties lyRpcClientProperties) {
         String editSql = """
-                    UPDATE ly_conf_server set `user` = ?, `user_password` = ? ,`active` = ?, `weight` = ? where `id` = ? ;
+                    UPDATE ly_conf_server set `user` = ?, `user_password` = ? ,`active` = ? where `id` = ? ;
                 """;
         int update = LyConfigJdbcService.getJdbcTemplate().update(editSql,
                 new Object[]{lyRpcClientProperties.getUser(), lyRpcClientProperties.getUserPassword(),
-                        DateUtil.offsetMinute(DateUtil.date(), lyRpcClientProperties.getActive()),
-                        lyRpcClientProperties.getWeight(), dbIdList.get(0)},
-                new int[]{Types.VARCHAR, Types.VARCHAR, Types.TIMESTAMP, Types.INTEGER, Types.BIGINT}
+                        DateUtil.offsetMinute(DateUtil.date(), lyRpcClientProperties.getActive()), dbIdList.get(0)},
+                new int[]{Types.VARCHAR, Types.VARCHAR, Types.TIMESTAMP, Types.BIGINT}
         );
         if (update < 1) {
             log.error("[LyConfigService register] [UPDATE error]");

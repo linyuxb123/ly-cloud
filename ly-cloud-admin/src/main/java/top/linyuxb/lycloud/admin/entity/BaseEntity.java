@@ -24,6 +24,10 @@ import java.sql.Timestamp;
 @MappedSuperclass
 @EntityListeners({AuditingEntityListener.class, CustomEntityAuditingListener.class})
 public class BaseEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private Integer status;
 
     @CreatedBy

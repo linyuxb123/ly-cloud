@@ -1,4 +1,4 @@
-package top.linyuxb.lycloud.config.starter.common;
+package top.linyuxb.lycloud.config.starter.config;
 
 import cn.hutool.core.util.StrUtil;
 import org.springframework.boot.SpringApplication;
@@ -8,6 +8,7 @@ import org.springframework.boot.origin.OriginTrackedValue;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.PropertySource;
 import top.linyuxb.lycloud.common.common.LyConfigJdbcService;
+import top.linyuxb.lycloud.config.starter.common.LyConfigService;
 
 import java.util.Collections;
 import java.util.HashMap;

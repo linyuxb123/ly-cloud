@@ -26,9 +26,9 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "ly_conf_project")
 public class LyConfProjectEntity extends BaseEntity{
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+//    @Id
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    private Long id;
     private String app;
     private String title;
 }

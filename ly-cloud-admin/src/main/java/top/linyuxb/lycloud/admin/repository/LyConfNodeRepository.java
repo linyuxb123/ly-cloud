@@ -16,7 +16,7 @@ import top.linyuxb.lycloud.admin.entity.LyConfNodeEntity;
  * @Desc:
  */
 @Repository
-public interface LyConfNodeRepository extends JpaRepository<LyConfNodeEntity, Long>, JpaSpecificationExecutor<LyConfNodeEntity> {
+public interface LyConfNodeRepository extends LyBaseRepository<LyConfNodeEntity, Long>{
     /**
      * 配置查询
      *

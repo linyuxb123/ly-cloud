@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import top.linyuxb.lycloud.admin.constant.StatusEnum;
 import top.linyuxb.lycloud.admin.entity.LyConfEnvEntity;
-import top.linyuxb.lycloud.admin.entity.LyConfNodeEntity;
 import top.linyuxb.lycloud.admin.repository.LyConfEnvRepository;
 import top.linyuxb.lycloud.admin.repository.LyConfNodeRepository;
 import top.linyuxb.lycloud.admin.utils.EntityUtil;
@@ -41,7 +40,7 @@ public class EnvController {
     @PermissionLimit(adminuser = true)
     public String index(Model model) {
 
-        List<LyConfEnvEntity> list = lyConfEnvRepository.findAll();
+        List<LyConfEnvEntity> list = lyConfEnvRepository.findByStatusOrderByIdDesc(StatusEnum.VALID.getType());
         model.addAttribute("list", list);
 
         return "env/env.index";
@@ -61,7 +60,6 @@ public class EnvController {
         if (StringUtils.isBlank(lyConfEnv.getTitle())) {
             return new ReturnT<>(500, "请输入Env名称");
         }
-
         // valid repeat
         LyConfEnvEntity existEnv = lyConfEnvRepository.findByEnv(lyConfEnv.getEnv());
         if (existEnv != null) {
@@ -98,16 +96,15 @@ public class EnvController {
         }
 
         // valid
-        int list_count = (int) lyConfNodeRepository.count(
+        int listCount = (int) lyConfNodeRepository.count(
                 (root, criteriaQuery, cb) -> {
                     List<Predicate> predicates = new ArrayList<>();
-                    if (StringUtils.isNotBlank(env)) {
-                        predicates.add(cb.equal(root.get("env").as(String.class), env));
-                    }
-                    return cb.and(predicates.toArray(new Predicate[predicates.size()]));
+                    predicates.add(cb.equal(root.get("env").as(String.class), env));
+                    predicates.add(cb.equal(root.get("status").as(Integer.class), StatusEnum.VALID.getType()));
+                    return cb.and(predicates.toArray(new Predicate[0]));
                 }
         );
-        if (list_count > 0) {
+        if (listCount > 0) {
             return new ReturnT<>(500, "拒绝删除，该Env下存在配置数据");
         }
 
