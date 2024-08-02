@@ -10,6 +10,7 @@ $(function() {
         $("#updateModal .form input[name='id']").val($(this).attr("thisId"));
         $("#updateModal .form input[name='app']").val($(this).attr("thisApp"));
         $("#updateModal .form input[name='weight']").val($(this).attr("thisEnv"));
+        $("#updateModal .form select[name='status']").find("option[value='"+ $(this).attr("thisStatus") +"']").prop("selected", 'selected');
 
         $('#updateModal').modal({backdrop: false, keyboard: false}).modal('show');
     });

@@ -45,6 +45,7 @@
                                     <th>密码</th>
                                     <th>活跃时间</th>
                                     <th>权重</th>
+                                    <th>状态</th>
                                     <th>操作</th>
                                 </tr>
                                 </thead>
@@ -56,13 +57,22 @@
                                             <td width="20%">${item.app}</td>
                                             <td width="10%">${item.serverIp}</td>
                                             <td width="5%">${item.serverPort}</td>
-                                            <td width="15%">${item.user}</td>
+                                            <td width="10%">${item.user}</td>
                                             <td width="15%">${item.userPassword}</td>
                                             <td width="20%">${item.active}</td>
                                             <td width="5%">${item.weight}</td>
+<#--                                            <td width="5%">${item.status}</td>-->
+<#--                                            <td width="5%">${(item.status ==1)?string('启用','禁用')}</td>-->
+                                            <td width="5%">
+                                                <#if item.status lt 1 >
+                                                禁用
+                                                <#else>
+                                                启用
+                                                </#if>
+                                            </td>
                                             <td width="5%">
                                                 <button class="btn btn-warning btn-xs update" thisId="${item.id}"
-                                                        thisApp="${item.app}" thisEnv="${item.weight}">编辑
+                                                        thisApp="${item.app}" thisEnv="${item.weight}" thisStatus="${item.status}">编辑
                                                 </button>
                                             </td>
                                         </tr>
@@ -97,6 +107,15 @@
                             <label for="lastname" class="col-sm-2 control-label">权重<font color="red">*</font></label>
                             <div class="col-sm-10">
                                 <input type="text" class="form-control" name="weight" placeholder="请输入权重">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="firstname" class="col-sm-2 control-label">状态</label>
+                            <div class="col-sm-10">
+                                <select class="form-control" name="status" >
+                                    <option value="0" >禁用</option>
+                                    <option value="1" >启用</option>
+                                </select>
                             </div>
                         </div>
                         <hr>

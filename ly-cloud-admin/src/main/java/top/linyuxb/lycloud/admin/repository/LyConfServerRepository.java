@@ -6,6 +6,8 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import top.linyuxb.lycloud.admin.entity.LyConfServerEntity;
 
+import java.util.List;
+
 /**
  * Created by Intellij IDEA.
  *
@@ -15,6 +17,7 @@ import top.linyuxb.lycloud.admin.entity.LyConfServerEntity;
  */
 @Repository
 public interface LyConfServerRepository extends BaseRepository<LyConfServerEntity, Long> {
+
     /**
      * 编辑服务状态
      *

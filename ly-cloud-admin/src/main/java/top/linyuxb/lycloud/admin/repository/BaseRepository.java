@@ -40,7 +40,6 @@ import java.util.List;
 public interface BaseRepository<T extends BaseEntity, ID> extends JpaRepository<T, ID>, JpaSpecificationExecutor<T> {
     /**
      * 根据状态全量查询
-     *
      * @param status
      * @return
      */

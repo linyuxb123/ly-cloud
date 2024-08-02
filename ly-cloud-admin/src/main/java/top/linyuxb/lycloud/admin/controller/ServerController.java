@@ -1,6 +1,7 @@
 package top.linyuxb.lycloud.admin.controller;
 
 import jakarta.annotation.Resource;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -30,8 +31,7 @@ public class ServerController {
     @RequestMapping
     @PermissionLimit(adminuser = true)
     public String index(Model model) {
-        List<LyConfServerEntity> list =
-                lyConfServerRepository.findByStatusOrderByIdDesc(StatusEnum.VALID.getType());
+        List<LyConfServerEntity> list = lyConfServerRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
         model.addAttribute("list", list);
         return "server/server.index";
     }
