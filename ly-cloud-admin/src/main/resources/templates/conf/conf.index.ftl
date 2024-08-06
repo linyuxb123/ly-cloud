@@ -59,9 +59,12 @@
 		                      	<tr>
                                     <th>ID</th>
 									<th>ENV</th>
+									<th>APP</th>
                                     <th>KEY</th>
 			                        <th>VALUE</th>
 			                        <th>描述</th>
+			                        <th>类型</th>
+			                        <th>规则</th>
 			                        <th>操作</th>
 		                      	</tr>
 							</thead>
@@ -97,16 +100,20 @@
 							</div>
                         </div>
 						<div class="form-group">
+							<label for="lastname" class="col-sm-2 control-label">项目</label>
+							<div class="col-sm-10">
+								<select class="form-control" name="app" >
+									<#list ProjectList as item>
+										<option value="${item.app}">${item.title}</option>
+									</#list>
+								</select>
+							</div>
+						</div>
+						<div class="form-group">
 							<label for="firstname" class="col-sm-2 control-label">KEY</label>
-                            <div class="col-sm-10">
-								<div class="input-group" >
-									<span class="input-group-addon" style="background-color: #eee;" >${project.app}.</span>
-									<input type="text" class="form-control" name="key" placeholder="请输入配置Key" maxlength="100" >
-
-                                    <input type="hidden" name="app" value="${project.app}" >
-
-                                </div>
-                            </div>
+							<div class="col-sm-10">
+								<input type="text" class="form-control" name="key" placeholder="请输入配置Key" maxlength="200">
+							</div>
 						</div>
                         <div class="form-group">
                             <label for="lastname" class="col-sm-2 control-label">描述</label>
@@ -116,6 +123,23 @@
 							<label for="lastname" class="col-sm-2 control-label">VALUE</label>
 							<div class="col-sm-10">
                                 <textarea class="textarea" name="value" maxlength="2000" placeholder="请输入配置Value" style="width: 100%; height: 100px; font-size: 14px; line-height: 18px; border: 1px solid #dddddd; padding: 10px;"></textarea>
+							</div>
+						</div>
+						<div class="form-group">
+							<label for="firstname" class="col-sm-2 control-label">类型</label>
+							<div class="col-sm-10">
+								<select class="form-control" name="type" >
+									<option value="0" >无效</option>
+									<option value="1" >全量生效</option>
+									<option value="2" >指定ip</option>
+									<option value="3" >指定集群</option>
+								</select>
+							</div>
+						</div>
+						<div class="form-group">
+							<label for="lastname" class="col-sm-2 control-label">规则</label>
+							<div class="col-sm-10">
+								<input type="text" class="form-control" name="serverInfos" placeholder="请配置规则：ip或集群key，逗号分割" maxlength="512" >
 							</div>
 						</div>
 						<div class="form-group">
@@ -148,6 +172,16 @@
                                 <input type="text" class="form-control" name="env" value="${LY_CLOUD_CURRENT_ENV}" readonly >
                             </div>
                         </div>
+						<div class="form-group">
+							<label for="lastname" class="col-sm-2 control-label">项目</label>
+							<div class="col-sm-10">
+								<select class="form-control" name="app" >
+									<#list ProjectList as item>
+										<option value="${item.app}">${item.title}</option>
+									</#list>
+								</select>
+							</div>
+						</div>
                         <div class="form-group">
                             <label for="firstname" class="col-sm-2 control-label">KEY</label>
                             <div class="col-sm-10"><input type="text" class="form-control" name="key" placeholder="请输入配置Key" maxlength="100" readonly ></div>
@@ -162,6 +196,23 @@
                                 <textarea class="textarea" name="value" maxlength="2000" placeholder="请输入配置Value" style="width: 100%; height: 100px; font-size: 14px; line-height: 18px; border: 1px solid #dddddd; padding: 10px;"></textarea>
                             </div>
                         </div>
+						<div class="form-group">
+							<label for="firstname" class="col-sm-2 control-label">类型</label>
+							<div class="col-sm-10">
+								<select class="form-control" name="type" >
+									<option value="0" >无效</option>
+									<option value="1" >全量生效</option>
+									<option value="2" >指定ip</option>
+									<option value="3" >指定集群</option>
+								</select>
+							</div>
+						</div>
+						<div class="form-group">
+							<label for="lastname" class="col-sm-2 control-label">规则</label>
+							<div class="col-sm-10">
+								<input type="text" class="form-control" name="serverInfos" placeholder="请配置规则：ip或集群key，逗号分割" maxlength="512" >
+							</div>
+						</div>
 						<div class="form-group">
 							<div class="col-sm-offset-2 col-sm-10">
 								<button type="submit" class="btn btn-primary"  >更新</button>

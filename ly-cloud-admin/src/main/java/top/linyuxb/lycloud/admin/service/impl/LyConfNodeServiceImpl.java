@@ -92,7 +92,7 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
         int list_count = (int) all.getTotalElements();
 
         // package result
-        Map<String, Object> maps = new HashMap<String, Object>();
+        Map<String, Object> maps = new HashMap<>();
         maps.put("data", data);
         maps.put("recordsTotal", list_count);        // 总记录数
         maps.put("recordsFiltered", list_count);    // 过滤后的总记录数

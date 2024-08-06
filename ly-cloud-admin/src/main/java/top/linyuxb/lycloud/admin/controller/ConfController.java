@@ -1,8 +1,11 @@
 package top.linyuxb.lycloud.admin.controller;
 
+import cn.hutool.core.collection.ListUtil;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.collections4.SetUtils;
+import org.apache.commons.lang3.StringUtils;
 import top.linyuxb.lycloud.admin.entity.*;
 import top.linyuxb.lycloud.admin.repository.LyConfProjectRepository;
 import top.linyuxb.lycloud.admin.service.impl.LyConfNodeServiceImpl;
@@ -14,8 +17,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static top.linyuxb.lycloud.admin.web.interceptor.EnvInterceptor.CURRENT_ENV;
 
@@ -41,21 +46,36 @@ public class ConfController {
         if (CollectionUtils.isEmpty(list)) {
             throw new RuntimeException("系统异常，无可用项目");
         }
-
-        LyConfProjectEntity project = list.get(0);
-        for (LyConfProjectEntity item : list) {
-            if (item.getApp().equals(app)) {
-                project = item;
+        LyCloudUserEntity loginUser = (LyCloudUserEntity) request.getAttribute(LoginService.LOGIN_IDENTITY);
+        Set<String> thisApps = new HashSet<>();
+        if (loginUser.getPermission() == 0) {
+            if(StringUtils.isBlank(loginUser.getPermissionData())){
+                list = ListUtil.empty();
+             } else {
+                String[] split = loginUser.getPermissionData().split(",");
+                for (String data : split) {
+                    String[] split1 = data.split("#");
+                    thisApps.add(split1[0]);
+                }
             }
         }
 
+        list.removeIf(project ->!thisApps.contains(project.getApp()));
+        LyConfProjectEntity project = null;
+        if(CollectionUtils.isNotEmpty(list)){
+            project = list.get(0);
+            for (LyConfProjectEntity item : list) {
+                if (item.getApp().equals(app)) {
+                    project = item;
+                }
+            }
+        }
         boolean ifHasProjectPermission =
                 lyConfNodeService.ifHasProjectPermission(
-                        (LyCloudUserEntity) request.getAttribute(LoginService.LOGIN_IDENTITY),
+                        loginUser,
                         (String) request.getAttribute(CURRENT_ENV),
                         project.getApp()
                 );
-
         model.addAttribute("ProjectList", list);
         model.addAttribute("project", project);
         model.addAttribute("ifHasProjectPermission", ifHasProjectPermission);

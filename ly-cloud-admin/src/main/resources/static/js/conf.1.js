@@ -38,63 +38,70 @@ $(function () {
         "columns": [
             {"data": 'id', 'width': '5%', "visible": true},
             {"data": 'env', 'width': '5%', "visible": true},
+            {"data": 'app', 'width': '10%', "visible": true},
             {"data": 'key', 'width': '20%', "visible": true},
             {
                 "data": 'value',
-                'width': '25%',
+                'width': '15%',
                 "visible": true,
                 "render": function (data, type, row) {
-
                     var temp = (row.value.length > 20) ? row.value.substring(0, 20) + '...' : row.value;
                     return "<span title='" + row.value + "'>" + temp + "</span>";
-                    ;
                 }
             },
-            {"data": 'title', 'width': '25%', "visible": true},
+            {
+                "data": 'title',
+                'width': '15%',
+                "visible": true,
+                "render": function (data, type, row) {
+                    var temp = (row.title.length > 20) ? row.title.substring(0, 20) + '...' : row.title;
+                    return "<span title='" + row.title + "'>" + temp + "</span>";
+                }
+            },
+            {
+                "data": 'type',
+                'width': '5%',
+                "visible": true,
+                "render": function (data, type, row) {
+                    var temp = "";
+                    switch (row.type){
+                        case 0: {
+                            temp = "无效";
+                            break;
+                        }
+                        case 1: {
+                            temp = "全量生效";
+                            break;
+                        }
+                        case 2: {
+                            temp = "指定ip";
+                            break;
+                        }
+                        case 3: {
+                            temp = "指定集群";
+                            break;
+                        }
+                    }
+                    return "<span title='" + row.type + "'>" + temp + "</span>";
+                }
+            },
+            {
+                "data": 'serverInfos',
+                'width': '15%',
+                "visible": true,
+                "render": function (data, type, row) {
+                    var temp = (row.serverInfos.length > 20) ? row.serverInfos.substring(0, 20) + '...' : row.serverInfos;
+                    return "<span title='" + row.serverInfos + "'>" + temp + "</span>";
+                }
+            },
             {
                 "data": '操作',
-                'width': '20%',
+                'width': '10%',
                 "render": function (data, type, row) {
                     return function () {
-
-                        confData[row.key] = row;
-
-                        // log list
-                        var logListBtn = '';
-                        if (row.logList && row.logList.length > 0) {
-                            logListBtn = '<button class="btn btn-warning btn-xs tecTips" cacheKey="log_' + row.key + '" type="button">变更历史</button>  ';
-
-                            var cacheValue = '' +
-                                '   <table border=1 bordercolor="white" ' +
-                                '       style="border-collapse:collapse;width: 100%;table-layout:fixed;word-wrap:break-word;" >\n' +
-                                '        <tbody>\n';
-
-                            cacheValue +=
-                                '            <tr>\n' +
-                                '                <td style="width:27%;padding: 10px;" >操作时间</td>\n' +
-                                '                <td style="width:23%;padding: 10px;" >操作人</td>\n' +
-                                '                <td style="width:50%;padding: 10px;" >配置Value</td>\n' +
-                                '            </tr>\n';
-                            for (var i in row.logList) {
-                                cacheValue +=
-                                    '            <tr>\n' +
-                                    '                <td style="width:27%;padding: 10px;" >' + moment(new Date(row.logList[i].addtime)).format("YYYY-MM-DD HH:mm:ss") + '</td>\n' +
-                                    '                <td style="width:23%;padding: 10px;" >' + row.logList[i].optuser + '</td>\n' +
-                                    '                <td style="width:50%;padding: 10px;" >' + row.logList[i].value + '</td>\n' +
-                                    '            </tr>\n';
-                            }
-
-                            cacheValue += '' +
-                                '   </tbody>\n' +
-                                '</table>';
-
-                            tecCache['log_' + row.key] = cacheValue;
-                        }
-
-                        // html
-                        var html = '<p key="' + row.key + '" >' +
+                        confData[row.id] = row;
+                        var html = '<p key="' + row.id + '" >' +
                             '<button class="btn btn-warning btn-xs update" type="button">编辑</button>  ' +
-                            logListBtn +
                             '<button class="btn btn-danger btn-xs delete" type="button">删除</button>  ' +
                             '</p>';
 
@@ -143,12 +150,9 @@ $(function () {
 
 
     var confData = {};
-
     // 删除
     $("#conf_list").on('click', '.delete', function () {
-
         var key = $(this).parent('p').attr("key");
-
         layer.confirm("确定要删除配置：" + key, {
             icon: 3,
             title: '系统提示',
@@ -201,20 +205,20 @@ $(function () {
         rules: {
             key: {
                 required: true,
-                rangelength: [4, 100],
+                rangelength: [0, 200],
                 myValid01: true
             },
-            title: {
+            value: {
                 required: true
             }
         },
         messages: {
             key: {
                 required: '请输入配置Key',
-                rangelength: "配置Key长度限制为4~100"
+                rangelength: "配置Key长度限制为0~200"
             },
-            title: {
-                required: '请输入配置描述'
+            value: {
+                required: '请输入配置'
             }
         },
         highlight: function (element) {
@@ -228,13 +232,8 @@ $(function () {
             element.parent('div').append(error);
         },
         submitHandler: function (form) {
-            $.post(base_url + "/conf/add", {
-                'app': $("#addModal .form input[name='app']").val(),
-                'key': ($("#addModal .form input[name='app']").val() + '.' + $("#addModal .form input[name='key']").val()),
-                'title': $("#addModal .form input[name='title']").val(),
-                'value': $("#addModal .form textarea[name='value']").val(),
-            }, function (data, status) {
-                if (data.code == 200) {
+            $.post(base_url + "/conf/add",$("#addModal .form").serialize(), function (data, status) {
+                if (data.code === 200) {
                     layer.open({
                         icon: '1',
                         content: '新增成功',
@@ -254,6 +253,8 @@ $(function () {
     });
     $("#addModal").on('hide.bs.modal', function () {
         $("#addModal .form")[0].reset()
+        addModalValidate.resetForm();
+        $("#addModal .form .form-group").removeClass("has-error");
     });
 
     // 更新
@@ -264,10 +265,13 @@ $(function () {
 
         $("#updateModal .form input[name='id']").val(row.id);
         $("#updateModal .form input[name='env']").val(row.env);
+        $("#updateModal .form select[name='app']").find("option[value='"+ row.app +"']").prop("selected", 'selected');
         $("#updateModal .form input[name='key']").val(row.key);
         $("#updateModal .form input[name='app']").val(row.app);
         $("#updateModal .form input[name='title']").val(row.title);
         $("#updateModal .form textarea[name='value']").val(row.value);
+        $("#updateModal .form select[name='type']").find("option[value='"+ row.type +"']").prop("selected", 'selected');
+        $("#updateModal .form input[name='serverInfos']").val(row.serverInfos);
 
         $('#updateModal').modal('show');
     });
@@ -278,20 +282,20 @@ $(function () {
         rules: {
             key: {
                 required: true,
-                rangelength: [4, 100],
+                rangelength: [0, 200],
                 myValid01: true
             },
-            title: {
+            value: {
                 required: true
             }
         },
         messages: {
             key: {
                 required: '请输入配置Key',
-                rangelength: "配置Key长度限制为4~100"
+                rangelength: "配置Key长度限制为0~200"
             },
-            title: {
-                required: '请输入配置描述'
+            value: {
+                required: '请输入配置'
             }
         },
         highlight: function (element) {
@@ -326,6 +330,8 @@ $(function () {
     });
     $("#updateModal").on('hide.bs.modal', function () {
         $("#updateModal .form")[0].reset()
+        updateModalValidate.resetForm();
+        $("#updateModal .form .form-group").removeClass("has-error");
     });
 
 });
