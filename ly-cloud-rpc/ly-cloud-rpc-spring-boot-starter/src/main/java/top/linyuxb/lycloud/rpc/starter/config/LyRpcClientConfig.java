@@ -1,5 +1,6 @@
 package top.linyuxb.lycloud.rpc.starter.config;
 
+import cn.hutool.extra.spring.EnableSpringUtil;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.config.BeanPostProcessor;
@@ -22,6 +23,7 @@ import java.util.Map;
  */
 @Slf4j
 @Configuration
+@EnableSpringUtil
 @EnableConfigurationProperties(LyRpcClientProperties.class)
 @ConditionalOnProperty(
         prefix = "ly-rpc-client",

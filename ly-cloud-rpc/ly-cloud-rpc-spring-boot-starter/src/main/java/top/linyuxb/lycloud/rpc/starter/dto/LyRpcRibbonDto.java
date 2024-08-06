@@ -29,4 +29,9 @@ public class LyRpcRibbonDto {
      * 重试次数
      */
     private Integer retry;
+    /**
+     * 回调方法：配置在当前调用类下方法名称，方法参数与标记方法相同
+     * 配置后，当超时、异常后，达到重试次数做为兜底响应结果
+     */
+    private String fallbackMethod;
 }

@@ -32,8 +32,10 @@ public class LyRpcBeanUtil {
         Set<Class<?>> classes = getLyRpcClasses(lyRpcClientProperties.getClasses());
         for (Class<?> aClass : classes) {
             LyRpcServer lyRpcServer = aClass.getAnnotation(LyRpcServer.class);
-            Object server = RpcSession.getServer(aClass, lyRpcServer, lyRpcClientProperties);
-            servers.put(getClassName(lyRpcServer.name(), aClass), server);
+            if (Objects.nonNull(lyRpcServer)) {
+                Object server = RpcSession.getServer(aClass, lyRpcServer, lyRpcClientProperties);
+                servers.put(getClassName(lyRpcServer.name(), aClass), server);
+            }
         }
         return servers;
     }

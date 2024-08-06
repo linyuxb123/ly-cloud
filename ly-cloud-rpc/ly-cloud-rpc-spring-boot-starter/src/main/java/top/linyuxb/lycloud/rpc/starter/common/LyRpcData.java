@@ -51,7 +51,7 @@ public class LyRpcData {
     /**
      * 放入负载均衡器
      *
-     * @param key
+     * @param key 类名称_方法名称
      * @param rpcRibbonDto
      */
     public static void putRibbon(String key, LyRpcRibbonDto rpcRibbonDto) {

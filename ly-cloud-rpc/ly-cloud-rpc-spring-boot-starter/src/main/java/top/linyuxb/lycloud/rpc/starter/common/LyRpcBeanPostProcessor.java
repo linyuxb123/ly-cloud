@@ -79,11 +79,13 @@ public class LyRpcBeanPostProcessor implements BeanPostProcessor {
                     LyRpcRibbonType ribbonType = lyRpcRibbon.ribbonType();
                     int timeOut = lyRpcRibbon.timeOut();
                     int retry = lyRpcRibbon.retry();
+                    String fallbackMethod = lyRpcRibbon.fallbackMethod();
                     String key = objClz.getSimpleName() + "_" + method.getName();
                     LyRpcData.putRibbon(key, LyRpcRibbonDto.builder()
                             .ribbonType(ribbonType)
                             .timeOut(timeOut)
                             .retry(retry)
+                            .fallbackMethod(fallbackMethod)
                             .build());
                 }
             }
