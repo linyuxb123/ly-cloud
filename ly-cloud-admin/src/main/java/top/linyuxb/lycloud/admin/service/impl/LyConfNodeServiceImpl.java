@@ -23,6 +23,7 @@ import top.linyuxb.lycloud.admin.repository.LyConfEnvRepository;
 import top.linyuxb.lycloud.admin.repository.LyConfNodeRepository;
 import top.linyuxb.lycloud.admin.repository.LyConfProjectRepository;
 import top.linyuxb.lycloud.admin.service.ILyConfNodeService;
+import top.linyuxb.lycloud.admin.service.ILyConfPermissionService;
 import top.linyuxb.lycloud.admin.utils.EntityUtil;
 import top.linyuxb.lycloud.admin.utils.ReturnT;
 
@@ -35,8 +36,8 @@ import java.util.*;
  * @Date: 2024/7/29 14:43
  * @Desc: 配置服务
  */
-@Service(value = "lyConfNodeService")
 @Slf4j
+@Service(value = "lyConfNodeService")
 public class LyConfNodeServiceImpl implements ILyConfNodeService {
     @Resource
     private LyConfNodeRepository lyConfNodeRepository;
@@ -44,25 +45,15 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
     private LyConfProjectRepository lyConfProjectRepository;
     @Resource
     private LyConfEnvRepository lyConfEnvRepository;
-
-    @Override
-    public boolean ifHasProjectPermission(LyCloudUserEntity loginUser, String loginEnv, String appname) {
-        if (loginUser.getPermission() == 1) {
-            return true;
-        }
-        if (ArrayUtils.contains(StringUtils.split(loginUser.getPermissionData(), ","),
-                (appname.concat("#").concat(loginEnv)))) {
-            return true;
-        }
-        return false;
-    }
+    @Resource
+    private ILyConfPermissionService lyConfPermissionService;
 
     @Override
     public Map<String, Object> pageList(int offset, int pagesize, String app, String key,
                                         LyCloudUserEntity loginUser, String loginEnv) {
         // project permission
         if (StringUtils.isBlank(loginEnv) || StringUtils.isBlank(app) ||
-                !ifHasProjectPermission(loginUser, loginEnv, app)) {
+                !lyConfPermissionService.ifHasProjectPermission(loginUser, loginEnv, app)) {
             Map<String, Object> emptyMap = new HashMap<>();
             emptyMap.put("data", new ArrayList<>());
             emptyMap.put("recordsTotal", 0);
@@ -101,17 +92,17 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
     }
 
     @Override
-    public ReturnT<String> delete(String key, LyCloudUserEntity loginUser, String loginEnv) {
-        if (StringUtils.isBlank(key)) {
+    public ReturnT<String> delete(Long id, LyCloudUserEntity loginUser, String loginEnv) {
+        if (Objects.isNull(id)) {
             return new ReturnT<>(500, "参数缺失");
         }
-        LyConfNodeEntity existNode = lyConfNodeRepository.findByEnvAndKey(loginEnv, key);
-        if (existNode == null) {
+        LyConfNodeEntity existNode = lyConfNodeRepository.findByIdAndStatus(id, StatusEnum.VALID.getType());
+        if (Objects.isNull(existNode)) {
             return new ReturnT<>(500, "参数非法");
         }
 
         // project permission
-        if (!ifHasProjectPermission(loginUser, loginEnv, existNode.getApp())) {
+        if (!lyConfPermissionService.ifHasProjectPermission(loginUser, loginEnv, existNode.getApp())) {
             return new ReturnT<>(500, "您没有该项目的配置权限,请联系管理员开通");
         }
         lyConfNodeRepository.removeById(existNode.getId());
@@ -126,7 +117,7 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
             return new ReturnT<>(500, "AppName不可为空");
         }
         // project permission
-        if (!ifHasProjectPermission(loginUser, loginEnv, lyConfNode.getApp())) {
+        if (!lyConfPermissionService.ifHasProjectPermission(loginUser, loginEnv, lyConfNode.getApp())) {
             return new ReturnT<>(500, "您没有该项目的配置权限,请联系管理员开通");
         }
         // valid group
@@ -147,19 +138,12 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
             return new ReturnT<>(500, "配置Key不可为空");
         }
         lyConfNode.setKey(lyConfNode.getKey().trim());
-        LyConfNodeEntity existNode = lyConfNodeRepository.findByEnvAndKey(lyConfNode.getEnv(), lyConfNode.getKey());
-        if (existNode != null) {
-            return new ReturnT<>(500, "配置Key已存在，不可重复添加");
-        }
-        if (!lyConfNode.getKey().startsWith(lyConfNode.getApp())) {
-            return new ReturnT<>(500, "配置Key格式非法");
-        }
         // valid title
         if (StringUtils.isBlank(lyConfNode.getTitle())) {
             return new ReturnT<>(500, "配置描述不可为空");
         }
         // value force null to ""
-        if (lyConfNode.getValue() == null) {
+        if (Objects.isNull(lyConfNode.getValue())) {
             lyConfNode.setValue("");
         }
         // add node
@@ -174,18 +158,18 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
             return new ReturnT<>(500, "配置Key不可为空");
         }
         LyConfNodeEntity existNode = lyConfNodeRepository.findByIdAndStatus(lyConfNode.getId(), StatusEnum.VALID.getType());
-        if (existNode == null) {
-            return new ReturnT<>(500, "配置Key非法");
+        if (Objects.isNull(existNode)) {
+            return new ReturnT<>(500, "配置主键非法");
         }
         // project permission
-        if (!ifHasProjectPermission(loginUser, loginEnv, existNode.getApp())) {
+        if (!lyConfPermissionService.ifHasProjectPermission(loginUser, loginEnv, existNode.getApp())) {
             return new ReturnT<>(500, "您没有该项目的配置权限,请联系管理员开通");
         }
         if (StringUtils.isBlank(lyConfNode.getTitle())) {
             return new ReturnT<>(500, "配置描述不可为空");
         }
         // value force null to ""
-        if (lyConfNode.getValue() == null) {
+        if (Objects.isNull(lyConfNode.getValue())) {
             lyConfNode.setValue("");
         }
         BeanUtils.copyProperties(lyConfNode, existNode, EntityUtil.getNullPropertyNames(lyConfNode));

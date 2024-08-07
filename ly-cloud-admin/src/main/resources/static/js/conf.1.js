@@ -153,20 +153,19 @@ $(function () {
     // 删除
     $("#conf_list").on('click', '.delete', function () {
         var key = $(this).parent('p').attr("key");
-        layer.confirm("确定要删除配置：" + key, {
+        layer.confirm("确定要删除id为：" + key + "的配置吗", {
             icon: 3,
             title: '系统提示',
             btn: ['确定', '取消']
         }, function (index) {
             layer.close(index);
-
             $.post(
                 base_url + "/conf/delete",
                 {
-                    "key": key
+                    "id": key
                 },
                 function (data, status) {
-                    if (data.code == 200) {
+                    if (data.code === 200) {
                         layer.open({
                             icon: '1',
                             content: '删除成功',

@@ -7,13 +7,18 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
+import top.linyuxb.lycloud.admin.entity.LyCloudUserEntity;
 import top.linyuxb.lycloud.admin.entity.LyConfServerEntity;
 import top.linyuxb.lycloud.admin.repository.LyConfServerRepository;
+import top.linyuxb.lycloud.admin.service.ILyConfPermissionService;
+import top.linyuxb.lycloud.admin.service.impl.LoginService;
 import top.linyuxb.lycloud.admin.utils.ReturnT;
 import top.linyuxb.lycloud.admin.web.annotation.PermissionLimit;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 import static top.linyuxb.lycloud.admin.web.interceptor.EnvInterceptor.CURRENT_ENV;
 
@@ -29,19 +34,24 @@ import static top.linyuxb.lycloud.admin.web.interceptor.EnvInterceptor.CURRENT_E
 public class ServerController {
     @Resource
     private LyConfServerRepository lyConfServerRepository;
+    @Resource
+    private ILyConfPermissionService lyConfPermissionService;
 
     @RequestMapping
-    @PermissionLimit(adminuser = true)
     public String index(HttpServletRequest request, Model model) {
         String env = (String) request.getAttribute(CURRENT_ENV);
+        LyCloudUserEntity lyCloudUser = (LyCloudUserEntity) request.getAttribute(LoginService.LOGIN_IDENTITY);
         List<LyConfServerEntity> list = lyConfServerRepository.findByEnvOrderByIdDesc(env);
+        Set<String> servers = new HashSet<>();
+        Boolean status = lyConfPermissionService.getPermissionServers(lyCloudUser, servers);
+        list.removeIf(server -> !status && !servers.contains(server.getApp() + "#" + server.getEnv()));
         model.addAttribute("list", list);
         return "server/server.index";
     }
 
+    @ResponseBody
     @RequestMapping("/update")
     @PermissionLimit(adminuser = true)
-    @ResponseBody
     public ReturnT<String> update(LyConfServerEntity lyConfServer) {
         if (Objects.isNull(lyConfServer.getId())) {
             return new ReturnT<>(500, "服务id不可为空");

@@ -8,6 +8,7 @@ import org.apache.commons.collections4.SetUtils;
 import org.apache.commons.lang3.StringUtils;
 import top.linyuxb.lycloud.admin.entity.*;
 import top.linyuxb.lycloud.admin.repository.LyConfProjectRepository;
+import top.linyuxb.lycloud.admin.service.ILyConfPermissionService;
 import top.linyuxb.lycloud.admin.service.impl.LyConfNodeServiceImpl;
 import top.linyuxb.lycloud.admin.utils.ReturnT;
 import top.linyuxb.lycloud.admin.service.impl.LoginService;
@@ -17,10 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 import static top.linyuxb.lycloud.admin.web.interceptor.EnvInterceptor.CURRENT_ENV;
 
@@ -39,6 +37,8 @@ public class ConfController {
     private LyConfProjectRepository lyConfProjectRepository;
     @Resource
     private LyConfNodeServiceImpl lyConfNodeService;
+    @Resource
+    private ILyConfPermissionService lyConfPermissionService;
 
     @RequestMapping("")
     public String index(HttpServletRequest request, Model model, String app) {
@@ -48,21 +48,10 @@ public class ConfController {
         }
         LyCloudUserEntity loginUser = (LyCloudUserEntity) request.getAttribute(LoginService.LOGIN_IDENTITY);
         Set<String> thisApps = new HashSet<>();
-        if (loginUser.getPermission() == 0) {
-            if(StringUtils.isBlank(loginUser.getPermissionData())){
-                list = ListUtil.empty();
-             } else {
-                String[] split = loginUser.getPermissionData().split(",");
-                for (String data : split) {
-                    String[] split1 = data.split("#");
-                    thisApps.add(split1[0]);
-                }
-            }
-        }
-
-        list.removeIf(project ->!thisApps.contains(project.getApp()));
+        Boolean permissionApps = lyConfPermissionService.getPermissionApps(loginUser, thisApps);
+        list.removeIf(project -> !permissionApps && !thisApps.contains(project.getApp()));
         LyConfProjectEntity project = null;
-        if(CollectionUtils.isNotEmpty(list)){
+        if (CollectionUtils.isNotEmpty(list)) {
             project = list.get(0);
             for (LyConfProjectEntity item : list) {
                 if (item.getApp().equals(app)) {
@@ -70,13 +59,13 @@ public class ConfController {
                 }
             }
         }
-        boolean ifHasProjectPermission =
-                lyConfNodeService.ifHasProjectPermission(
-                        loginUser,
-                        (String) request.getAttribute(CURRENT_ENV),
-                        project.getApp()
-                );
-        model.addAttribute("ProjectList", list);
+        boolean ifHasProjectPermission = false;
+        if (Objects.nonNull(project)) {
+            ifHasProjectPermission = lyConfPermissionService.ifHasProjectPermission(
+                    loginUser, (String) request.getAttribute(CURRENT_ENV), project.getApp()
+            );
+        }
+        model.addAttribute("projectList", list);
         model.addAttribute("project", project);
         model.addAttribute("ifHasProjectPermission", ifHasProjectPermission);
 
@@ -92,7 +81,6 @@ public class ConfController {
                                         String key) {
         LyCloudUserEntity lyCloudUser = (LyCloudUserEntity) request.getAttribute(LoginService.LOGIN_IDENTITY);
         String loginEnv = (String) request.getAttribute(CURRENT_ENV);
-
         return lyConfNodeService.pageList(start, length, app, key, lyCloudUser, loginEnv);
     }
 
@@ -103,11 +91,11 @@ public class ConfController {
      */
     @RequestMapping("/delete")
     @ResponseBody
-    public ReturnT<String> delete(HttpServletRequest request, String key) {
+    public ReturnT<String> delete(HttpServletRequest request, Long id) {
         LyCloudUserEntity lyCloudUser = (LyCloudUserEntity) request.getAttribute(LoginService.LOGIN_IDENTITY);
         String loginEnv = (String) request.getAttribute(CURRENT_ENV);
 
-        return lyConfNodeService.delete(key, lyCloudUser, loginEnv);
+        return lyConfNodeService.delete(id, lyCloudUser, loginEnv);
     }
 
     /**

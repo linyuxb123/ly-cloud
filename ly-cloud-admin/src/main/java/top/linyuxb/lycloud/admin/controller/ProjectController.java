@@ -2,20 +2,25 @@ package top.linyuxb.lycloud.admin.controller;
 
 import jakarta.annotation.Resource;
 import jakarta.persistence.criteria.Predicate;
+import jakarta.servlet.http.HttpServletRequest;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import top.linyuxb.lycloud.admin.constant.StatusEnum;
+import top.linyuxb.lycloud.admin.entity.LyCloudUserEntity;
 import top.linyuxb.lycloud.admin.entity.LyConfProjectEntity;
 import top.linyuxb.lycloud.admin.repository.LyConfNodeRepository;
 import top.linyuxb.lycloud.admin.repository.LyConfProjectRepository;
+import top.linyuxb.lycloud.admin.service.ILyConfPermissionService;
+import top.linyuxb.lycloud.admin.service.impl.LoginService;
 import top.linyuxb.lycloud.admin.utils.ReturnT;
 import top.linyuxb.lycloud.admin.web.annotation.PermissionLimit;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
+
+import static top.linyuxb.lycloud.admin.web.interceptor.EnvInterceptor.CURRENT_ENV;
 
 /**
  * Created by Intellij IDEA.
@@ -32,19 +37,23 @@ public class ProjectController {
     private LyConfProjectRepository lyConfProjectRepository;
     @Resource
     private LyConfNodeRepository lyConfNodeRepository;
+    @Resource
+    private ILyConfPermissionService lyConfPermissionService;
 
     @RequestMapping
-    @PermissionLimit(adminuser = true)
-    public String index(Model model) {
+    public String index(HttpServletRequest request, Model model) {
+        LyCloudUserEntity lyCloudUser = (LyCloudUserEntity) request.getAttribute(LoginService.LOGIN_IDENTITY);
         List<LyConfProjectEntity> list = lyConfProjectRepository.findByStatusOrderByIdDesc(StatusEnum.VALID.getType());
+        Set<String> apps = new HashSet<>();
+        Boolean status = lyConfPermissionService.getPermissionApps(lyCloudUser, apps);
+        list.removeIf(server -> !status && !apps.contains(server.getApp()));
         model.addAttribute("list", list);
-
         return "project/project.index";
     }
 
+    @ResponseBody
     @RequestMapping("/save")
     @PermissionLimit(adminuser = true)
-    @ResponseBody
     public ReturnT<String> save(LyConfProjectEntity lyConfProject) {
         // valid
         if (StringUtils.isBlank(lyConfProject.getApp())) {
@@ -67,9 +76,9 @@ public class ProjectController {
         return ReturnT.SUCCESS;
     }
 
+    @ResponseBody
     @RequestMapping("/update")
     @PermissionLimit(adminuser = true)
-    @ResponseBody
     public ReturnT<String> update(LyConfProjectEntity lyConfProject) {
         // valid
         if (StringUtils.isBlank(lyConfProject.getApp())) {
@@ -83,9 +92,9 @@ public class ProjectController {
         return ReturnT.SUCCESS;
     }
 
+    @ResponseBody
     @RequestMapping("/remove")
     @PermissionLimit(adminuser = true)
-    @ResponseBody
     public ReturnT<String> remove(String app) {
         if (StringUtils.isBlank(app)) {
             return new ReturnT<>(500, "参数AppName非法");

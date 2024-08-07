@@ -29,10 +29,12 @@
 			<div class="row">
 				<div class="col-xs-12">
 					<div class="box">
-                        <div class="box-header">
-                            <h3 class="box-title">列表列表</h3>&nbsp;&nbsp;
-                            <button class="btn btn-info btn-xs pull-left2 add" >+新增集群</button>
-                        </div>
+                        <#if LY_CLOUD_LOGIN_IDENTITY.permission == 1>
+                            <div class="box-header">
+                                <h3 class="box-title">列表列表</h3>&nbsp;&nbsp;
+                                <button class="btn btn-info btn-xs pull-left2 add" >+新增集群</button>
+                            </div>
+                        </#if>
 			            <div class="box-body">
 			              	<table id="joblog_list" class="table table-bordered table-striped display" width="100%" >
 				                <thead>
@@ -42,7 +44,9 @@
                                         <th>名称</th>
                                         <th>key</th>
                                         <th>集群ip</th>
-                                        <th>操作</th>
+                                        <#if LY_CLOUD_LOGIN_IDENTITY.permission == 1>
+                                            <th>操作</th>
+                                        </#if>
                                     </tr>
 				                </thead>
                                 <tbody>
@@ -54,10 +58,12 @@
                                         <td width="15%" >${item.title}</td>
                                         <td width="20%" >${item.clusterKey}</td>
                                         <td width="30%" >${item.clusterIps}</td>
-										<td width="20%" >
-                                            <button class="btn btn-warning btn-xs update" thisId="${item.id}" thisTitle="${item.title}" clusterKey="${item.clusterKey}" clusterIps="${item.clusterIps}" >编辑</button>
-                                            <button class="btn btn-danger btn-xs remove" thisId="${item.id}" >删除</button>
-										</td>
+                                        <#if LY_CLOUD_LOGIN_IDENTITY.permission == 1>
+                                            <td width="20%" >
+                                                <button class="btn btn-warning btn-xs update" thisId="${item.id}" thisTitle="${item.title}" clusterKey="${item.clusterKey}" clusterIps="${item.clusterIps}" >编辑</button>
+                                                <button class="btn btn-danger btn-xs remove" thisId="${item.id}" >删除</button>
+                                            </td>
+										</#if>
 									</tr>
 								</#list>
 								</#if>

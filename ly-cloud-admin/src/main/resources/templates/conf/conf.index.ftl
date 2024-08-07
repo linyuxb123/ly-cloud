@@ -31,7 +31,7 @@
                             <span class="input-group-addon">项目</span>
                             <select class="form-control" id="app" >
                                 <#--<option value="" >全部</option>-->
-								<#list ProjectList as item>
+								<#list projectList as item>
 									<option value="${item.app}" <#if item.app = project.app>selected</#if> >${item.title}</option>
 								</#list>
                             </select>
@@ -103,7 +103,7 @@
 							<label for="lastname" class="col-sm-2 control-label">项目</label>
 							<div class="col-sm-10">
 								<select class="form-control" name="app" >
-									<#list ProjectList as item>
+									<#list projectList as item>
 										<option value="${item.app}">${item.title}</option>
 									</#list>
 								</select>
@@ -176,7 +176,7 @@
 							<label for="lastname" class="col-sm-2 control-label">项目</label>
 							<div class="col-sm-10">
 								<select class="form-control" name="app" >
-									<#list ProjectList as item>
+									<#list projectList as item>
 										<option value="${item.app}">${item.title}</option>
 									</#list>
 								</select>

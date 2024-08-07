@@ -16,11 +16,9 @@ import java.util.Map;
  */
 public interface ILyConfNodeService {
 
-    boolean ifHasProjectPermission(LyCloudUserEntity loginUser, String loginEnv, String appname);
-
     Map<String, Object> pageList(int offset, int pagesize, String appname, String key, LyCloudUserEntity loginUser, String loginEnv);
 
-    ReturnT<String> delete(String key, LyCloudUserEntity loginUser, String loginEnv);
+    ReturnT<String> delete(Long id,  LyCloudUserEntity loginUser, String loginEnv);
 
     ReturnT<String> add(LyConfNodeEntity lyConfNode, LyCloudUserEntity loginUser, String loginEnv);
 

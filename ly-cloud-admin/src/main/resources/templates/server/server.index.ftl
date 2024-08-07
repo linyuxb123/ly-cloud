@@ -29,10 +29,9 @@
             <div class="row">
                 <div class="col-xs-12">
                     <div class="box">
-                        <div class="box-header">
-                            <h3 class="box-title">服务列表</h3>&nbsp;&nbsp;
-                            <#--                            <button class="btn btn-info btn-xs pull-left2 add" >+新增环境</button>-->
-                        </div>
+<#--                        <div class="box-header">-->
+<#--                            <h3 class="box-title">服务列表</h3>&nbsp;&nbsp;-->
+<#--                        </div>-->
                         <div class="box-body">
                             <table id="joblog_list" class="table table-bordered table-striped display" width="100%">
                                 <thead>
@@ -47,7 +46,9 @@
                                     <th>活跃时间</th>
                                     <th>权重</th>
                                     <th>状态</th>
-                                    <th>操作</th>
+                                    <#if LY_CLOUD_LOGIN_IDENTITY.permission == 1>
+                                        <th>操作</th>
+                                    </#if>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -72,11 +73,13 @@
                                                 启用
                                                 </#if>
                                             </td>
-                                            <td width="5%">
-                                                <button class="btn btn-warning btn-xs update" thisId="${item.id}"
-                                                        thisApp="${item.app}" thisEnv="${item.weight}" thisStatus="${item.status}">编辑
-                                                </button>
-                                            </td>
+                                            <#if LY_CLOUD_LOGIN_IDENTITY.permission == 1>
+                                                <td width="5%">
+                                                    <button class="btn btn-warning btn-xs update" thisId="${item.id}"
+                                                            thisApp="${item.app}" thisEnv="${item.weight}" thisStatus="${item.status}">编辑
+                                                    </button>
+                                                </td>
+                                            </#if>
                                         </tr>
                                     </#list>
                                 </#if>

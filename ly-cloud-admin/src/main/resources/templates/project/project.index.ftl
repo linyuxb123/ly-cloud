@@ -29,10 +29,12 @@
 			<div class="row">
 				<div class="col-xs-12">
 					<div class="box">
-                        <div class="box-header">
-                            <h3 class="box-title">项目列表</h3>&nbsp;&nbsp;
-                            <button class="btn btn-info btn-xs pull-left2 add" >+新增项目</button>
-                        </div>
+                        <#if LY_CLOUD_LOGIN_IDENTITY.permission == 1>
+                            <div class="box-header">
+                                <h3 class="box-title">项目列表</h3>&nbsp;&nbsp;
+                                <button class="btn btn-info btn-xs pull-left2 add" >+新增项目</button>
+                            </div>
+                        </#if>
 			            <div class="box-body">
 			              	<table id="joblog_list" class="table table-bordered table-striped display" width="100%" >
 				                <thead>
@@ -40,7 +42,9 @@
                                         <th>Id</th>
                                         <th>App</th>
                                         <th>项目名称</th>
-                                        <th>操作</th>
+                                        <#if LY_CLOUD_LOGIN_IDENTITY.permission == 1>
+                                            <th>操作</th>
+                                        </#if>
 					                </tr>
 				                </thead>
                                 <tbody>
@@ -50,10 +54,12 @@
                                         <td width="20%" >${project.id ? int}</td>
                                         <td width="30%" >${project.app}</td>
                                         <td width="30%" >${project.title}</td>
-										<td width="20%" >
-                                            <button class="btn btn-warning btn-xs update" app="${project.app}" title="${project.title}" >编辑</button>
-                                            <button class="btn btn-danger btn-xs remove" app="${project.app}" >删除</button>
-										</td>
+                                        <#if LY_CLOUD_LOGIN_IDENTITY.permission == 1>
+                                            <td width="20%" >
+                                                <button class="btn btn-warning btn-xs update" app="${project.app}" title="${project.title}" >编辑</button>
+                                                <button class="btn btn-danger btn-xs remove" app="${project.app}" >删除</button>
+                                            </td>
+										</#if>
 									</tr>
 								</#list>
 								</#if>
