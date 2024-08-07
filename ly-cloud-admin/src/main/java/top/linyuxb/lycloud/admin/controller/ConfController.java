@@ -72,8 +72,8 @@ public class ConfController {
         return "conf/conf.index";
     }
 
-    @RequestMapping("/pageList")
     @ResponseBody
+    @RequestMapping("/pageList")
     public Map<String, Object> pageList(HttpServletRequest request,
                                         @RequestParam(required = false, defaultValue = "0") int start,
                                         @RequestParam(required = false, defaultValue = "10") int length,
@@ -89,9 +89,10 @@ public class ConfController {
      *
      * @return
      */
-    @RequestMapping("/delete")
     @ResponseBody
-    public ReturnT<String> delete(HttpServletRequest request, Long id) {
+    @RequestMapping("/delete")
+    public ReturnT<String> delete(HttpServletRequest request,
+                                  @RequestParam(value = "id")Long id) {
         LyCloudUserEntity lyCloudUser = (LyCloudUserEntity) request.getAttribute(LoginService.LOGIN_IDENTITY);
         String loginEnv = (String) request.getAttribute(CURRENT_ENV);
 
@@ -103,8 +104,8 @@ public class ConfController {
      *
      * @return
      */
-    @RequestMapping("/add")
     @ResponseBody
+    @RequestMapping("/add")
     public ReturnT<String> add(HttpServletRequest request, LyConfNodeEntity lyConfNode) {
         LyCloudUserEntity lyCloudUser = (LyCloudUserEntity) request.getAttribute(LoginService.LOGIN_IDENTITY);
         String loginEnv = (String) request.getAttribute(CURRENT_ENV);
@@ -119,8 +120,8 @@ public class ConfController {
      *
      * @return
      */
-    @RequestMapping("/update")
     @ResponseBody
+    @RequestMapping("/update")
     public ReturnT<String> update(HttpServletRequest request, LyConfNodeEntity lyConfNode) {
         LyCloudUserEntity lyCloudUser = (LyCloudUserEntity) request.getAttribute(LoginService.LOGIN_IDENTITY);
         String loginEnv = (String) request.getAttribute(CURRENT_ENV);

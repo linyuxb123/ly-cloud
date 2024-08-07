@@ -73,6 +73,7 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
                     if (StringUtils.isNotBlank(key)) {
                         predicates.add(cb.like(root.get("key").as(String.class), "%" + key + "%"));
                     }
+                    predicates.add(cb.equal(root.get("status").as(Integer.class), StatusEnum.VALID.getType()));
                     return cb.and(predicates.toArray(new Predicate[0]));
                 },
                 PageRequest.of(

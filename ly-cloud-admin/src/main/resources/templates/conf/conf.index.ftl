@@ -175,7 +175,7 @@
 						<div class="form-group">
 							<label for="lastname" class="col-sm-2 control-label">项目</label>
 							<div class="col-sm-10">
-								<select class="form-control" name="app" >
+								<select class="form-control" name="app" disabled>
 									<#list projectList as item>
 										<option value="${item.app}">${item.title}</option>
 									</#list>

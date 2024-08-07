@@ -160,10 +160,7 @@ $(function () {
         }, function (index) {
             layer.close(index);
             $.post(
-                base_url + "/conf/delete",
-                {
-                    "id": key
-                },
+                base_url + "/conf/delete?id=" + key,
                 function (data, status) {
                     if (data.code === 200) {
                         layer.open({
@@ -308,7 +305,10 @@ $(function () {
             element.parent('div').append(error);
         },
         submitHandler: function (form) {
-            $.post(base_url + "/conf/update", $("#updateModal .form").serialize(), function (data, status) {
+            $.post(
+                base_url + "/conf/update",
+                $("#updateModal .form").serialize(),
+                function (data, status) {
                 if (data.code === 200) {
                     layer.open({
                         icon: '1',
