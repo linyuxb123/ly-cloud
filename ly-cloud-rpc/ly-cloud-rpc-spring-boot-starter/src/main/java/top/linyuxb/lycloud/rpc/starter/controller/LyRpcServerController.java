@@ -26,8 +26,8 @@ import java.util.Objects;
  */
 @Slf4j
 @RestController
-@RequestMapping(value = "/lyRpc")
-public class LyRpcController {
+@RequestMapping(value = "/lyRpcServer")
+public class LyRpcServerController {
 
     @Value("${ly-config.open:false}")
     private Boolean open = false;
@@ -41,6 +41,14 @@ public class LyRpcController {
     @Resource
     private Map<String, Class<?>> serverClassMap;
 
+    /**
+     * rpc 服务调用
+     * @param req
+     * @param user
+     * @param password
+     * @param version
+     * @return
+     */
     @PostMapping(value = "/getInfo")
     public Object lyRpc(@RequestBody JSONObject req,
                         @RequestHeader(value = "user", defaultValue = "") String user,

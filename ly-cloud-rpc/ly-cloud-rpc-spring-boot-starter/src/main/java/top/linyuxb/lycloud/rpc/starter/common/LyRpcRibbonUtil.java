@@ -157,6 +157,16 @@ public class LyRpcRibbonUtil {
     }
 
     /**
+     * 服务刷新，清空指定注册的服务
+     *
+     * @param app
+     * @param env
+     */
+    public static void cleanRegisterServer(String app, String env) {
+        cache.remove(app + "_" + env);
+    }
+
+    /**
      * 获取配置服务
      *
      * @return

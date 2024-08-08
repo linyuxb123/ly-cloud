@@ -156,7 +156,7 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
             for (int i = 0; i < retry; i++) {
                 // 使用轮训负载均衡器
                 LyRpcServerDto lyRpcServerDto = lyRpcRibbonType.getServer(lyRpcReference.getApp(), lyRpcReference.getEnv(), ipAddress);
-                String url = lyRpcServerDto.getServer() + "/lyRpc/getInfo";
+                String url = lyRpcServerDto.getServer() + "/lyRpcServer/getInfo";
                 // 设置请求参数
                 JSONObject param = new JSONObject();
                 param.put("name", LyRpcBeanUtil.getClassName(lyRpcServer.name(), classz));

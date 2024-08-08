@@ -1,18 +1,9 @@
 package top.linyuxb.lycloud.admin.entity;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.DynamicUpdate;
-import org.springframework.data.annotation.CreatedBy;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedBy;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-import top.linyuxb.lycloud.admin.config.CustomEntityAuditingListener;
-
-import java.sql.Timestamp;
-import java.time.LocalDateTime;
 
 /**
  * Created by Intellij IDEA.

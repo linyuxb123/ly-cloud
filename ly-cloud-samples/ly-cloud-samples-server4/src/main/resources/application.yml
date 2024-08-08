@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: ly-cloud-samples-server3
+    name: ly-cloud-samples-server4
 
 ly-config:
   open: true

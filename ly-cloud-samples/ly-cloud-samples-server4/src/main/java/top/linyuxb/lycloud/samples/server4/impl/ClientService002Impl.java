@@ -21,8 +21,8 @@ public class ClientService002Impl implements IClientService {
     public JSONObject test(String info, JSONObject json) {
         log.info("server4 clientService002 test,info:{},number:{}", info, json);
         JSONObject jsonObject = new JSONObject();
-        jsonObject.put("class", "clientService002");
-        jsonObject.put("method", "test");
+        jsonObject.put("class", "server4 clientService002");
+        jsonObject.put("method", "server4 test");
         jsonObject.put("info", info);
         jsonObject.put("number", json);
         return jsonObject;

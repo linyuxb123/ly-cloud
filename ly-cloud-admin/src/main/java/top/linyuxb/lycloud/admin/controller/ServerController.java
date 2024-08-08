@@ -11,14 +11,12 @@ import top.linyuxb.lycloud.admin.entity.LyCloudUserEntity;
 import top.linyuxb.lycloud.admin.entity.LyConfServerEntity;
 import top.linyuxb.lycloud.admin.repository.LyConfServerRepository;
 import top.linyuxb.lycloud.admin.service.ILyConfPermissionService;
+import top.linyuxb.lycloud.admin.service.ILyConfServerService;
 import top.linyuxb.lycloud.admin.service.impl.LoginService;
 import top.linyuxb.lycloud.admin.utils.ReturnT;
 import top.linyuxb.lycloud.admin.web.annotation.PermissionLimit;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 import static top.linyuxb.lycloud.admin.web.interceptor.EnvInterceptor.CURRENT_ENV;
 
@@ -36,6 +34,8 @@ public class ServerController {
     private LyConfServerRepository lyConfServerRepository;
     @Resource
     private ILyConfPermissionService lyConfPermissionService;
+    @Resource
+    private ILyConfServerService lyConfServerService;
 
     @RequestMapping
     public String index(HttpServletRequest request, Model model) {
@@ -57,6 +57,8 @@ public class ServerController {
             return new ReturnT<>(500, "服务id不可为空");
         }
         lyConfServerRepository.editServer(lyConfServer.getId(), lyConfServer.getStatus(), lyConfServer.getWeight());
+        lyConfServerRepository.findById(lyConfServer.getId())
+                .ifPresent(lyConfServer1 -> lyConfServerService.refreshServer(lyConfServer1));
         return ReturnT.SUCCESS;
     }
 

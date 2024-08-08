@@ -12,6 +12,8 @@ import org.springframework.context.annotation.Import;
 import top.linyuxb.lycloud.common.common.LyConfigJdbcService;
 import top.linyuxb.lycloud.common.properties.LyConfigProperties;
 import top.linyuxb.lycloud.config.starter.common.LyConfigBeanPostProcessor;
+import top.linyuxb.lycloud.config.starter.controller.LyConfController;
+import top.linyuxb.lycloud.config.starter.event.MyStartupListener;
 
 /**
  * Created by Intellij IDEA.
@@ -24,7 +26,7 @@ import top.linyuxb.lycloud.config.starter.common.LyConfigBeanPostProcessor;
 @Configuration
 @EnableConfigurationProperties(LyConfigProperties.class)
 @EnableSpringUtil
-@Import({top.linyuxb.lycloud.config.starter.event.MyStartupListener.class})
+@Import({MyStartupListener.class, LyConfController.class})
 @ConditionalOnProperty(
         prefix = "ly-config",
         name = "open",

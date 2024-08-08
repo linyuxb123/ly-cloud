@@ -1,27 +1,21 @@
 package top.linyuxb.lycloud.admin.service.impl;
 
+import cn.hutool.http.HttpRequest;
 import jakarta.annotation.Resource;
 import jakarta.persistence.criteria.Predicate;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
-import org.springframework.beans.BeanWrapper;
-import org.springframework.beans.BeanWrapperImpl;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import top.linyuxb.lycloud.admin.constant.StatusEnum;
-import top.linyuxb.lycloud.admin.entity.LyCloudUserEntity;
-import top.linyuxb.lycloud.admin.entity.LyConfEnvEntity;
-import top.linyuxb.lycloud.admin.entity.LyConfNodeEntity;
-import top.linyuxb.lycloud.admin.entity.LyConfProjectEntity;
+import top.linyuxb.lycloud.admin.entity.*;
 import top.linyuxb.lycloud.admin.repository.LyConfEnvRepository;
 import top.linyuxb.lycloud.admin.repository.LyConfNodeRepository;
 import top.linyuxb.lycloud.admin.repository.LyConfProjectRepository;
+import top.linyuxb.lycloud.admin.repository.LyConfServerRepository;
 import top.linyuxb.lycloud.admin.service.ILyConfNodeService;
 import top.linyuxb.lycloud.admin.service.ILyConfPermissionService;
 import top.linyuxb.lycloud.admin.utils.EntityUtil;
@@ -45,6 +39,8 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
     private LyConfProjectRepository lyConfProjectRepository;
     @Resource
     private LyConfEnvRepository lyConfEnvRepository;
+    @Resource
+    private LyConfServerRepository lyConfServerRepository;
     @Resource
     private ILyConfPermissionService lyConfPermissionService;
 
@@ -178,4 +174,22 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
         return ReturnT.SUCCESS;
     }
 
+    @Override
+    public void refreshConf(String env, String app) {
+        List<LyConfServerEntity> byStatusOrderByIdDesc = lyConfServerRepository.findByEnvAndAppOrderByIdDesc(env, app);
+        for (LyConfServerEntity lyConfServerEntity : byStatusOrderByIdDesc) {
+            try {
+                String url = "http://" + lyConfServerEntity.getServerIp() + ":" + lyConfServerEntity.getServerPort() + "/lyConf/refreshConf";
+                Map<String, String> headers = new HashMap<>();
+                headers.put("user", lyConfServerEntity.getUser());
+                headers.put("password", lyConfServerEntity.getUserPassword());
+                HttpRequest.post(url)
+                        .addHeaders(headers)
+                        .timeout(1000)
+                        .executeAsync();
+            } catch (Exception e) {
+                log.error("lyConfNodeService refreshConf error", e);
+            }
+        }
+    }
 }

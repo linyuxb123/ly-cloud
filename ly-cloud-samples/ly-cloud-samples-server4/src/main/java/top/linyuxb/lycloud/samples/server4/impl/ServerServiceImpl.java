@@ -21,8 +21,8 @@ public class ServerServiceImpl implements IServerService {
     public JSONObject test(String info, Integer number, Boolean type) {
         log.info("server4 serverService001 test,info:{},number:{},type:{}", info, number, type);
         JSONObject jsonObject = new JSONObject();
-        jsonObject.put("class", "serverService001");
-        jsonObject.put("method", "test");
+        jsonObject.put("class", "server4 serverService001");
+        jsonObject.put("method", "server4 test");
         jsonObject.put("info", info);
         jsonObject.put("number", number);
         jsonObject.put("type", type);

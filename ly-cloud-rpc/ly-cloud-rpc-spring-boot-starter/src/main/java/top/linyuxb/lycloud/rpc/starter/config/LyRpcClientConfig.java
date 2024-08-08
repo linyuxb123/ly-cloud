@@ -8,8 +8,11 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
 import top.linyuxb.lycloud.rpc.starter.common.LyRpcBeanPostProcessor;
 import top.linyuxb.lycloud.rpc.starter.common.LyRpcBeanUtil;
+import top.linyuxb.lycloud.rpc.starter.controller.LyRpcClientController;
+import top.linyuxb.lycloud.rpc.starter.controller.LyRpcServerController;
 import top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties;
 
 import java.util.Map;
@@ -25,6 +28,7 @@ import java.util.Map;
 @Configuration
 @EnableSpringUtil
 @EnableConfigurationProperties(LyRpcClientProperties.class)
+@Import(LyRpcClientController.class)
 @ConditionalOnProperty(
         prefix = "ly-rpc-client",
         name = "open",

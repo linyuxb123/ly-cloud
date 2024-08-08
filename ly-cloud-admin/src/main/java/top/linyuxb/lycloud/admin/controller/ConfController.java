@@ -1,22 +1,23 @@
 package top.linyuxb.lycloud.admin.controller;
 
-import cn.hutool.core.collection.ListUtil;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import org.apache.commons.collections4.CollectionUtils;
-import org.apache.commons.collections4.SetUtils;
-import org.apache.commons.lang3.StringUtils;
-import top.linyuxb.lycloud.admin.entity.*;
-import top.linyuxb.lycloud.admin.repository.LyConfProjectRepository;
-import top.linyuxb.lycloud.admin.service.ILyConfPermissionService;
-import top.linyuxb.lycloud.admin.service.impl.LyConfNodeServiceImpl;
-import top.linyuxb.lycloud.admin.utils.ReturnT;
-import top.linyuxb.lycloud.admin.service.impl.LoginService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import top.linyuxb.lycloud.admin.constant.StatusEnum;
+import top.linyuxb.lycloud.admin.entity.LyCloudUserEntity;
+import top.linyuxb.lycloud.admin.entity.LyConfNodeEntity;
+import top.linyuxb.lycloud.admin.entity.LyConfProjectEntity;
+import top.linyuxb.lycloud.admin.repository.LyConfNodeRepository;
+import top.linyuxb.lycloud.admin.repository.LyConfProjectRepository;
+import top.linyuxb.lycloud.admin.service.ILyConfPermissionService;
+import top.linyuxb.lycloud.admin.service.impl.LoginService;
+import top.linyuxb.lycloud.admin.service.impl.LyConfNodeServiceImpl;
+import top.linyuxb.lycloud.admin.utils.ReturnT;
 
 import java.util.*;
 
@@ -32,7 +33,8 @@ import static top.linyuxb.lycloud.admin.web.interceptor.EnvInterceptor.CURRENT_E
 @Controller
 @RequestMapping("/conf")
 public class ConfController {
-
+    @Resource
+    private LyConfNodeRepository lyConfNodeRepository;
     @Resource
     private LyConfProjectRepository lyConfProjectRepository;
     @Resource
@@ -92,11 +94,14 @@ public class ConfController {
     @ResponseBody
     @RequestMapping("/delete")
     public ReturnT<String> delete(HttpServletRequest request,
-                                  @RequestParam(value = "id")Long id) {
+                                  @RequestParam(value = "id") Long id) {
         LyCloudUserEntity lyCloudUser = (LyCloudUserEntity) request.getAttribute(LoginService.LOGIN_IDENTITY);
         String loginEnv = (String) request.getAttribute(CURRENT_ENV);
-
-        return lyConfNodeService.delete(id, lyCloudUser, loginEnv);
+        ReturnT<String> delete = lyConfNodeService.delete(id, lyCloudUser, loginEnv);
+        lyConfNodeRepository.findById(id).ifPresent(
+                lyConfNode -> lyConfNodeService.refreshConf(loginEnv, lyConfNode.getApp())
+        );
+        return delete;
     }
 
     /**
@@ -109,10 +114,11 @@ public class ConfController {
     public ReturnT<String> add(HttpServletRequest request, LyConfNodeEntity lyConfNode) {
         LyCloudUserEntity lyCloudUser = (LyCloudUserEntity) request.getAttribute(LoginService.LOGIN_IDENTITY);
         String loginEnv = (String) request.getAttribute(CURRENT_ENV);
-        // fill env
         lyConfNode.setEnv(loginEnv);
 
-        return lyConfNodeService.add(lyConfNode, lyCloudUser, loginEnv);
+        ReturnT<String> add = lyConfNodeService.add(lyConfNode, lyCloudUser, loginEnv);
+        lyConfNodeService.refreshConf(loginEnv, lyConfNode.getApp());
+        return add;
     }
 
     /**
@@ -125,10 +131,12 @@ public class ConfController {
     public ReturnT<String> update(HttpServletRequest request, LyConfNodeEntity lyConfNode) {
         LyCloudUserEntity lyCloudUser = (LyCloudUserEntity) request.getAttribute(LoginService.LOGIN_IDENTITY);
         String loginEnv = (String) request.getAttribute(CURRENT_ENV);
-        // fill env
         lyConfNode.setEnv(loginEnv);
 
-        return lyConfNodeService.update(lyConfNode, lyCloudUser, loginEnv);
+        ReturnT<String> update = lyConfNodeService.update(lyConfNode, lyCloudUser, loginEnv);
+        lyConfNodeRepository.findById(lyConfNode.getId())
+                .ifPresent(lyConfNode1 ->  lyConfNodeService.refreshConf(lyConfNode1.getEnv(), lyConfNode1.getApp()));
+        return update;
     }
 
 }
