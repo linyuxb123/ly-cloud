@@ -24,7 +24,7 @@ import java.util.Objects;
 public class LyConfController {
     @Value("${ly-config.user:}")
     private String user = StringUtils.EMPTY;
-    @Value("${ly-config.userPassword:}")
+    @Value("${ly-config.user-password:}")
     private String userPassword = StringUtils.EMPTY;
     @Resource
     private LyConfigProperties lyRpcClientProperties;

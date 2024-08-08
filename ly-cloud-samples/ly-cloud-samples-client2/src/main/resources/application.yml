@@ -23,7 +23,9 @@ ly-config:
   username: root
   password: hfb568326
   user: client2
-  userPassword: test-client2
+  server-interval: 200
+  user-password: test-client3
+
 
 ly-rpc-client:
   open: true

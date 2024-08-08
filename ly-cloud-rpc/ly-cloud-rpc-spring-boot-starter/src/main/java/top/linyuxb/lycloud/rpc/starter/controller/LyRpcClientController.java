@@ -22,7 +22,7 @@ public class LyRpcClientController {
 
     @Value("${ly-config.user:}")
     private String user = StringUtils.EMPTY;
-    @Value("${ly-config.userPassword:}")
+    @Value("${ly-config.user-password:}")
     private String userPassword = StringUtils.EMPTY;
 
     /**

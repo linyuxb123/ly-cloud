@@ -54,8 +54,8 @@ public class LyConfigServerService {
         //2、没有记录、新增注册信息
         if (CollUtil.isEmpty(lyConfigNodePos)) {
             String saveSql = """
-                        INSERT INTO ly_conf_server (`env`,`app`,`server_ip`,`server_port`,`user`,`user_password`,`active`,`weight`)
-                        VALUES ( ?, ?, ?, ?, ?, ?, ?, ?);
+                        INSERT INTO ly_conf_server (`env`,`app`,`server_ip`,`server_port`,`user`,`user_password`,`active`,`weight`,`status`)
+                        VALUES ( ?, ?, ?, ?, ?, ?, ?, ?,'1');
                     """;
             int update = LyConfigJdbcService.getJdbcTemplate().update(saveSql,
                     new Object[]{lyRpcClientProperties.getEnv(), lyRpcClientProperties.getApp(), address, port,

@@ -29,27 +29,28 @@
     {
       "name": "ly-rpc-client.password",
       "type": "java.lang.String",
-      "description": "认证密码",
+      "description": "认证密码 simple模型使用，register模型使用注册中心服务注册的userPassword",
       "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties",
       "defaultValue": ""
     },
     {
       "name": "ly-rpc-client.servers",
       "type": "java.lang.String",
-      "description": "服务端地址，逗号分割",
-      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties"
+      "description": "服务端地址，逗号分割 simple模型配置：http:\/\/127.0.0.1:8082,10;http:\/\/127.0.0.1:8083,10 register模式非必要配置，可注解LyRpcReference配置app和env即可，若注解未配置，取该参数配置 eg: app,env",
+      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties",
+      "defaultValue": ""
     },
     {
       "name": "ly-rpc-client.type",
       "type": "java.lang.String",
-      "description": "通讯类型：简单（点对点）",
+      "description": "通讯类型： 简单类型：直连 simple 注册中心：配置 register",
       "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties",
       "defaultValue": "simple"
     },
     {
       "name": "ly-rpc-client.user",
       "type": "java.lang.String",
-      "description": "认证用户",
+      "description": "认证用户 simple模型使用，register模型使用注册中心服务注册的user",
       "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties",
       "defaultValue": ""
     },
@@ -70,21 +71,14 @@
     {
       "name": "ly-rpc-server.password",
       "type": "java.lang.String",
-      "description": "认证密码",
+      "description": "认证密码 simple模型使用，register模型使用注册中心服务注册的userPassword",
       "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcServerProperties",
       "defaultValue": ""
     },
     {
-      "name": "ly-rpc-server.type",
-      "type": "java.lang.String",
-      "description": "通讯类型：简单（点对点）",
-      "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcServerProperties",
-      "defaultValue": "simple"
-    },
-    {
       "name": "ly-rpc-server.user",
       "type": "java.lang.String",
-      "description": "认证用户",
+      "description": "认证用户 simple模型使用，register模型使用注册中心服务注册的user",
       "sourceType": "top.linyuxb.lycloud.rpc.starter.properties.LyRpcServerProperties",
       "defaultValue": ""
     }

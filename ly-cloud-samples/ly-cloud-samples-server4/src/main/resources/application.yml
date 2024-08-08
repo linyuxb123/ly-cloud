@@ -13,7 +13,7 @@ ly-config:
   username: root
   password: hfb568326
   user: server4
-  userPassword: test-server4
+  user-password: test-server4
 
 ly-rpc-server:
   open: true
