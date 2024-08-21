@@ -12,8 +12,10 @@ import com.alibaba.fastjson2.JSONObject;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.slf4j.MDC;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+import top.linyuxb.lycloud.common.properties.LyGatewayProperties;
 import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcMethod;
 import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcServer;
 import top.linyuxb.lycloud.rpc.starter.common.CommunicationTypeEnum;
@@ -29,7 +31,6 @@ import top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -174,14 +175,19 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
                     headers.put("password", lyRpcServerDto.getUserPassword());
                 }
                 headers.put("version", lyRpcReference.getVersion());
+                LyGatewayProperties bean1 = SpringUtil.getBean(LyGatewayProperties.class);
+                // 启动链路追踪TLog
+                if (Objects.nonNull(bean1) && Objects.nonNull(bean1.getTLog()) && bean1.getTLog().getOpen()) {
+                    headers.put(bean1.getTLog().getTraceId(), MDC.get(bean1.getTLog().getTraceId()));
+                }
                 String body = StringUtils.EMPTY;
-                try(HttpResponse response = HttpRequest.post(url)
-                            .body(JSON.toJSONString(param))
-                            .addHeaders(headers)
-                            .timeout(timeOut)
-                            .execute()){
+                try (HttpResponse response = HttpRequest.post(url)
+                        .body(JSON.toJSONString(param))
+                        .addHeaders(headers)
+                        .timeout(timeOut)
+                        .execute()) {
                     body = response.body();
-                } catch (Exception e){
+                } catch (Exception e) {
                     log.error("ly-rpc 远程调度失败", e);
                 }
                 if (StrUtil.isNotBlank(body)) {

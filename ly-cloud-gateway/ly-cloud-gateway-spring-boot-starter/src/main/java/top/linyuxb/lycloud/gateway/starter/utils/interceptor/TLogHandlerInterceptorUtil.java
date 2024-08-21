@@ -7,7 +7,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.MDC;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
-import top.linyuxb.lycloud.gateway.starter.properties.LyGatewayProperties;
+import top.linyuxb.lycloud.common.properties.LyGatewayProperties;
 
 /**
  * Created by Intellij IDEA.

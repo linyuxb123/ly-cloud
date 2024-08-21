@@ -1,4 +1,4 @@
-package top.linyuxb.lycloud.gateway.starter.properties;
+package top.linyuxb.lycloud.common.properties;
 
 import lombok.Getter;
 import lombok.Setter;

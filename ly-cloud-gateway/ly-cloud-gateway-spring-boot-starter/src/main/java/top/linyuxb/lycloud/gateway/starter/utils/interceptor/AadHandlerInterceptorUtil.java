@@ -23,11 +23,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
+import top.linyuxb.lycloud.common.properties.LyGatewayProperties;
 import top.linyuxb.lycloud.gateway.starter.annotation.LyGatewayAccess;
 import top.linyuxb.lycloud.gateway.starter.dto.LyGatewayUserInfoDto;
 import top.linyuxb.lycloud.gateway.starter.exception.ResponseCodeEnum;
 import top.linyuxb.lycloud.gateway.starter.exception.ServerException;
-import top.linyuxb.lycloud.gateway.starter.properties.LyGatewayProperties;
 
 import java.lang.reflect.Method;
 import java.net.MalformedURLException;

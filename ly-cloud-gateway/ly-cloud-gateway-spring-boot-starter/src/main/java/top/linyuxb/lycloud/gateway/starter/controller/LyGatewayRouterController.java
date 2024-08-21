@@ -17,12 +17,13 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.slf4j.MDC;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import top.linyuxb.lycloud.common.common.LyConfigServerService;
 import top.linyuxb.lycloud.common.po.LyConfigServerPo;
-import top.linyuxb.lycloud.gateway.starter.properties.LyGatewayProperties;
+import top.linyuxb.lycloud.common.properties.LyGatewayProperties;
 
 import java.net.HttpCookie;
 import java.util.*;
@@ -89,6 +90,12 @@ public class LyGatewayRouterController {
                 }
             }
             Map<String, List<String>> thisHeaderMap = MapUtil.newHashMap();
+            if (lyRpcClientProperties.getTLog().getOpen()) {
+                thisHeaderMap.put(
+                        lyRpcClientProperties.getTLog().getTraceId(),
+                        ListUtil.toList(MDC.get(lyRpcClientProperties.getTLog().getTraceId()))
+                );
+            }
             Iterator<String> iterator = request.getHeaderNames().asIterator();
             while (iterator.hasNext()) {
                 String key = iterator.next();

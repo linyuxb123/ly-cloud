@@ -7,7 +7,6 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 import top.linyuxb.lycloud.gateway.starter.controller.LyGatewayRouterController;
-import top.linyuxb.lycloud.gateway.starter.properties.LyGatewayProperties;
 
 /**
  * Created by Intellij IDEA.

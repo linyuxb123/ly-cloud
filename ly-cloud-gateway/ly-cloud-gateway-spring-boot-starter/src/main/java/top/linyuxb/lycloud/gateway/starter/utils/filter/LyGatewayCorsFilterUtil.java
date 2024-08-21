@@ -5,7 +5,7 @@ import org.assertj.core.util.Lists;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
-import top.linyuxb.lycloud.gateway.starter.properties.LyGatewayProperties;
+import top.linyuxb.lycloud.common.properties.LyGatewayProperties;
 
 import java.util.Objects;
 
