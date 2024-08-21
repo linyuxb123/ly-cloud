@@ -22,7 +22,7 @@ import java.util.Objects;
 /**
  * @author linyuxb
  * @date 2022/1/13 4:20 下午
- * @desc
+ * @desc rpc服务端控制器
  */
 @Slf4j
 @RestController

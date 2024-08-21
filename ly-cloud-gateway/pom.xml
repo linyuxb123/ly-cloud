@@ -3,15 +3,105 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.3</version>
+        <relativePath/>
+    </parent>
 
     <groupId>top.linyuxb</groupId>
     <artifactId>ly-cloud-gateway</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <modules>
+        <module>ly-cloud-gateway-spring-boot-starter</module>
+        <module>ly-cloud-gateway-samples</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <org.springframework.spring-jdbc.version>6.1.6</org.springframework.spring-jdbc.version>
+        <com.mysql.mysql-connector-j.version>8.0.33</com.mysql.mysql-connector-j.version>
+        <com.alibaba.druid.version>1.2.22</com.alibaba.druid.version>
+        <org.projectlombok.lombok.version>1.18.28</org.projectlombok.lombok.version>
+        <org.apache.commons.commons-lang3.version>3.9</org.apache.commons.commons-lang3.version>
+        <org.apache.commons.commons-collections4.version>4.4</org.apache.commons.commons-collections4.version>
+        <cn.hutool.hutool-all.version>5.8.25</cn.hutool.hutool-all.version>
+        <fastjson2-extension-spring6.version>2.0.50</fastjson2-extension-spring6.version>
+        <com.auth0.java-jwt.version>3.16.0</com.auth0.java-jwt.version>
+        <com.auth0.jwks-rsa.version>0.18.0</com.auth0.jwks-rsa.version>
+
+        <top.linyuxb.cloud.ly-cloud-common.version>1.0-SNAPSHOT</top.linyuxb.cloud.ly-cloud-common.version>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-jdbc</artifactId>
+                <version>${org.springframework.spring-jdbc.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mysql</groupId>
+                <artifactId>mysql-connector-j</artifactId>
+                <version>${com.mysql.mysql-connector-j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>druid</artifactId>
+                <version>${com.alibaba.druid.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${org.projectlombok.lombok.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>${org.apache.commons.commons-lang3.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-collections4</artifactId>
+                <version>${org.apache.commons.commons-collections4.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.hutool</groupId>
+                <artifactId>hutool-all</artifactId>
+                <version>${cn.hutool.hutool-all.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.alibaba.fastjson2</groupId>
+                <artifactId>fastjson2-extension-spring6</artifactId>
+                <version>${fastjson2-extension-spring6.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.auth0</groupId>
+                <artifactId>java-jwt</artifactId>
+                <version>${com.auth0.java-jwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.auth0</groupId>
+                <artifactId>jwks-rsa</artifactId>
+                <version>${com.auth0.jwks-rsa.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>top.linyuxb.cloud</groupId>
+                <artifactId>ly-cloud-common</artifactId>
+                <version>${top.linyuxb.cloud.ly-cloud-common.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
 </project>

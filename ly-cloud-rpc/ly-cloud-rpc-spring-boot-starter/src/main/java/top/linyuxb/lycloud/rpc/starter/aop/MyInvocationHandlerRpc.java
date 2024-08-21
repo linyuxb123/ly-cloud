@@ -5,6 +5,7 @@ import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.spring.SpringUtil;
 import cn.hutool.http.HttpRequest;
+import cn.hutool.http.HttpResponse;
 import cn.hutool.json.JSONUtil;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
@@ -174,14 +175,13 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
                 }
                 headers.put("version", lyRpcReference.getVersion());
                 String body = StringUtils.EMPTY;
-                try {
-                    body = HttpRequest.post(url)
+                try(HttpResponse response = HttpRequest.post(url)
                             .body(JSON.toJSONString(param))
                             .addHeaders(headers)
                             .timeout(timeOut)
-                            .execute()
-                            .body();
-                } catch (Exception e) {
+                            .execute()){
+                    body = response.body();
+                } catch (Exception e){
                     log.error("ly-rpc 远程调度失败", e);
                 }
                 if (StrUtil.isNotBlank(body)) {
