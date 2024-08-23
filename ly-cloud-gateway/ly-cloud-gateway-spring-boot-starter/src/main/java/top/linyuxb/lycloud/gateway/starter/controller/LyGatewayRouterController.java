@@ -1,28 +1,22 @@
 package top.linyuxb.lycloud.gateway.starter.controller;
 
-import cn.hutool.cache.Cache;
-import cn.hutool.cache.CacheUtil;
-import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.collection.ListUtil;
 import cn.hutool.core.map.MapUtil;
-import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.ReUtil;
 import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpResponse;
 import cn.hutool.http.Method;
 import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONObject;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.MDC;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import top.linyuxb.lycloud.common.common.LyConfigServerService;
-import top.linyuxb.lycloud.common.po.LyConfigServerPo;
+import top.linyuxb.lycloud.common.constant.LyRpcRobinType;
+import top.linyuxb.lycloud.common.dto.LyRpcServerDto;
 import top.linyuxb.lycloud.common.properties.LyGatewayProperties;
 
 import java.net.HttpCookie;
@@ -39,20 +33,19 @@ import java.util.*;
 @RestController
 @RequestMapping("${ly-gateway.router.prefix}")
 public class LyGatewayRouterController {
-    private static final Cache<String, List<LyConfigServerPo>> cache =
-            CacheUtil.newLRUCache(100, 5 * 60 * 1000);
     @Resource
     private LyGatewayProperties lyRpcClientProperties;
 
     /**
      * rpc 服务调用
      *
-     * @param req
      * @return
      */
     @RequestMapping(value = "/**")
-    public Object gatewayAll(@RequestBody JSONObject req, HttpServletRequest request) {
+    public Object gatewayAll(HttpServletRequest request) {
         String requestURI = request.getRequestURI();
+        // 获取ip地址
+        String ipAddress = request.getRemoteAddr();
         // 去除网关路由
         String route = requestURI.replace(lyRpcClientProperties.getRouter().getPrefix(), StringUtils.EMPTY);
         LyGatewayProperties.LyGatewayRouter thisRouter = null;
@@ -71,8 +64,10 @@ public class LyGatewayRouterController {
         if (Objects.nonNull(thisRouter)) {
             String uri = thisRouter.getUri();
             String server = StringUtils.EMPTY;
+            LyRpcRobinType robinByType = null;
             if (uri.startsWith("lb://")) {
                 server = uri.replace("lb://", StringUtils.EMPTY);
+                robinByType = LyRpcRobinType.getRobinByType(thisRouter.getRibbon());
             }
             if (CollectionUtils.isNotEmpty(thisRouter.getFilters())) {
                 for (LyGatewayProperties.LyGatewayFilter filter : thisRouter.getFilters()) {
@@ -113,10 +108,9 @@ public class LyGatewayRouterController {
             // 注册中心请求
             if (StringUtils.isNotBlank(server)) {
                 String[] split = server.split(":");
-                List<LyConfigServerPo> server1 = this.getServer(split[0], split[1]);
-                if (CollectionUtils.isNotEmpty(server1)) {
-                    LyConfigServerPo lyConfigServerPo = server1.get(RandomUtil.randomInt(server1.size()));
-                    url = "http://" + lyConfigServerPo.getServerIp() + ":" + lyConfigServerPo.getServerPort() + requestURI;
+                LyRpcServerDto server1 = robinByType.getServer(split[0], split[1], ipAddress);
+                if (Objects.nonNull(server1)) {
+                    url = server1.getServer() + requestURI;
                 }
             }
             if (StringUtils.isNotBlank(url)) {
@@ -157,22 +151,4 @@ public class LyGatewayRouterController {
         return thisMethod;
     }
 
-    /**
-     * 获取注册中心服务
-     *
-     * @param app
-     * @param env
-     * @return
-     */
-    private List<LyConfigServerPo> getServer(String app, String env) {
-        String key = app + "_" + env;
-        List<LyConfigServerPo> lyRpcServerDtos = cache.get(key);
-        if (CollUtil.isNotEmpty(lyRpcServerDtos)) {
-            return new ArrayList<>(lyRpcServerDtos);
-        }
-        Map<String, List<LyConfigServerPo>> servers1 = LyConfigServerService.getServers(env);
-        List<LyConfigServerPo> lyConfigServerPos = servers1.get(key);
-        cache.put(key, lyConfigServerPos);
-        return lyConfigServerPos;
-    }
 }

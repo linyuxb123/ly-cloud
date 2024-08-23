@@ -1,6 +1,7 @@
 package top.linyuxb.lycloud.admin.service.impl;
 
 import cn.hutool.http.HttpRequest;
+import cn.hutool.http.HttpResponse;
 import jakarta.annotation.Resource;
 import jakarta.persistence.criteria.Predicate;
 import lombok.extern.slf4j.Slf4j;
@@ -178,15 +179,14 @@ public class LyConfNodeServiceImpl implements ILyConfNodeService {
     public void refreshConf(String env, String app) {
         List<LyConfServerEntity> byStatusOrderByIdDesc = lyConfServerRepository.findByEnvAndAppOrderByIdDesc(env, app);
         for (LyConfServerEntity lyConfServerEntity : byStatusOrderByIdDesc) {
-            try {
-                String url = "http://" + lyConfServerEntity.getServerIp() + ":" + lyConfServerEntity.getServerPort() + "/lyConf/refreshConf";
-                Map<String, String> headers = new HashMap<>();
-                headers.put("user", lyConfServerEntity.getUser());
-                headers.put("password", lyConfServerEntity.getUserPassword());
-                HttpRequest.post(url)
-                        .addHeaders(headers)
-                        .timeout(1000)
-                        .executeAsync();
+            String url = "http://" + lyConfServerEntity.getServerIp() + ":" + lyConfServerEntity.getServerPort() + "/lyConf/refreshConf";
+            Map<String, String> headers = new HashMap<>();
+            headers.put("user", lyConfServerEntity.getUser());
+            headers.put("password", lyConfServerEntity.getUserPassword());
+            try (HttpResponse response = HttpRequest.post(url)
+                         .addHeaders(headers)
+                         .timeout(1000)
+                         .execute()){
             } catch (Exception e) {
                 log.error("lyConfNodeService refreshConf error", e);
             }

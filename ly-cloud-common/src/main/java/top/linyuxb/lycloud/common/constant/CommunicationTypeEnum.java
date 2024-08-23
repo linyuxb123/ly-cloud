@@ -1,4 +1,4 @@
-package top.linyuxb.lycloud.rpc.starter.common;
+package top.linyuxb.lycloud.common.constant;
 
 import lombok.Getter;
 

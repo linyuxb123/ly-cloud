@@ -1,4 +1,4 @@
-package top.linyuxb.lycloud.rpc.starter.dto;
+package top.linyuxb.lycloud.common.dto;
 
 import lombok.*;
 

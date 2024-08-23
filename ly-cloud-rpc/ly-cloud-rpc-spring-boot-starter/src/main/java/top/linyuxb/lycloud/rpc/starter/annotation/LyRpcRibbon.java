@@ -1,6 +1,6 @@
 package top.linyuxb.lycloud.rpc.starter.annotation;
 
-import top.linyuxb.lycloud.rpc.starter.constant.LyRpcRibbonType;
+import top.linyuxb.lycloud.common.constant.LyRpcRobinType;
 
 import java.lang.annotation.*;
 
@@ -19,7 +19,7 @@ public @interface LyRpcRibbon {
      * 负载均衡策略
      * @return
      */
-    LyRpcRibbonType ribbonType() default LyRpcRibbonType.ROUND_ROBIN;
+    LyRpcRobinType ribbonType() default LyRpcRobinType.ROUND_ROBIN;
 
     /**
      * 客户端超时 毫秒 优先级最大

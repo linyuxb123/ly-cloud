@@ -1,8 +1,11 @@
-package top.linyuxb.lycloud.rpc.starter.constant;
+package top.linyuxb.lycloud.common.constant;
 
 import lombok.Getter;
-import top.linyuxb.lycloud.rpc.starter.common.LyRpcRibbonUtil;
-import top.linyuxb.lycloud.rpc.starter.dto.LyRpcServerDto;
+import top.linyuxb.lycloud.common.dto.LyRpcServerDto;
+import top.linyuxb.lycloud.common.utils.LyRpcRibbonUtil;
+
+import java.util.Objects;
+import java.util.stream.Stream;
 
 /**
  * Created by Intellij IDEA.
@@ -12,7 +15,7 @@ import top.linyuxb.lycloud.rpc.starter.dto.LyRpcServerDto;
  * @Desc: 负载均衡器类型
  */
 @Getter
-public enum LyRpcRibbonType {
+public enum LyRpcRobinType {
     ROUND_ROBIN("轮询", "roundRobin") {
         @Override
         public LyRpcServerDto getServer(String app, String env, String clientIP) {
@@ -51,9 +54,22 @@ public enum LyRpcRibbonType {
     private final String desc;
     private final String type;
 
-    LyRpcRibbonType(String desc, String type) {
+    LyRpcRobinType(String desc, String type) {
         this.desc = desc;
         this.type = type;
+    }
+
+    /**
+     * 获取类型
+     *
+     * @param type
+     * @return
+     */
+    public static LyRpcRobinType getRobinByType(String type) {
+        return Stream.of(LyRpcRobinType.values())
+                .filter(lyRpcRobinType -> Objects.equals(lyRpcRobinType.getType(), type))
+                .findAny()
+                .orElseGet(() -> ROUND_ROBIN);
     }
 
     /**

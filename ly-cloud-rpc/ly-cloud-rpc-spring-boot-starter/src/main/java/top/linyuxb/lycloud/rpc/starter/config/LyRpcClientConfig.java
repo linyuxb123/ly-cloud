@@ -12,7 +12,6 @@ import org.springframework.context.annotation.Import;
 import top.linyuxb.lycloud.rpc.starter.common.LyRpcBeanPostProcessor;
 import top.linyuxb.lycloud.rpc.starter.common.LyRpcBeanUtil;
 import top.linyuxb.lycloud.rpc.starter.controller.LyRpcClientController;
-import top.linyuxb.lycloud.rpc.starter.controller.LyRpcServerController;
 import top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties;
 
 import java.util.Map;

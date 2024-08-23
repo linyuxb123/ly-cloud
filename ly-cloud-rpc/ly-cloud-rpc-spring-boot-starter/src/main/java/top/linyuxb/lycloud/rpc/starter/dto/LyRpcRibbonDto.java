@@ -1,7 +1,7 @@
 package top.linyuxb.lycloud.rpc.starter.dto;
 
 import lombok.*;
-import top.linyuxb.lycloud.rpc.starter.constant.LyRpcRibbonType;
+import top.linyuxb.lycloud.common.constant.LyRpcRobinType;
 
 /**
  * Created by Intellij IDEA.
@@ -20,7 +20,7 @@ public class LyRpcRibbonDto {
     /**
      * 负载均衡器
      */
-    private LyRpcRibbonType ribbonType;
+    private LyRpcRobinType ribbonType;
     /**
      * 请求超时
      */

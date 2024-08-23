@@ -186,6 +186,11 @@ public class LyGatewayProperties {
          */
         private String uri;
         /**
+         * 负载均衡类型，当使用注册中心获取服务是，改参数可调试负载均衡策略
+         * 支持：roundRobin、weightRobin、random、weightRandom、ipHash
+         */
+        private String ribbon = "roundRobin";
+        /**
          * 谓词配置集合
          */
         private List<LyGatewayPredicate> predicates;

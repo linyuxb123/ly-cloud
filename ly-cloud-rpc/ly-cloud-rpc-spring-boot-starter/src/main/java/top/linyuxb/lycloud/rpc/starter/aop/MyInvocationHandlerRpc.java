@@ -15,17 +15,17 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.MDC;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+import top.linyuxb.lycloud.common.constant.CommunicationTypeEnum;
+import top.linyuxb.lycloud.common.constant.LyRpcRobinType;
+import top.linyuxb.lycloud.common.dto.LyRpcServerDto;
 import top.linyuxb.lycloud.common.properties.LyGatewayProperties;
+import top.linyuxb.lycloud.common.utils.LyRpcRibbonUtil;
 import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcMethod;
 import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcServer;
-import top.linyuxb.lycloud.rpc.starter.common.CommunicationTypeEnum;
 import top.linyuxb.lycloud.rpc.starter.common.LyRpcBeanUtil;
 import top.linyuxb.lycloud.rpc.starter.common.LyRpcData;
-import top.linyuxb.lycloud.rpc.starter.common.LyRpcRibbonUtil;
-import top.linyuxb.lycloud.rpc.starter.constant.LyRpcRibbonType;
 import top.linyuxb.lycloud.rpc.starter.dto.LyRpcReferenceDto;
 import top.linyuxb.lycloud.rpc.starter.dto.LyRpcRibbonDto;
-import top.linyuxb.lycloud.rpc.starter.dto.LyRpcServerDto;
 import top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties;
 
 import java.lang.reflect.InvocationHandler;
@@ -118,9 +118,9 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
         Object bean = beanMap.get(className);
         String key1 = simpleName + "_" + methodName;
         LyRpcRibbonDto ribbon = LyRpcData.getRibbon(key1);
-        LyRpcRibbonType lyRpcRibbonType = LyRpcRibbonType.ROUND_ROBIN;
+        LyRpcRobinType lyRpcRobinType = LyRpcRobinType.ROUND_ROBIN;
         if (Objects.nonNull(ribbon)) {
-            lyRpcRibbonType = ribbon.getRibbonType();
+            lyRpcRobinType = ribbon.getRibbonType();
             // 请求超时最大优先级
             if (ribbon.getTimeOut() > 0) {
                 timeOut = ribbon.getTimeOut();
@@ -131,7 +131,7 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
         }
 
         // 支持指定重试次数
-        return getObject(method, args, retry, lyRpcRibbonType, ipAddress,
+        return getObject(method, args, retry, lyRpcRobinType, ipAddress,
                 simpleName, timeOut, bean, ribbon.getFallbackMethod());
     }
 
@@ -141,7 +141,7 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
      * @param method
      * @param args
      * @param retry
-     * @param lyRpcRibbonType
+     * @param lyRpcRobinType
      * @param ipAddress
      * @param simpleName
      * @param timeOut
@@ -149,7 +149,7 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
      * @param fallbackMethod
      * @return
      */
-    private Object getObject(Method method, Object[] args, int retry, LyRpcRibbonType lyRpcRibbonType,
+    private Object getObject(Method method, Object[] args, int retry, LyRpcRobinType lyRpcRobinType,
                              String ipAddress, String simpleName, int timeOut, Object bean, String fallbackMethod) {
         String name = LyRpcBeanUtil.getClassName(lyRpcServer.name(), classz);
         String key2 = simpleName + "_" + name;
@@ -157,45 +157,47 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
         try {
             for (int i = 0; i < retry; i++) {
                 // 使用轮训负载均衡器
-                LyRpcServerDto lyRpcServerDto = lyRpcRibbonType.getServer(lyRpcReference.getApp(), lyRpcReference.getEnv(), ipAddress);
-                String url = lyRpcServerDto.getServer() + "/lyRpcServer/getInfo";
-                // 设置请求参数
-                JSONObject param = new JSONObject();
-                param.put("name", LyRpcBeanUtil.getClassName(lyRpcServer.name(), classz));
-                param.put("method", method.getName());
-                param.put("args", args);
-                // 设置请求头
-                Map<String, String> headers = new HashMap<>();
-                if (Objects.equals(CommunicationTypeEnum.SIMPLE.getType(), lyRpcClientProperties.getType())) {
-                    headers.put("user", lyRpcClientProperties.getUser());
-                    headers.put("password", lyRpcClientProperties.getPassword());
-                }
-                if (Objects.equals(CommunicationTypeEnum.REGISTER.getType(), lyRpcClientProperties.getType())) {
-                    headers.put("user", lyRpcServerDto.getUser());
-                    headers.put("password", lyRpcServerDto.getUserPassword());
-                }
-                headers.put("version", lyRpcReference.getVersion());
-                LyGatewayProperties bean1 = SpringUtil.getBean(LyGatewayProperties.class);
-                // 启动链路追踪TLog
-                if (Objects.nonNull(bean1) && Objects.nonNull(bean1.getTLog()) && bean1.getTLog().getOpen()) {
-                    headers.put(bean1.getTLog().getTraceId(), MDC.get(bean1.getTLog().getTraceId()));
-                }
-                String body = StringUtils.EMPTY;
-                try (HttpResponse response = HttpRequest.post(url)
-                        .body(JSON.toJSONString(param))
-                        .addHeaders(headers)
-                        .timeout(timeOut)
-                        .execute()) {
-                    body = response.body();
-                } catch (Exception e) {
-                    log.error("ly-rpc 远程调度失败", e);
-                }
-                if (StrUtil.isNotBlank(body)) {
-                    log.debug("{}:{}", method.getName(), body);
-                    if (JSONUtil.isTypeJSON(body)) {
-                        return JSON.parseObject(body, method.getReturnType());
+                LyRpcServerDto lyRpcServerDto = lyRpcRobinType.getServer(lyRpcReference.getApp(), lyRpcReference.getEnv(), ipAddress);
+                if (Objects.nonNull(lyRpcServerDto)) {
+                    String url = lyRpcServerDto.getServer() + "/lyRpcServer/getInfo";
+                    // 设置请求参数
+                    JSONObject param = new JSONObject();
+                    param.put("name", LyRpcBeanUtil.getClassName(lyRpcServer.name(), classz));
+                    param.put("method", method.getName());
+                    param.put("args", args);
+                    // 设置请求头
+                    Map<String, String> headers = new HashMap<>();
+                    if (Objects.equals(CommunicationTypeEnum.SIMPLE.getType(), lyRpcClientProperties.getType())) {
+                        headers.put("user", lyRpcClientProperties.getUser());
+                        headers.put("password", lyRpcClientProperties.getPassword());
                     }
-                    return body;
+                    if (Objects.equals(CommunicationTypeEnum.REGISTER.getType(), lyRpcClientProperties.getType())) {
+                        headers.put("user", lyRpcServerDto.getUser());
+                        headers.put("password", lyRpcServerDto.getUserPassword());
+                    }
+                    headers.put("version", lyRpcReference.getVersion());
+                    LyGatewayProperties bean1 = SpringUtil.getBean(LyGatewayProperties.class);
+                    // 启动链路追踪TLog
+                    if (Objects.nonNull(bean1) && Objects.nonNull(bean1.getTLog()) && bean1.getTLog().getOpen()) {
+                        headers.put(bean1.getTLog().getTraceId(), MDC.get(bean1.getTLog().getTraceId()));
+                    }
+                    String body = StringUtils.EMPTY;
+                    try (HttpResponse response = HttpRequest.post(url)
+                            .body(JSON.toJSONString(param))
+                            .addHeaders(headers)
+                            .timeout(timeOut)
+                            .execute()) {
+                        body = response.body();
+                    } catch (Exception e) {
+                        log.error("ly-rpc 远程调度失败", e);
+                    }
+                    if (StrUtil.isNotBlank(body)) {
+                        log.debug("{}:{}", method.getName(), body);
+                        if (JSONUtil.isTypeJSON(body)) {
+                            return JSON.parseObject(body, method.getReturnType());
+                        }
+                        return body;
+                    }
                 }
             }
         } catch (Exception e) {

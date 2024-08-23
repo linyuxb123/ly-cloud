@@ -9,11 +9,13 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.mvc.Controller;
 import top.linyuxb.lycloud.common.properties.LyGatewayProperties;
+import top.linyuxb.lycloud.gateway.starter.controller.LyGatewayClientController;
 import top.linyuxb.lycloud.gateway.starter.controller.LyGatewayRouterController;
 import top.linyuxb.lycloud.gateway.starter.utils.config.LyGatewayWebMvcConfigurerUtil;
 import top.linyuxb.lycloud.gateway.starter.utils.filter.LyGatewayCorsFilterUtil;
@@ -38,6 +40,7 @@ import java.util.List;
 @Configuration
 @EnableSpringUtil
 @EnableConfigurationProperties(LyGatewayProperties.class)
+@Import(LyGatewayClientController.class)
 @ConditionalOnProperty(
         prefix = "ly-gateway",
         name = "open",

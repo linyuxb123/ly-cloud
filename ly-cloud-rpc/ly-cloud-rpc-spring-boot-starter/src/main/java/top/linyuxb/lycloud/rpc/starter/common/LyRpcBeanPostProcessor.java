@@ -5,9 +5,9 @@ import org.springframework.aop.support.AopUtils;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.beans.factory.config.BeanPostProcessor;
+import top.linyuxb.lycloud.common.constant.LyRpcRobinType;
 import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcReference;
 import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcRibbon;
-import top.linyuxb.lycloud.rpc.starter.constant.LyRpcRibbonType;
 import top.linyuxb.lycloud.rpc.starter.dto.LyRpcReferenceDto;
 import top.linyuxb.lycloud.rpc.starter.dto.LyRpcRibbonDto;
 
@@ -76,7 +76,7 @@ public class LyRpcBeanPostProcessor implements BeanPostProcessor {
                 LyRpcRibbon lyRpcRibbon = method.getAnnotation(LyRpcRibbon.class);
                 if (Objects.nonNull(lyRpcRibbon)) {
                     // 存放调用版本
-                    LyRpcRibbonType ribbonType = lyRpcRibbon.ribbonType();
+                    LyRpcRobinType ribbonType = lyRpcRibbon.ribbonType();
                     int timeOut = lyRpcRibbon.timeOut();
                     int retry = lyRpcRibbon.retry();
                     String fallbackMethod = lyRpcRibbon.fallbackMethod();
