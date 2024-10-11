@@ -46,9 +46,9 @@ import java.util.Objects;
  */
 @Slf4j
 public class MyInvocationHandlerRpc implements InvocationHandler {
-    private Class<?> classz;
-    private LyRpcServer lyRpcServer;
-    private LyRpcClientProperties lyRpcClientProperties;
+    private final Class<?> classz;
+    private final LyRpcServer lyRpcServer;
+    private final LyRpcClientProperties lyRpcClientProperties;
     private static final Map<String, Object> beanMap = MapUtil.newHashMap();
 
     public MyInvocationHandlerRpc(Class<?> classz, LyRpcServer lyRpcServer, LyRpcClientProperties lyRpcClientProperties) {
