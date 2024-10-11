@@ -10,7 +10,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>top.linyuxb</groupId>
+    <groupId>top.linyuxb.cloud</groupId>
     <artifactId>ly-cloud-gateway</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>

@@ -4,6 +4,31 @@
       "name": "ly-config",
       "type": "top.linyuxb.lycloud.common.properties.LyConfigProperties",
       "sourceType": "top.linyuxb.lycloud.common.properties.LyConfigProperties"
+    },
+    {
+      "name": "ly-gateway",
+      "type": "top.linyuxb.lycloud.common.properties.LyGatewayProperties",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties"
+    },
+    {
+      "name": "ly-gateway.aad",
+      "type": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayAadProperties",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties"
+    },
+    {
+      "name": "ly-gateway.cors-config",
+      "type": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayCorsConfigProperties",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties"
+    },
+    {
+      "name": "ly-gateway.router",
+      "type": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayRouterProperties",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties"
+    },
+    {
+      "name": "ly-gateway.t-log",
+      "type": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayTLogProperties",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties"
     }
   ],
   "properties": [
@@ -98,6 +123,133 @@
       "description": "注册中心，服务权重",
       "sourceType": "top.linyuxb.lycloud.common.properties.LyConfigProperties",
       "defaultValue": 10
+    },
+    {
+      "name": "ly-gateway.aad.allow-urls",
+      "type": "java.lang.String",
+      "description": "允许url集合，逗号分割，该路由不受登入管控，直接访问",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayAadProperties",
+      "defaultValue": ""
+    },
+    {
+      "name": "ly-gateway.aad.app-id",
+      "type": "java.lang.String",
+      "description": "应用appId",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayAadProperties"
+    },
+    {
+      "name": "ly-gateway.aad.config-url",
+      "type": "java.lang.String",
+      "description": "微软公钥地址",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayAadProperties"
+    },
+    {
+      "name": "ly-gateway.aad.filter-urls",
+      "type": "java.lang.String",
+      "description": "过滤url集合，逗号分割，该路由不允许访问",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayAadProperties",
+      "defaultValue": ""
+    },
+    {
+      "name": "ly-gateway.aad.jwt-key",
+      "type": "java.lang.String",
+      "description": "aad jwt在请求header中的key",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayAadProperties"
+    },
+    {
+      "name": "ly-gateway.aad.open",
+      "type": "java.lang.Boolean",
+      "description": "是否开启，默认关闭",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayAadProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "ly-gateway.aad.tid",
+      "type": "java.lang.String",
+      "description": "营养tid",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayAadProperties"
+    },
+    {
+      "name": "ly-gateway.cors-config.allow-credentials",
+      "type": "java.lang.Boolean",
+      "description": "允许在请求中携带cookie",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayCorsConfigProperties",
+      "defaultValue": true
+    },
+    {
+      "name": "ly-gateway.cors-config.allowed-headers",
+      "type": "java.lang.String",
+      "description": "允许在请求中携带的头信息 全部配置：*，指定多个逗号分割",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayCorsConfigProperties",
+      "defaultValue": "*"
+    },
+    {
+      "name": "ly-gateway.cors-config.allowed-methods",
+      "type": "java.lang.String",
+      "description": "允许的跨域ajax的请求方式 全部配置：*，指定多个逗号分割",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayCorsConfigProperties",
+      "defaultValue": "*"
+    },
+    {
+      "name": "ly-gateway.cors-config.allowed-origins",
+      "type": "java.lang.String",
+      "description": "允许哪些网站的跨域请求 全部配置：*，指定多个逗号分割",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayCorsConfigProperties",
+      "defaultValue": "*"
+    },
+    {
+      "name": "ly-gateway.cors-config.max-age",
+      "type": "java.lang.Long",
+      "description": "本次跨域检测的有效期(单位毫秒)",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayCorsConfigProperties"
+    },
+    {
+      "name": "ly-gateway.cors-config.open",
+      "type": "java.lang.Boolean",
+      "description": "是否开启，默认关闭",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayCorsConfigProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "ly-gateway.open",
+      "type": "java.lang.Boolean",
+      "description": "是否开启，默认关闭",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "ly-gateway.router.open",
+      "type": "java.lang.Boolean",
+      "description": "是否开启，默认关闭",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayRouterProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "ly-gateway.router.prefix",
+      "type": "java.lang.String",
+      "description": "请求前缀",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayRouterProperties",
+      "defaultValue": "\/lyGateway"
+    },
+    {
+      "name": "ly-gateway.router.routers",
+      "type": "java.util.List<top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayRouter>",
+      "description": "路由配置",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayRouterProperties"
+    },
+    {
+      "name": "ly-gateway.t-log.open",
+      "type": "java.lang.Boolean",
+      "description": "是否开启，默认关闭",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayTLogProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "ly-gateway.t-log.trace-id",
+      "type": "java.lang.String",
+      "description": "日志id",
+      "sourceType": "top.linyuxb.lycloud.common.properties.LyGatewayProperties$LyGatewayTLogProperties",
+      "defaultValue": "trackId"
     }
   ],
   "hints": []

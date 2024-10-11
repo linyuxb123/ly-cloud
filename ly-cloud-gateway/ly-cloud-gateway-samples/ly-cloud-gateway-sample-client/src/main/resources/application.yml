@@ -1,0 +1,11 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ly-gateway-demo-client
+
+ly-gateway:
+  open: true
+  cors-config:
+    open: true
