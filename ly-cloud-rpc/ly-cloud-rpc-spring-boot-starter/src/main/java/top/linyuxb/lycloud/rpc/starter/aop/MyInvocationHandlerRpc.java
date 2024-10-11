@@ -13,6 +13,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.MDC;
+import org.springframework.beans.factory.NoSuchBeanDefinitionException;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import top.linyuxb.lycloud.common.constant.CommunicationTypeEnum;
@@ -22,12 +23,14 @@ import top.linyuxb.lycloud.common.properties.LyGatewayProperties;
 import top.linyuxb.lycloud.common.utils.LyRpcRibbonUtil;
 import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcMethod;
 import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcServer;
+import top.linyuxb.lycloud.rpc.starter.common.FileUtils;
 import top.linyuxb.lycloud.rpc.starter.common.LyRpcBeanUtil;
 import top.linyuxb.lycloud.rpc.starter.common.LyRpcData;
 import top.linyuxb.lycloud.rpc.starter.dto.LyRpcReferenceDto;
 import top.linyuxb.lycloud.rpc.starter.dto.LyRpcRibbonDto;
 import top.linyuxb.lycloud.rpc.starter.properties.LyRpcClientProperties;
 
+import java.io.File;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.util.HashMap;
@@ -155,32 +158,48 @@ public class MyInvocationHandlerRpc implements InvocationHandler {
         String key2 = simpleName + "_" + name;
         LyRpcReferenceDto lyRpcReference = LyRpcData.getLyRpcReference(key2);
         try {
+            // 设置请求参数
+            JSONObject param = new JSONObject();
+            param.put("name", LyRpcBeanUtil.getClassName(lyRpcServer.name(), classz));
+            param.put("method", method.getName());
+            param.put("fileName", StrUtil.EMPTY);
+            for (int i = 0; i < args.length; i++) {
+                if (args[i] instanceof File) {
+                    File file = (File) args[i];
+                    param.put("fileName", file.getName());
+                    args[i] = FileUtils.fileToBase64(file);
+                    break;
+                }
+            }
+            param.put("args", args);
+            // 设置请求头
+            Map<String, String> headers = new HashMap<>();
+            if (Objects.equals(CommunicationTypeEnum.SIMPLE.getType(), lyRpcClientProperties.getType())) {
+                headers.put("user", lyRpcClientProperties.getUser());
+                headers.put("password", lyRpcClientProperties.getPassword());
+            }
+            headers.put("version", lyRpcReference.getVersion());
+            LyGatewayProperties bean1 = null;
+            try {
+                bean1 = SpringUtil.getBean(LyGatewayProperties.class);
+            } catch (NoSuchBeanDefinitionException e) {
+                log.info("LyGatewayProperties bean is null");
+            }
+            // 启动链路追踪TLog
+            if (Objects.nonNull(bean1) && Objects.nonNull(bean1.getTLog()) && bean1.getTLog().getOpen()) {
+                headers.put(bean1.getTLog().getTraceId(), MDC.get(bean1.getTLog().getTraceId()));
+            }
+
             for (int i = 0; i < retry; i++) {
                 // 使用轮训负载均衡器
                 LyRpcServerDto lyRpcServerDto = lyRpcRobinType.getServer(lyRpcReference.getApp(), lyRpcReference.getEnv(), ipAddress);
                 if (Objects.nonNull(lyRpcServerDto)) {
                     String url = lyRpcServerDto.getServer() + "/lyRpcServer/getInfo";
-                    // 设置请求参数
-                    JSONObject param = new JSONObject();
-                    param.put("name", LyRpcBeanUtil.getClassName(lyRpcServer.name(), classz));
-                    param.put("method", method.getName());
-                    param.put("args", args);
-                    // 设置请求头
-                    Map<String, String> headers = new HashMap<>();
-                    if (Objects.equals(CommunicationTypeEnum.SIMPLE.getType(), lyRpcClientProperties.getType())) {
-                        headers.put("user", lyRpcClientProperties.getUser());
-                        headers.put("password", lyRpcClientProperties.getPassword());
-                    }
                     if (Objects.equals(CommunicationTypeEnum.REGISTER.getType(), lyRpcClientProperties.getType())) {
                         headers.put("user", lyRpcServerDto.getUser());
                         headers.put("password", lyRpcServerDto.getUserPassword());
                     }
-                    headers.put("version", lyRpcReference.getVersion());
-                    LyGatewayProperties bean1 = SpringUtil.getBean(LyGatewayProperties.class);
-                    // 启动链路追踪TLog
-                    if (Objects.nonNull(bean1) && Objects.nonNull(bean1.getTLog()) && bean1.getTLog().getOpen()) {
-                        headers.put(bean1.getTLog().getTraceId(), MDC.get(bean1.getTLog().getTraceId()));
-                    }
+
                     String body = StringUtils.EMPTY;
                     try (HttpResponse response = HttpRequest.post(url)
                             .body(JSON.toJSONString(param))

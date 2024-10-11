@@ -1,5 +1,6 @@
 package top.linyuxb.lycloud.rpc.starter.controller;
 
+import cn.hutool.core.codec.Base64Decoder;
 import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.spring.SpringUtil;
@@ -10,11 +11,15 @@ import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.ssl.SslProperties;
 import org.springframework.web.bind.annotation.*;
 import top.linyuxb.lycloud.rpc.starter.annotation.LyRpcVersion;
+import top.linyuxb.lycloud.rpc.starter.common.FileUtils;
 import top.linyuxb.lycloud.rpc.starter.properties.LyRpcServerProperties;
 
+import java.io.File;
 import java.lang.reflect.Method;
+import java.lang.reflect.Parameter;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -43,6 +48,7 @@ public class LyRpcServerController {
 
     /**
      * rpc 服务调用
+     *
      * @param req
      * @param user
      * @param password
@@ -69,6 +75,7 @@ public class LyRpcServerController {
         log.info("lyRpc:{}", JSON.toJSONString(req));
         String name = req.getString("name");
         String method = req.getString("method");
+        String fileName = req.getString("fileName");
         JSONArray args = req.getJSONArray("args");
         Class<?> aClass = serverClassMap.get(name);
         List<?> collect = SpringUtil.getBeansOfType(aClass).values().stream().toList();
@@ -86,7 +93,17 @@ public class LyRpcServerController {
             }
         }
         Method thisMethod = ReflectUtil.getMethodByName(aClass, method);
-        return ReflectUtil.invoke(bean, thisMethod, args.toArray());
+        Object[] array = args.toArray();
+        if (StrUtil.isNotBlank(fileName)) {
+            Parameter[] parameters = thisMethod.getParameters();
+            for (int i = 0; i < parameters.length; i++) {
+                if (parameters[i].getType().equals(File.class)) {
+                    String fileInfo = (String) array[i];
+                    array[i] = FileUtils.getBase64ToFile(fileInfo, fileName);
+                }
+            }
+        }
+        return ReflectUtil.invoke(bean, thisMethod, array);
     }
 
 }
