@@ -42,9 +42,9 @@ public class LyRpcClientController {
         }
         String app = req.getString("app");
         String env = req.getString("env");
-        if(StrUtil.isAllNotBlank(app,env)){
+        if (StrUtil.isAllNotBlank(app, env)) {
             try {
-                LyRpcRibbonUtil.cleanRegisterServer(app,env);
+                LyRpcRibbonUtil.cleanRegisterServer(app, env);
             } catch (Exception e) {
                 log.error("LyConfigThread error", e);
             }
