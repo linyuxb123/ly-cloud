@@ -56,11 +56,11 @@ public class LyRpcRibbonUtil {
     /**
      * 轮询指针
      */
-    private static int number = 0;
+    private static volatile int number = 0;
     /**
      * 加权轮询指针
      */
-    private static int weightNumber = 0;
+    private static volatile int weightNumber = 0;
 
     /**
      * 初始化服务 返回服务数
