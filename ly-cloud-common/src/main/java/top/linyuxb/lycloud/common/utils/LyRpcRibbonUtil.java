@@ -48,11 +48,11 @@ public class LyRpcRibbonUtil {
     /**
      * 通讯类型
      */
-    private static String TYPE = "";
+    private static volatile String TYPE = "";
     /**
      * 服务信息存放
      */
-    private static String SERVER_INFO = "";
+    private static volatile String SERVER_INFO = "";
     /**
      * 轮询指针
      */
